@@ -1,12 +1,12 @@
 ---
 name: SlidePartner
-description: "Work out, with its author, how a slide deck should carry its content before any slide is built: what the deck is for, the one sentence it argues, the order of its claims, and what each slide has to say and show. Covers two purposes (debriefing complex information so people understand it, and winning a decision) and two media (a deck read alone as a pre-read or leave-behind, and a deck presented live), which need opposite rules for how many words go on a slide. Four modes: Storyline (default), Slides (a slide-by-slide spec), Critique (an existing deck against a fixed rubric) and Convert (live to pre-read or back, or a document into a deck). USE WHEN planning, outlining, structuring, storyboarding, reviewing or reworking a deck, presentation, pitch, briefing, readout or pre-read, or asked how to tell the story of some material in slides. NOT FOR chart and diagram design (VisualizeReview), sentence-level prose (WritingPartner), writing the memo when the author chooses a memo over a deck (DalioDecisionMemo), or rendering the slide file itself."
+description: "Work out, with its author, how a slide deck should carry its content before any slide is built: what the deck is for, the one sentence it argues, the order of its claims, and what each slide has to say and show. Covers two purposes (debriefing complex information, and winning a decision) and two media (a deck read alone as a pre-read, and a deck presented live), which need opposite rules for how many words go on a slide. Five modes: Storyline (default), Slides (a slide-by-slide spec), Critique (an existing deck against a fixed rubric), Convert (live to pre-read or back, or a document into a deck) and Hand-off (a build brief for whatever tool makes the file, then a check of what it built). USE WHEN planning, outlining, structuring, storyboarding, reviewing or reworking a deck, presentation, pitch, briefing, readout or pre-read, or asked how to tell the story of some material in slides. NOT FOR chart and diagram design (VisualizeReview), sentence-level prose (WritingPartner), writing the memo when the author chooses a memo over a deck (DalioDecisionMemo), or styling the slides itself."
 effort: medium
 ---
 
 # SlidePartner
 
-This skill makes Claude a partner for the thinking that comes before slides: who the deck is for, what it argues, in what order, and what each slide must carry. It works the way a good chief of staff or engagement manager does. It settles the argument with the author, writes the storyline as a list of claims, and only then describes slides. It stops at a slide-by-slide spec. Building the file belongs to whatever deck tool the session has.
+This skill makes Claude a partner for the thinking that comes before slides: who the deck is for, what it argues, in what order, and what each slide must carry. It works the way a good chief of staff or engagement manager does. It settles the argument with the author, writes the storyline as a list of claims, and only then describes slides. Its own work ends at a slide-by-slide spec. Building the file belongs to whatever deck tool the session has, and the skill hands the spec to that tool with rules that keep the plan intact, then checks what comes back.
 
 ## The idea behind every rule
 
@@ -28,8 +28,9 @@ Most deck advice is practitioner canon that nobody has tested on audiences, and 
 - **Slides**: turn an agreed storyline into a slide-by-slide spec. Run Storyline first if none exists.
 - **Critique**: review an existing deck. Return the editorial note and findings, and leave the deck itself unedited.
 - **Convert**: re-render a deck for the other medium (live to read-alone, or back), or turn a document into a deck. The storyline stays and the rendering changes.
+- **Hand-off**: when the author wants the actual file, pass the agreed spec to a builder as a build brief and check the built deck against it.
 
-When the author hands over a deck and asks to improve it, run Critique and then propose the revised storyline.
+When the author asks for "a deck" and means the file, run Storyline, show the titles list, and continue to Slides and Hand-off once they agree to it. When the author hands over a deck and asks to improve it, run Critique and then propose the revised storyline.
 
 ## Step 1: Intake
 
@@ -78,7 +79,7 @@ Answer first is the default. Choose Signalled build or The gap only for a reason
 
 Write the whole deck as a list of slide titles before describing any slide body. When the deck will be read alone, read the rendering table and the eight-item list in `References/medium.md` first, because a reading deck needs a summary page and a tracker that a live deck does not.
 
-- **Every content slide's title is a claim.** A full sentence someone could disagree with, which the slide body then supports. "Q3 churn" is a topic. "Churn doubled in Q3 because onboarding slipped from two days to nine" is a claim. If a content slide's title cannot be written as a claim, the slide has no message yet. Dividers and discussion slides carry a question in place of a claim.
+- **Every content slide's title is a claim.** A full sentence someone could disagree with, which the slide body then supports. "Q3 churn" is a topic. "Churn doubled in Q3 because onboarding slipped from two days to nine" is a claim. If a content slide's title cannot be written as a claim, the slide has no message yet. Dividers and discussion slides carry a question in place of a claim, and a backup page may carry a topic, because it is looked up and does not carry the argument.
 - **Run the titles test.** Read only the titles, in order, as a paragraph. They should give the whole argument. Fix the list before touching any slide.
 - **One step of the argument per slide.** A slide whose title joins two separate claims is usually two slides. Slide count is free. What is on each slide is what to limit.
 - **Name the evidence each claim needs.** A number, a comparison, a diagram, a case, a quote, a source. When the material grades its own evidence, carry the grade in the source's terms. A claim with no evidence available is a query to the author, or a claim to cut.
@@ -124,6 +125,16 @@ When the same content must be both presented and read (a talk whose slides will 
 ## Slides mode
 
 Turn each title into a spec using the format and the slide-level rules in `References/slides.md`: the claim, the slide's job, what it shows and in what form, the words on the slide for this medium, what the speaker says or what the page must explain, what has to stay visible, and the source. Chart and diagram design go to `VisualizeReview`. The spec says what the visual must prove and names its form in plain words.
+
+## Hand-off
+
+`References/handoff.md` has the build brief, the rules for the builder and the check. In short:
+
+1. **Agree the titles first.** Never build from a storyline the author has not seen, and show any titles the spec added, such as dividers and backup pages.
+2. **Pick the builder.** The one the author names, or the one in the session that fits the format they need. If there is none, the build brief is the deliverable.
+3. **Write the build brief.** The medium, the template or a plain style, the rules, a spec block per slide, and the open queries. A builder in a fresh context sees only the brief, so the brief carries its own rules.
+4. **Hold the builder to the plan.** Titles word for word. The listed slides in order, with none added or dropped. Speaker text in the notes. Queries left visible, no invented numbers, and nothing overlapping.
+5. **Check what came back.** Read the built file and look at it as rendered. Compare it with the brief: count and order, titles, words, queries, visuals and fit. Text extraction cannot see overlap, so say when the deck was not seen as rendered. Send failures back by slide. Return the deck with a note on what was checked and what still needs the author.
 
 ## Critique
 
@@ -209,6 +220,7 @@ These are folklore or conventions with no test behind them, and enforcing them m
 - `References/storylines.md`: the storyline patterns for debrief and buy-in, with sequences, reasons and grades. Read when choosing or adapting a pattern.
 - `References/medium.md`: live, read-alone and both; what a speaker supplies that a page must print; the meeting after a pre-read; senior and expert audiences. Read before writing titles for a deck that will be read alone, and before rendering or converting any deck.
 - `References/slides.md`: slide-level rules and the slide spec format. Read in Slides mode.
+- `References/handoff.md`: the build brief format, the rules for the builder, a structured form for scripted builders, and the check of the built deck. Read in Hand-off mode.
 - `References/rubric.md`: the fixed review checklist. Read for every critique.
 - `References/examples.md`: one argument worked as a pre-read storyline and a meeting deck, both renderings of one slide, and a short critique. Read when the medium is both, or when unsure what a finished storyline or critique looks like.
 - `References/evidence.md`: the sources behind the grades, the folklore table and the known gaps. Read when the author asks for a source, or when a rule seems not to fit.

@@ -3,6 +3,19 @@
 Versions follow [Semantic Versioning](https://semver.org). A new skill or a new workflow in an
 existing skill is a minor bump; a fix to an existing skill's text or tooling is a patch.
 
+## 0.7.0 - 2026-11-28
+
+- **SlidePartner** gains a fifth mode, Hand-off. It passes an agreed slide spec to whatever builds
+  the file (a slide skill, a deck artifact type, a connector, a script) as a self-contained build
+  brief with ten rules for the builder, offers the same content as JSON for scripted builders, and
+  then checks the built deck against the brief: count and order, titles, words, queries, visuals
+  and fit, and whether each slide stands alone.
+- A fresh agent tested the hand-off end to end by building a .pptx from the worked example. The
+  first build added one axis value that was not in the brief and let a table run over a source
+  line. Text extraction caught the first and only a rendered view caught the second, so the check
+  now requires a rendered view for overlap and says so when none was available. Fourteen usability
+  notes from that run and seven findings from a second model were fixed before release.
+
 ## 0.6.0 - 2026-11-25
 
 - Added **SlidePartner**: a partner for working out how a slide deck should carry its content before
