@@ -11,6 +11,16 @@ Versions follow [Semantic Versioning](https://semver.org), with the rule it allo
 A plugin user receives a release only when the version in `.claude-plugin/plugin.json` changes,
 so every change under `skills/` ships with a version bump. `scripts/check.ts` enforces that.
 
+## 0.9.0 - 2026-11-29
+
+- New skill **PrinciplesReview**: a critical review of a document against Ray Dalio's *Principles:
+  Life and Work*. Fourteen lenses fold the five Life Principles and sixteen Work Principles into
+  questions a document can answer: nine core lenses, and five for meeting records, hiring and
+  pay, assessments of people, personal writing and arguments from economic cycles. `Coverage.md`
+  maps each of the 139 numbered principles to its lens, checked against the book's own tables. Each lens states where it stops applying, and every review ends with
+  a section on where the principles do not fit the case. It loads only when a request names Dalio
+  or asks whether work is principled, so no existing request changes owner.
+
 ## 0.8.1 - 2026-11-29
 
 - The README gains an **Updating** section: how to update each kind of install, how to turn on

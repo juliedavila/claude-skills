@@ -22,6 +22,7 @@ Each skill is a folder with a `SKILL.md` that Claude loads when a request matche
 | **ResilienceReview** | A new system, architecture or program should be reviewed for how it fails, how its defects get found and fixed, and how it recovers. |
 | **VisualizeReview** | A document, page or deck should be reviewed for whether its charts, diagrams, tables and layout carry the claims, and for what should have been a visual. |
 | **PanelReview** | A package should be reviewed from several angles at once. The review skills run in separate fresh contexts and their findings merge into one ranked review. |
+| **PrinciplesReview** | A memo, proposal, plan, strategy or set of team principles should be assessed against Ray Dalio's Principles. Fourteen lenses cover every numbered principle of the Life and Work Principles: nine for general work and five for meeting records, hiring and pay, assessments of people, personal writing and arguments from economic cycles. The review says where the principles do not fit the case. |
 | **BitterPillEngineering** | A prompt, rules file, `CLAUDE.md` or skill has grown and needs auditing for dead weight. |
 
 **Write: make something for a reader**
