@@ -1,9 +1,33 @@
 # Changelog
 
-Versions follow [Semantic Versioning](https://semver.org). A new skill or a new workflow in an
-existing skill is a minor bump; a fix to an existing skill's text or tooling is a patch.
+Versions follow [Semantic Versioning](https://semver.org), with the rule it allows before 1.0:
+
+- A **minor** version (0.8.0 to 0.9.0) adds a skill or a workflow, or changes what a skill does or
+  which requests it takes. An entry that does the second is marked **Changes behaviour** and says
+  what to expect.
+- A **patch** version (0.8.0 to 0.8.1) fixes text, tooling or documentation and never changes what
+  a skill returns or when it loads.
+
+A plugin user receives a release only when the version in `.claude-plugin/plugin.json` changes,
+so every change under `skills/` ships with a version bump. `scripts/check.ts` enforces that.
+
+## 0.8.1 - 2026-11-29
+
+- The README gains an **Updating** section: how to update each kind of install, how to turn on
+  auto-update for the plugin, and how to hold a version or go back to one.
+- This file states what a minor and a patch version may change, and marks entries that change
+  behaviour.
+- `scripts/check.ts` fails when anything under `skills/` has changed since the last tag and the
+  version has not, and when the current version has no entry here.
+- `scripts/release.ts` tags a version and publishes its entry from this file as a GitHub Release.
 
 ## 0.8.0 - 2026-11-28
+
+**Changes behaviour.** Every description was rewritten, so some requests now load a different
+skill than before: see "One owner for each common request" below. RedTeam's default is now eight
+agents where it was 32. RootCauseAnalysis and SystemsThinking run in the conversation where they
+used to run in a separate context. The Dalio skills, RootCauseAnalysis and FirstPrinciples return
+open questions where they used to fill in missing facts.
 
 An audit of all fifteen skills for fit and architecture, and the fixes it led to. Seven reviewers
 read every file and logged 105 findings, which folded into nineteen fixes. All nineteen are in this

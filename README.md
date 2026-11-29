@@ -82,6 +82,42 @@ Claude config directory.
 
 Use one route. Installing as a plugin and also linking the folders lists every skill twice.
 
+## Updating
+
+Each release has a version number, a tag and an entry in [CHANGELOG.md](CHANGELOG.md), and is
+published under [Releases](https://github.com/juliedavila/claude-skills/releases). Read the entry
+before you update: Claude Code shows no release notes when a plugin changes. An entry that changes
+what a skill does, or which requests it takes, is marked **Changes behaviour**.
+
+**Plugin install.** Claude Code does not update a plugin from a marketplace like this one unless
+you ask. Either update by hand:
+
+```
+/plugin marketplace update juliedavila-skills
+/reload-plugins
+```
+
+or turn on auto-update once, under `/plugin`, then Marketplaces, then `juliedavila-skills`. With
+it on, Claude Code fetches a new version during a session and loads it at the next start or
+after `/reload-plugins`.
+
+**Linked install.** Run `git pull` in your clone. The links follow it, and new skills appear
+after you run `bun scripts/install.ts` again.
+
+**Copied install.** Nothing updates a copied folder. Delete the copies and run
+`bun scripts/install.ts --copy` again, or switch to links.
+
+**Staying on a version, or going back.** Claude Code has no rollback command. To hold a version
+with the plugin route, remove the marketplace and add it again at a tag:
+
+```
+/plugin marketplace remove juliedavila-skills
+/plugin marketplace add juliedavila/claude-skills#v0.7.0
+/plugin install claude-skills@juliedavila-skills
+```
+
+With a clone, check out the tag: `git checkout v0.7.0`.
+
 ## Adding a skill
 
 Most skills are written in a private setup first, then ported here. A skill can also be
@@ -97,6 +133,16 @@ into your Claude config directory, and the port script will refuse to overwrite 
 
 Skills whose names start with an underscore are private by convention and the port script refuses
 them.
+
+## Releasing
+
+1. Bump `version` in `.claude-plugin/plugin.json` and add a `## X.Y.Z - YYYY-MM-DD` entry to
+   `CHANGELOG.md`. Mark the entry **Changes behaviour** when a skill returns something different
+   or takes different requests. `scripts/check.ts` fails if anything under `skills/` changed
+   since the last tag and the version did not.
+2. Commit.
+3. `bun scripts/release.ts` tags the version, pushes, and publishes the changelog entry as a
+   GitHub Release. It needs the GitHub CLI.
 
 ## Checks before every commit
 
