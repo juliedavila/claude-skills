@@ -1,6 +1,6 @@
 ---
 name: ResilienceReview
-description: "Reviews a design, architecture, operating model, runbook, automation or agent proposal, or a defect and vulnerability management program, for how the system will fail, how its defects get found and fixed, and how it and its people recover, through safety science and resilience engineering. Takes a package of artifacts (Markdown, PDF, decks, Word, images, links) and returns a balanced review: specific strengths, ranked holes with the mechanism behind each, and the smallest change that closes each one. Nine lenses, with the defect lifecycle (finding, triage, time to fix, class-level prevention, escape points) as a first-class lens. Two workflows: Review (full package) and Quick (one artifact). USE WHEN asked to review, critique, poke holes in or pressure-test a system design or program for safety, reliability, resilience or defect handling. NOT FOR investigating an incident that already happened (RootCauseAnalysis), reviewing how change flows to production (DeliveryReview), attacking an idea with no system behind it (RedTeam) or editing prose."
+description: "A review of how a system will fail and recover. Reads a design, architecture, operating model, runbook, automation or agent proposal, or a defect and vulnerability management program. USE WHEN asked to review, critique, poke holes in or pressure-test a new system, an architecture or a program for safety, reliability, resilience or defect handling, or to review a written postmortem for whether its lessons change the system. With no angle named, choose by what the document proposes: a new system or architecture belongs here. NOT FOR a change to process, pipeline, platform or teams (DeliveryReview), both angles at once (PanelReview), investigating an incident that already happened (RootCauseAnalysis), attacking an idea with no system behind it (RedTeam) or editing prose (WritingPartner). Works through nine safety and resilience lenses, including how defects get found, triaged, fixed and prevented as a class, and returns specific strengths, ranked holes with the mechanism behind each, and the smallest change that closes each one. Two workflows: Review, the default for any package including one file, and Quick, only when asked for a quick or first read."
 effort: high
 ---
 
@@ -12,7 +12,7 @@ The review is constructive and critical at once. It names what the proposal does
 
 ## Inputs
 
-A **package**: one or more artifacts that together make the proposal. A design doc, an architecture diagram, a runbook, a program charter, a deck, a link. Optional context from the user: the audience for the review, the decision being asked for, the stage (early idea, pre-approval, post-approval, in operation) and anything off limits.
+A **package**: one or more artifacts that together make the proposal. A design doc, an architecture diagram, a runbook, a program charter, a deck, a link. Optional context from the user: the audience for the review, the decision being asked for, the stage (early idea, pre-approval, approved and planning, mid-rollout, in operation) and anything off limits.
 
 If the user gives no context, infer the stage, the decision and the reader from the package and state the inferences at the top of the review. Do not interview the user before starting; anything you cannot infer becomes a question in the review.
 
@@ -22,15 +22,21 @@ If the user gives no context, infer the stage, the decision and the reader from 
 
 | Workflow | When | File |
 |---|---|---|
-| **Review** (default) | Any package, any size. Full pass across all lenses. | `Workflows/Review.md` |
-| **Quick** | One artifact, or the user wants a fast read. Top three strengths, top five holes, the one question that matters most. | `Workflows/Quick.md` |
+| **Review** (default) | Any package, any size, including a single file. Full pass across all lenses. | `Workflows/Review.md` |
+| **Quick** | Only when the user asks for a quick or first read, or names a time limit. One artifact only. Up to three strengths, up to five holes, limits and gaps, and the one question that matters most. | `Workflows/Quick.md` |
 
 Reference files, loaded by the workflows:
 
 - `Intake.md`: reading each artifact type, including decks with speaker notes, and building the proposal map, with the hazards and defect sources the map must carry.
-- `Lenses.md`: the nine lenses, each with questions, proposal smells, the thinkers behind it, and where the lens itself breaks.
+- `Lenses.md`: an index of the nine lenses, then each lens with questions, proposal smells, the thinkers behind it, and where the lens itself breaks.
 - `ReviewFormat.md`: the shape of the output, the rules each finding must meet, and the escape-point field for defect findings.
-- `Tools/extract.ts`: pulls slide text and speaker notes from `.pptx`, and body text from `.docx`, in order.
+- `Tools/extract.ts`: pulls slide text and speaker notes from `.pptx`, and body text from `.docx`, in order. It sits in this skill's own folder; `Intake.md` says how to run it and what to do without Bun.
+
+## Where this skill stops
+
+- **No angle named.** A new system or architecture is reviewed here. A change to process, pipeline, platform or teams goes to the DeliveryReview skill. A request for both angles goes to the PanelReview skill.
+- **Shared ground with DeliveryReview.** How change flows through the pipeline, and delivery measures, are owned there (its lenses 3 and 9). Here, lenses 3 and 9 ask only about defects and evidence of safety. DeliveryReview's lens 8 covers production and resilience in one lens; when failure, recovery, hazards or defect handling is the main subject, the review belongs here.
+- **Postmortems.** A written postmortem can be reviewed here, under lens 8, for whether its learning changes the system. Investigating the incident itself belongs to the RootCauseAnalysis skill.
 
 ## Principles
 

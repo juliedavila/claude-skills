@@ -1,7 +1,7 @@
 ---
 name: VisualizeReview
 effort: high
-description: "Reviews anything made for human eyes (a deck, a document, a web page, a one-pager, a dashboard mock) for how well its visual layer carries the narrative and the facts into the reader's head: whether each chart, diagram, table and layout makes one claim the reader gets faster and more accurately than from the prose, and which passages are a sequence, a comparison, a structure or a quantity trapped in text that should have been a visual. Returns a visual inventory, specific strengths, ranked holes with the mechanism behind each, and a sketch (Mermaid or text layout) for every visual that should exist and doesn't. Nine lenses from message and form fit through perception, integrity, cognitive load, narrative order, layout, diagram semantics and access, sized to what the author controls when the template is fixed. Two workflows: Review (full package) and Quick (one artifact). USE WHEN asked to review, critique or improve the visuals, charts, diagrams, figures, slides, layout or visual storytelling of a deck, document or page, or asked what should be a diagram. NOT FOR the prose itself (WritingPartner), the substance of the proposal (DeliveryReview, ResilienceReview), or producing final artwork."
+description: "A review of the visual layer of anything made for human eyes: a document, a web page, a one-pager, a dashboard mock, or the charts and diagrams in a deck. USE WHEN asked to review, critique or improve the charts, diagrams, figures, tables, layout or visual storytelling of a document, page or deck, asked what should be a diagram, or told that a document is a wall of text. NOT FOR whether a deck's argument, order or slide titles work (SlidePartner), the prose (WritingPartner), the substance of the proposal (DeliveryReview, ResilienceReview), several angles at once (PanelReview), or producing final artwork. Checks whether each chart, diagram, table and layout makes one claim the reader gets faster and more accurately than from prose, and which passages are a sequence, a comparison, a structure or a quantity trapped in text. Returns a visual inventory, specific strengths, ranked holes with the mechanism behind each, and sketches for the visuals that should exist and do not. Reviews only what the author controls when the template is fixed. Two workflows: Review, the default for any package including one file, and Quick, only when asked for a quick or first read."
 ---
 
 # VisualizeReview
@@ -22,16 +22,22 @@ If the user gives no context, infer the reader, the medium and the purpose from 
 
 | Workflow | When | File |
 |---|---|---|
-| **Review** (default) | Any package, any size. Inventory, full pass across the lenses, sketches for every missing visual. | `Workflows/Review.md` |
-| **Quick** | One artifact, or the user wants a fast read. Top three strengths, top five holes with at most two sketches, the one question that matters most. | `Workflows/Quick.md` |
+| **Review** (default) | Any package, any size, including a single file. Inventory, full pass across the lenses, sketches for every missing visual. | `Workflows/Review.md` |
+| **Quick** | Only when the user asks for a quick or first read, or names a time limit. One artifact only. Up to three strengths, up to five holes with at most two sketches, limits and gaps, and the one question that matters most. | `Workflows/Quick.md` |
 
 Reference files, loaded by the workflows:
 
 - `Intake.md`: getting a rendered view of each artifact type, running the media inventory, and building the proposal map with its visual inventory and its list of passages that want a visual.
-- `Lenses.md`: the nine lenses, each with questions, smells, strengths to name, the works behind it, and where the lens itself breaks, including the fixed-template rule.
+- `Lenses.md`: the fixed-template rule, an index of the nine lenses, then each lens with questions, smells, strengths to name, the works behind it, and where the lens itself breaks.
 - `ReviewFormat.md`: the shape of the output, the rules each finding must meet, and when a hole carries a sketch.
 - `Sketches.md`: how to write a sketch the authors can act on: which form for which structure, Mermaid patterns, text layouts for slides, table shapes.
-- `Tools/extract.ts`: slide text and speaker notes from `.pptx`, body text from `.docx`, and with `--inventory` a per-slide or per-section count of pictures, charts, diagrams, tables and words.
+- `Tools/extract.ts`: slide text and speaker notes from `.pptx`, body text from `.docx`, and with `--inventory` a per-slide or per-section count of pictures, charts, diagrams, tables and words. It sits in this skill's own folder; `Intake.md` says how to run it and what to do without Bun.
+
+## Where this skill stops
+
+- **Decks.** Whether a deck's argument is right, the order of its slides and the wording of its titles belong to the SlidePartner skill. This skill checks whether the charts, diagrams and layout carry the claim, in the order the deck already has. Asked only to "review my deck", with no word about visuals, say which of the two this review covers and name SlidePartner for the other.
+- **Several angles at once** go to the PanelReview skill.
+- **Prose and substance.** The sentences belong to WritingPartner, and whether the proposal is sound belongs to DeliveryReview or ResilienceReview.
 
 ## Principles
 
@@ -40,7 +46,7 @@ Reference files, loaded by the workflows:
 3. **One visual, one claim.** The test of a visual is whether its title can be written as a sentence the reader should believe after looking at it. If the title is a topic ("Q3 results"), the visual has not decided what it is for.
 4. **Argue from perception, not taste.** People read position and length accurately, angle and area poorly, color worst. Grouping, contrast and proximity are read before anything is consciously processed. Findings name the channel, the grouping or the load, not "looks cluttered".
 5. **Missing visuals are findings.** A sequence, a comparison, a structure, a quantity or a before-and-after left in prose is a hole with a sketch, ranked like any other.
-6. **Review what the author controls.** When the template, the brand system or the tool is fixed, the layout and typography lenses apply only to the choices still open: order, what goes on each slide, figure design, emphasis, alt text. Say so once rather than filing holes against the template.
+6. **Review what the author controls.** What a template, a brand system or a chart tool fixes is never a hole, under any lens. The rule is stated once, at the top of `Lenses.md` (the fixed-template rule).
 7. **Severity follows consequence.** Rank by what the reader will misunderstand, miss or decide wrongly if the hole stays open, not by how many lenses noticed it.
 8. **Suggestions are the smallest change that closes the hole.** Prefer "sort the bars and title the chart with the finding" over "redesign the dashboard". A sketch is a starting point, never the required final form.
 9. **Credit is specific.** "Nice charts" is not a strength. "Slide 9 puts the two cohorts on one axis so the gap is read as a length, and the title states it" is.
@@ -52,6 +58,6 @@ Reference files, loaded by the workflows:
 - **Tables are visuals.** A table is the right form for lookup and for exact values; a chart is the right form for comparison and pattern. Review a table for its reading order, its sort, its alignment and whether it should be a chart, and review a chart for whether it should be a table.
 - **Absence is a finding, but a careful one.** A page with no figures may be deliberate (a legal document, a plain-text policy). Phrase missing visuals as holes only where the reader would understand faster with one, and say what the figure would carry.
 - **Sketches are proposals.** A Mermaid block shows the structure the authors should draw; it is not the finished figure, and the review says what the real version needs (data, a tool, a designer) when that matters.
-- **Don't review the brand you imagine.** When a palette or a typeface looks wrong, ask whether it is mandated before filing it; the fixed-template rule exists for this.
+- **Don't review the brand you imagine.** A palette or a typeface that looks wrong may be mandated. The fixed-template rule in `Lenses.md` says what to do when you cannot tell.
 - **Accessibility is not a lens you skip for internal decks.** Color-blind readers are about one in twelve men; a chart that encodes the finding in red versus green alone has hidden it from someone in most rooms.
 - **Keep confidential detail out of quotes.** When the review will travel further than the authors, describe the visual rather than reproducing its numbers.

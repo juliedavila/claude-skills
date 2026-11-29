@@ -10,10 +10,9 @@ unconsciously reverted to shortcuts that preserve the sensation of fluency: grou
 surface similarity rather than by cause, copying a structure rather than deciding it, producing
 a clean artifact that encodes nothing.
 
-This is the most dangerous failure mode in the entire source corpus of 230 videos, and it is
-named exactly once. Every other video would score such a learner as succeeding, because the
-visible output satisfies every stated criterion. The map looks right. The notes look right. The
-session felt productive.
+This failure is dangerous because nothing visible reports it. A check of the output would score
+such a learner as succeeding, because the output satisfies every stated criterion. The map looks
+right. The notes look right. The session felt productive.
 
 Drift is not a character failure and should never be framed as one. It is what practice does
 under load: it optimises toward the version that feels the same and costs less. Expect it, check
@@ -21,10 +20,21 @@ for it on a schedule, and repair it without ceremony.
 
 ## Steps
 
+Before step 1, read the learning log's "Practice log" section for the last two weeks, or ask the
+user to paste it (see "Records" in SKILL.md).
+
 ### 1. Choose a recent artifact, at random rather than by choice
 
-Take something made in the last two weeks. Do not let the person select it, because selection
-finds the best one and the best one is not the question. Random selection is the whole method.
+Take something made in the last two weeks: notes, a map, a summary, a worked problem. Do not let
+the person select it, because selection finds the best one and the best one is not the question.
+Random selection is the whole method.
+
+How to pick. If you can read the folder where the person keeps this work, list what changed in
+the last two weeks yourself. If you cannot, ask the person to list everything they made in that
+time, by title only, and to number the list. The practice log shows whether the list is complete.
+Then choose the number yourself, by a means the person does not control, such as the digits of
+the current time. Do not take the first item or the one they describe most warmly. Ask them to
+paste or open that one artifact, so that you can ask about its actual groupings in step 2.
 
 ### 2. Close the source, and ask for the reasoning
 
@@ -71,7 +81,9 @@ changes nothing.
 
 Fortnightly is a reasonable default while a practice is young, monthly once it is established.
 Put it on the calendar now, because a drift check that depends on suspecting drift will never
-run. The whole premise is that drift does not feel like anything.
+run. The whole premise is that drift does not feel like anything. Create the calendar event if
+you can; otherwise give the user the date and the event title to add. Write the date into the
+log's "Tripwires and check dates" section as well (see "Records" in SKILL.md).
 
 ## Output
 
@@ -87,9 +99,10 @@ next check date.
   under test. The artifact looking right is the failure mode, not a defence against it.
 - **Never let the person pick the artifact.** Selection defeats random sampling, and the
   instinct to pick a good one is itself worth naming when it appears.
-- **Do not run this as a quiz on content.** Content recall is `Internalize`'s cold-recall gate
-  and it belongs there. This workflow tests whether the *thinking* is still happening, which is
-  a different question with a different failure mode.
+- **Do not run this as a quiz on content.** Recall of content is a different test and is not
+  this skill's. If the Internalize skill is installed, use it for that; if it is not, leave
+  content recall out and say so. This workflow tests whether the *thinking* is still happening,
+  which is a different question with a different failure mode.
 - **Drift after a period of high load is expected, not diagnostic of the person.** Frame it as
   what practice does under pressure. A shame frame reliably produces avoidance of the next
   check, which removes the only instrument that works.

@@ -4,13 +4,13 @@
 
 Walk down from visible **events** to the **mental models** that produced them. Most analysis stops at the top layer; durable fixes live at the bottom two.
 
-The Iceberg Model (popularized by Michael Goodman and the Academy for Systemic Change) asserts that 90% of what generates behavior is below the waterline. Treating symptoms leaves the generator intact, which is why "the same thing keeps happening."
+The Iceberg Model holds that most of what generates behavior sits below the waterline. Treating symptoms leaves the generator intact, which is why "the same thing keeps happening."
 
 ## Invocation
 
 This workflow is invoked:
 1. **Directly by the user:** "iceberg this", "walk down the iceberg", "why does this keep happening"
-2. **By the RootCauseAnalysis skill** — its Postmortem workflow hands off to Iceberg when patterns repeat across incidents
+2. **After a RootCauseAnalysis run:** its Postmortem record ends with a pattern check, and names this workflow as the next step when different failures trace back to the same area or an earlier fix contributed. The user then brings those findings here.
 
 ## The Four Layers
 
@@ -61,7 +61,9 @@ PATTERNS:
 - Are there similar patterns in adjacent systems/teams?
 ```
 
-If no pattern exists — this was a one-time event. Iceberg is not the right tool; go to Postmortem (RootCauseAnalysis) for a single-incident analysis. If a pattern exists, continue down.
+If no pattern exists, this was a one-time event. Iceberg is not the right tool; go to Postmortem (RootCauseAnalysis) for a single-incident analysis. If a pattern exists, continue down.
+
+The pattern has to come from what you were given: earlier incidents, a count, a history of fixes that did not hold. Do not assume one. If the user described a single event and said nothing about recurrence, ask whether it has happened before, or return that as a query and stop at the gate above. If the same failure has repeated and nobody has yet traced its cause, that tracing is RootCauseAnalysis work; this workflow takes over once fixes have been tried and the problem came back, or once different failures point at the same area.
 
 Common pattern shapes:
 - **Recurring** — same thing, same shape, intermittent frequency
@@ -175,7 +177,12 @@ INTERVENTION CANDIDATES:
 - Structural fix: [the real lever]
 - Mental-model shift: [the durable change]
 
-RECOMMENDED: [which layer to target given cost/benefit]
+RECOMMENDED: [which layer to target, the first move there, and why; the choice among candidates is the user's]
+
+INFERRED, NOT GIVEN: [each pattern, structure or belief above that you inferred, with the observation that would confirm it]
+
+OPEN QUERIES:
+- [Q1: ...]
 ```
 
 ## Worked Example
@@ -220,9 +227,4 @@ RECOMMENDED: structural fix (post-deploy p99 gate + ownership). Patches alone ar
 
 - Feeds **CausalLoop** when Layer 3 structure is a feedback loop that deserves explicit diagramming.
 - Feeds **FindArchetype** when Layer 2 pattern matches a known systems archetype.
-- Handoffs to **RootCauseAnalysis/Postmortem** if the investigation reveals a single incident rather than a pattern.
-- Output informs acceptance criteria for the fix: structural criteria, not just symptom criteria.
-
-## Attribution
-
-Iceberg Model popularized in *The Fifth Discipline Fieldbook* (Senge et al., 1994); four-layer formulation from Michael Goodman / Academy for Systemic Change. Leverage-by-layer principle: Donella Meadows, *Thinking in Systems*.
+- Points to **RootCauseAnalysis** (Postmortem) if the investigation reveals a single incident and no pattern. Say so in what you hand back.

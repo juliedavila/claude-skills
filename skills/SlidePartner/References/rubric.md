@@ -1,4 +1,43 @@
-# Review rubric
+# Critique: the procedure and the review rubric
+
+Read this file for every critique. It holds all of Critique mode: what to settle before reading, the two passes, the prompt for the cold-audience reviewer, the fixed checklist, the verdict and the note. Critique returns a note and leaves the deck itself unedited.
+
+## Running a critique
+
+**Before reading.** If the author gave no intake, the checklist section says how to review against an inferred medium and purpose. If they gave no statement of the deck's point, proceed, and make that the first question back.
+
+There are two passes. Both are best run in a fresh context that sees only the deck and the intake summary, because a reviewer who shares the author's context cannot see what the slides leave out. Use a subagent when the host allows it, and give it the prompt below with nothing from the working session. Otherwise read deliberately as the named audience, and record in the note that the review ran in the same context.
+
+**Pass 1, the cold audience.** Read only the titles in order and write the argument they make, the ask, and where it stops making sense. Then go through the whole deck in its medium: read each page alone for a pre-read, imagine hearing it once at the speaker's pace for a deck presented to a large room, or take each page as something to point at and question for a deck talked through at a table. List every term, chart or step that could not be followed from what the audience would have in front of them. If the restated point or ask differs from the intake, that is the top finding.
+
+**The cold-audience prompt.** Fill in the bracketed parts from the intake and give the reviewer this and the deck, with no other material.
+
+```
+You are [the audience: who they are, what they already know, and their stance]. You have never seen the conversation this deck came from. You know only what this audience would normally know.
+The deck will be [presented to a large room / talked through at a table / read alone]. It is meant to [inform you / win a decision from you].
+
+First read only the slide titles, in order. Then answer:
+1. In one sentence, what argument do the titles make?
+2. In one sentence, what are you being asked to do or decide? Say "none" if there is no ask.
+3. At which title did the argument stop making sense, and why?
+
+Then go through the whole deck the way you would meet it: [each page alone, with no author to ask / each slide once, at a speaker's pace, with the notes as the speaker's words / each page as something you would point at and question].
+4. List every term, chart, number or step you could not follow from what you would have in front of you, with the slide number and the reason.
+5. Which slide would you ask to go back to, and where would you stop paying attention?
+
+Suggest no fixes, and do not comment on design. Be literal: if something is not on the slide or in the speaker's words, you do not know it.
+
+DECK:
+[the deck, or the titles list when that is all there is]
+```
+
+**Pass 2, the rubric.** Work through the checklist below in order, with the four labels and the folding rule it gives. Then rank the findings by what the audience would misunderstand or decide wrongly. Argument and sequence come before slide-level findings.
+
+Look at slides as rendered whenever the visual matters. Extracted text shows what a slide says and hides what it shows. If `VisualizeReview` is installed, its extractor reads `.pptx` text and notes and its Intake file explains how to get a rendered view. When only an outline or a list of titles was provided, say so and mark the slide-level checks NOT SEEN.
+
+Then give the verdict and write the note, as the last two sections of this file describe.
+
+## The checklist
 
 This checklist is fixed on purpose. A reviewer who invents criteria while reading produces a different review each time, and audiences who sense that a deck is off usually cannot say why. Work through every item in order and give each one of four labels:
 
@@ -15,7 +54,7 @@ Review against the medium and purpose the author stated. If they were not stated
 
 ## Fit
 
-**F1. Medium.** Is the deck rendered for the way it will be met? FLAG a deck that will be read alone and holds only titles, pictures and fragments. FLAG a deck that will be presented and holds paragraphs. FLAG one file doing both jobs when the audience for each is real. Do not flag density in a small-room discussion deck or a pre-read.
+**F1. Medium.** Is the deck rendered for the way it will be met? FLAG a deck that will be read alone and holds only titles, pictures and fragments. FLAG a deck that will be presented to a large room and holds paragraphs. FLAG a deck for a table whose pages give the group nothing to point at. FLAG one file doing both jobs when the audience for each is real. Do not flag density in a small-room discussion deck or a pre-read.
 
 **F2. Purpose.** Can a cold audience tell whether they are being informed or asked to decide? FLAG a buy-in deck whose ask never appears as an action. FLAG a deck that mixes a full debrief and a full pitch with no seam between them. FLAG a debrief only when its content plainly calls for a choice and the deck leaves that choice unnamed. A debrief that informs and asks for nothing passes.
 
@@ -89,7 +128,7 @@ Apply to decks that ask for a decision. Otherwise N/A.
 
 ## Rendering for a live deck
 
-Apply to decks that will be presented. Otherwise N/A.
+Apply to decks that will be presented. Otherwise N/A. For a deck talked through at a table, apply L2 and L4 as written, mark L3 N/A, and read L1 against the small-room rules in `medium.md`: the few sentences the group will point at pass, and a script on the page is still a FLAG.
 
 **L1. Voice has room.** FLAG slides that hold the script, most of all beside a figure. FLAG a point that lives only in the speaker's words while a dense slide competes with it.
 
@@ -136,3 +175,34 @@ Apply to every content slide. Report the worst three or four cases of each, not 
 ## What this rubric does not cover
 
 Say so in the note under "Not reviewed": whether the numbers and facts are right, chart and diagram design (`VisualizeReview`), sentence-level wording (`WritingPartner`), the merit of the proposal itself, and delivery.
+
+## The verdict
+
+Give one of four verdicts, in these words. Ready: nothing would mislead the audience. Fix the slides: the claims and their order hold, and individual slides need work. Reorder: the claims exist and the sequence is wrong. Rebuild the storyline: the point cannot be restated from the deck, or the titles are not claims.
+
+**Proposed storyline.** For Reorder and Rebuild, return a revised titles list beside the findings. The deck stays untouched. When the deck gives too little to write real claims, return claim frames with queries, such as "Churn rose because [A2: the cause the data supports]", and say that they are frames.
+
+## The note
+
+```markdown
+**The deck as a cold audience took it:** <the argument from the titles, and the ask, one sentence each>. Matches your intent: yes / no (<what differs>) / unknown, no point was stated.
+**Medium and purpose reviewed against:** <stated or inferred>
+**How this was read:** <fresh context / same context as the author's material> · <rendered slides / extracted text / titles only>
+**Verdict:** Ready / Fix the slides / Reorder / Rebuild the storyline. <confidence, in a plain sentence>
+**What works:** <up to three specific strengths with slide numbers, or "nothing at this level yet">
+**Top issues:** <the three findings that matter most>
+**Not reviewed:** <for example whether the numbers are right, chart design, delivery>
+
+| Rank | Checks | Slide | What it says or shows | Problem | Smallest fix |
+|---|---|---|---|---|---|
+
+**Passed:** <check IDs> · **N/A:** <check IDs> · **Not seen:** <check IDs>
+**Proposed storyline:** <the revised titles list or claim frames, for Reorder and Rebuild>
+**Questions for you:** A1 ... A2 ...
+```
+
+The table holds findings only. Rubric check IDs (F, S, Q, D, B, L, R, X) name checks, and author queries are numbered A1, A2 so the two never collide.
+
+## As a seat on a panel
+
+When `PanelReview` gives this skill a seat, the seat runs Critique mode, in the full panel and in the quick one alike. This skill has no shorter review and no Intake file, so read the package directly, as "Running a critique" describes. Write the note in the format above with every label kept, because the merge reads those labels. Two things help the merge. Findings here carry a rank and no severity, so state in the "Problem" column what the audience would misunderstand or decide wrongly, and the merge can assign a severity from that. The verdict and, for Reorder and Rebuild, the proposed storyline are this seat's main product, so keep them whole under their own labels.

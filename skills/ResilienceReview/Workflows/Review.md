@@ -6,13 +6,13 @@ Full review of a proposal package across the applicable lenses.
 
 1. **Collect the package.** List every artifact the user gave or linked. If a link cannot be reached, say so and continue with the rest; do not stop the review over one missing file unless it is the main document.
 
-2. **Read everything.** Follow `Intake.md` for each artifact type. Extract deck notes with `Tools/extract.ts`. Do not start judging during the read; note page, slide and diagram references as you go.
+2. **Read everything.** Follow `Intake.md` for each artifact type. Extract deck notes with the extract tool, run the way `Intake.md` says. Do not start judging during the read; note page, slide and diagram references as you go.
 
 3. **Write the proposal map.** Per `Intake.md`, including the hazards the package names and the defect sources it touches. If the stated problem is unclear, write the most plausible reading and flag it as the first question for the authors. Decide and record which meaning of safety the package uses.
 
 4. **Steelman.** Write two or three sentences stating the strongest version of the case for this proposal, including the hazard it reduces or the defect handling it improves over the current state. Keep it in the review under "The proposal as we read it".
 
-5. **Choose lenses.** Read `Lenses.md`. Pick every lens this proposal touches, and record the ones skipped with the reason. A broad proposal can touch all nine; that is fine as long as each lens yields a finding or a strength, not padding. Lens 3 applies whenever the proposal adds, removes or changes a defect source, or changes who fixes what.
+5. **Choose lenses.** Read `Lenses.md`, and with it the "Rules for each finding" section of `ReviewFormat.md`, which holds the severity definitions used in step 7. Pick every lens this proposal touches, and record the ones skipped with the reason. A broad proposal can touch all nine; that is fine as long as each lens yields a finding or a strength, not padding. Lens 3 applies whenever the proposal adds, removes or changes a defect source, or changes who fixes what.
 
 6. **Apply each lens.** For each chosen lens, work through its questions against the map and the artifacts. Collect candidate strengths and candidate holes with citations. Check each candidate hole against the lens's "where this lens breaks" section and the proposal's stated constraints before keeping it.
 

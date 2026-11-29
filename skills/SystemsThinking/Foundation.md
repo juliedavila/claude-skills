@@ -1,6 +1,6 @@
 # SystemsThinking — Foundation
 
-Canonical reference on the theorists and frameworks behind this skill. Load on demand when depth is needed beyond the workflows.
+Reference on the theorists and frameworks behind this skill. Read it only when the user asks where a model comes from, asks for a citation, or asks about stock-and-flow notation. The workflows are complete without it. This file and the one attribution line in SKILL.md hold the skill's sources; the workflow files do not repeat them.
 
 ## The Four Layers — Iceberg Model
 
@@ -68,7 +68,7 @@ CLDs show qualitative structure. Stock-and-flow diagrams add quantitative precis
 
 ### Policy Resistance
 
-The tendency for system interventions to be defeated by the system's response to the intervention. The system pushes back. From Sterman (*Business Dynamics*, 2000): "Policy resistance arises from complex system dynamics, leading to unintended consequences of interventions."
+The tendency for system interventions to be defeated by the system's response to the intervention. The system pushes back. John Sterman's *Business Dynamics* (2000) treats policy resistance as a product of feedback the policy maker did not account for.
 
 **Mechanism:** Any intervention in a system with feedback changes the system's behavior, which changes the conditions that motivated the intervention. Actors in the system respond to the intervention in ways that partially or fully offset it.
 
@@ -91,7 +91,7 @@ Two parties whose actions are individually rational and well-intentioned, but wh
 
 ### Fixes That Fail (cognitive)
 
-Research by Sterman (1989) shows that even trained managers systematically underestimate the effects of delays in feedback systems when managing simulated systems. The implication: humans are cognitively biased toward fixes that fail. Systems thinking is the countermeasure.
+John Sterman's experiment "Modeling Managerial Behavior: Misperceptions of Feedback in a Dynamic Decision Making Experiment" (*Management Science*, 1989) had subjects manage a simulated inventory system. They performed poorly, and the paper traces this to misperceptions of feedback, including the effect of delays. This skill's reading of that result: people lean toward fixes that fail, and drawing the loops is a countermeasure.
 
 ## Key Practitioners
 
@@ -101,14 +101,14 @@ Research by Sterman (1989) shows that even trained managers systematically under
 - *Thinking in Systems* (2008, posthumous)
 - "Leverage Points: Places to Intervene in a System" (1999, *Whole Earth*) — freely available at donellameadows.org
 
-Her framing of stocks, flows, feedback loops, and leverage points is the canonical quantitative foundation for modern systems thinking. The leverage points essay is the single most cited systems thinking document.
+Her framing of stocks, flows, feedback loops, and leverage points is the foundation this skill works from.
 
 ### Peter Senge
 
 - *The Fifth Discipline* (1990)
 - *The Fifth Discipline Fieldbook* (1994, with others)
 
-Synthesized system dynamics from Forrester with organizational learning theory. Introduced the "five disciplines" framework and codified (with Goodman, Kiefer, and Kemeny) the systems archetypes as a practical vocabulary for organizational analysis. Remains the entry point for most organizational systems thinking practitioners.
+Synthesized system dynamics from Forrester with organizational learning theory. Introduced the "five disciplines" framework, and named and popularized the systems archetypes as a practical vocabulary for organizational analysis. The archetype work drew on colleagues including Michael Goodman and Jennifer Kemeny, and on patterns that Forrester, the Meadowses and others in system dynamics had studied earlier.
 
 ### Jay Forrester (1918-2016)
 
@@ -116,7 +116,7 @@ Synthesized system dynamics from Forrester with organizational learning theory. 
 - *Urban Dynamics* (1969)
 - *World Dynamics* (1971)
 
-Invented system dynamics and the stock-and-flow notation at MIT. Founded the System Dynamics Society. His core claim: counterintuitive behavior of complex systems is not mysterious — it is the predictable output of feedback loop structure. Modern tool chain: Vensim, Stella (direct descendants of his Dynamo simulation language).
+Founded the field of system dynamics at MIT, with its stock-and-flow notation. His core claim: counterintuitive behavior of complex systems is the predictable output of feedback loop structure. Modern tool chain: Vensim, Stella (direct descendants of his Dynamo simulation language).
 
 ### Russell Ackoff (1919-2009)
 
@@ -125,14 +125,6 @@ Invented system dynamics and the stock-and-flow notation at MIT. Founded the Sys
 - *Systems Thinking for Curious Managers* (2010)
 
 Introduced the concept of the "mess" — an interconnected system of problems that cannot be solved by decomposing them into parts. His core distinction: **problems can be solved, messes must be dissolved** (by redesigning the system that generates them). Interactive planning (idealized redesign) is his methodology. F-Laws are his 100+ distilled observations on organizational dysfunction.
-
-### Fritjof Capra
-
-- *The Tao of Physics* (1975)
-- *The Web of Life* (1996)
-- *The Systems View of Life* (2014, with Pier Luigi Luisi)
-
-Bridges systems thinking, ecology, and living systems theory. His contribution: all living systems are networks of autopoietic (self-producing) components; understanding them requires relational thinking, not reductionist decomposition. Less quantitative than Forrester/Meadows but influential in framing systems thinking as a philosophy of science, not just a modeling technique.
 
 ### Joseph Novak
 
@@ -145,13 +137,13 @@ Developed concept mapping as a knowledge representation technique grounded in Da
 
 - *Business Dynamics: Systems Thinking and Modeling for a Complex World* (McGraw-Hill, 2000)
 
-The modern comprehensive reference for system dynamics practice. Sterman's (1989) behavioral research on managerial decision-making in dynamic systems is the foundation for understanding why humans are systematically bad at reasoning about feedback and delay.
+The modern comprehensive reference for system dynamics practice. Sterman's 1989 experiment, cited above, is this skill's source for the claim that people reason poorly about feedback and delay.
 
 ## When Systems Thinking is the Wrong Tool
 
 - **The problem is genuinely complicated rather than complex.** A complicated problem (e.g., "our database query is slow") has a knowable cause-effect chain. Decompose it, analyze the parts, fix the bottleneck. No feedback loops needed.
 - **Speed is the only constraint.** In acute crisis, the firefighting response (event-level) is correct. Systems analysis during an outage is malpractice. Fix first, analyze after.
-- **The Cynefin domain is Simple (Clear).** Best practices exist, cause-effect is obvious, and applying the practice is sufficient. Overthinking simple domains with systems models wastes time.
+- **The situation is simple.** Best practices exist, cause and effect are obvious, and applying the practice is sufficient. A systems model adds nothing there.
 - **Stakeholders cannot agree on system boundaries.** A CLD built on contested variable definitions is worse than no CLD — it provides false precision while obscuring the real disagreement.
 - **The organization lacks the capacity to act on structural interventions.** If mental model and structural changes are not politically possible, identifying them as leverage points produces frustration, not change. Sometimes the achievable intervention is a parameter (LP 12), and that is the correct choice given constraints.
 
@@ -165,4 +157,4 @@ The modern comprehensive reference for system dynamics practice. Sterman's (1989
 - Forrester, J. (1961). *Industrial Dynamics*. MIT Press.
 - Sterman, J. (2000). *Business Dynamics*. McGraw-Hill.
 - Ackoff, R. (1999). *Re-Creating the Corporation*. Oxford University Press.
-- Capra, F. (1996). *The Web of Life*. Anchor Books.
+- Sterman, J. (1989). "Modeling Managerial Behavior: Misperceptions of Feedback in a Dynamic Decision Making Experiment." *Management Science* 35(3), 321-339.

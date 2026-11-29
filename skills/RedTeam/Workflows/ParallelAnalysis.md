@@ -1,63 +1,85 @@
 # Red Team Parallel Analysis Workflow
 
-## Overview
+Structured adversarial review of an argument, borrowed from the red teams that attack a plan before an opponent can. The argument is broken into atomic claims, the claims are attacked from distinct expert perspectives, the findings are synthesized, and the run ends with a steelman, a counter-argument and a ranked list of weaknesses with a fix for each.
 
-Military-grade adversarial analysis using parallel agent deployment. Breaks arguments into atomic components, attacks from 32 different expert perspectives simultaneously, synthesizes findings, and produces the ultimate counter-argument.
-
-**Key Philosophy:** This is NOT about nitpicking or being contrarian. It's about finding the fundamental flaw in an argument's logic - the assumption that, if challenged, causes the entire structure to collapse.
+**Key philosophy:** This is not nitpicking and it is not contrarianism. The aim is to find the flaw the argument cannot survive: the assumption that, if it is false, brings the structure down.
 
 ---
 
-## The Five Phases
+## The Phases
 
-### PHASE 1: DECOMPOSITION
-Break the argument into 24 atomic claims using storyexplanation methodology.
+Before Phase 1, choose the size (Step 0).
 
-### PHASE 2: PARALLEL ANALYSIS
-Launch 32 specialized agents (8 each: engineers, architects, pentesters, interns) with unique personalities to examine BOTH strengths AND weaknesses from their perspective.
+1. **Decomposition.** Extract the argument, classify its constraints and assumptions, and break it into atomic claims.
+2. **Attack.** The perspectives examine both strengths and weaknesses. Solo: you, in four roles. Panel: eight agents. Full: thirty-two agents.
+3. **Synthesis.** Collect the analyses and find where they converge.
+4. **Steelman.** Eight points, 12-16 words each, for the strongest version of the argument.
+5. **Counter-argument.** Eight points, 12-16 words each, for the strongest rebuttal of the steelman.
+6. **Ranked weaknesses.** Every weakness, ranked by severity, with its confidence and a fix or a mitigation.
 
-### PHASE 3: SYNTHESIS
-Collect all 32 analyses and identify convergent insights (both supporting and opposing).
+---
 
-### PHASE 4: STEELMAN
-Produce an 8-point story explanation (12-16 words each) representing the STRONGEST possible version of the original argument.
+## Step 0: Choose the Size and State the Cost
 
-### PHASE 5: COUNTER-ARGUMENT
-Produce an 8-point story explanation (12-16 words each) representing the strongest possible rebuttal.
+| Size | Perspectives | Choose it when |
+|---|---|---|
+| **Solo** | 4 (you take each role in turn) | The host has no tool for starting subagents, or the user wants a quick or cheap pass |
+| **Panel** | 8 agents, two per role | The host can start subagents. This is the default. |
+| **Full** | 32 agents, eight per role | The user asked for the full run, or said yes to the cost notice |
+
+If the host can start subagents but not eight at once, run Panel in batches. If it cannot start any, run Solo and say so in the output.
+
+**Cost notice, required before launching more than eight agents.** Tell the user:
+
+1. How many agents will run.
+2. A rough cost and how you reached it. Count the words in the argument, the claim list and the agent prompt, multiply by the number of agents, and add a short reply from each (about 200 words). Give the total in words or tokens. Give a money figure only if the host shows you a price.
+3. That the figure is a guess, because each agent also carries overhead you cannot see.
+4. That Panel covers the same four roles with a quarter of the agents.
+
+Then wait for a yes. If the answer is no, or there is no answer, run Panel.
 
 ---
 
 ## PHASE 1: Decomposition Protocol
 
-### Step 1.0: First Principles Deconstruction (NEW)
-**Before traditional decomposition, invoke FirstPrinciples/Deconstruct:**
-
-```
-→ FirstPrinciples/Deconstruct on the argument
-```
-
-This surfaces:
-- What the argument is actually made of (constituent parts)
-- The fundamental truths vs. assumed truths
-- The gap between stated components and actual components
-
-Output feeds into Step 1.1.
-
 ### Step 1.1: Extract the Core Argument
 Read the content and identify:
 - The central thesis (one sentence)
 - The key supporting claims (numbered list)
-- The implicit assumptions (what must be true for this to work)
-- The logical chain (A → B → C → conclusion)
+- The logical chain from premises to conclusion
 
-### Step 1.2: Break Into 24 Atomic Pieces
-Using storyexplanation methodology, decompose the argument into exactly 24 discrete claims:
+If the argument is a bare proposal with no reasons given, list the claims it has to be relying on and mark each one "(implied)" in the claim list. Ask the user for the goal when you can. In the output, mark "(inferred)" on every steelman point, counter-argument point and ranked weakness that rests on an implied claim, at the place it appears. One blanket line saying the reasons were inferred is not enough. The tag does not count toward the 12-16 words.
+
+### Step 1.2: Classify the Constraints and Assumptions
+
+The attack needs the argument's assumptions in the open, so this step runs here, once, before any attacker starts.
+
+If the FirstPrinciples skill is installed, use two parts of it and no more. From Deconstruct, take Steps 1, 2 and 4, which list what the argument is made of: the parts it treats as given and what must be true for it to work. Skip Steps 3 and 5, whose questions about materials and real cost do not apply to an argument. From Challenge, take Steps 1, 2 and 5: list every constraint and assumption, classify each, and find the hidden ones. Skip its separate tables, its list of constraints worth challenging and its recommended actions. If FirstPrinciples is not installed, do the step yourself:
+
+1. List what the argument is made of: the parts it treats as given, and what must be true for it to work.
+2. Label each item with one class:
+   - **HARD**: a law of nature, a mathematical fact, or a measured fact about the world. It cannot be attacked.
+   - **BINDING**: a law, a signed contract or a compliance duty. People made it, and it stays in force until someone with authority changes it.
+   - **SOFT**: a policy, a choice or a convention the organization could change.
+   - **ASSUMPTION**: a belief nobody has checked. This is the prime target.
+
+The most damaging critiques usually target something the argument treats as HARD that is in fact SOFT or an ASSUMPTION.
+
+Either way, the output of this step is one table with a row for each stated constraint and assumption:
+
+```
+| Item | Class (HARD / BINDING / SOFT / ASSUMPTION) | Why it is in that class |
+```
+
+A claimed law, contract or compliance duty that nobody has read is BINDING, marked unverified. This one table goes to every attacker in Phase 2 and is reused in Phase 5.
+
+### Step 1.3: Break Into Atomic Claims
+Decompose the argument into discrete claims, up to 24. Use fewer when the argument has fewer; never pad or split a claim to reach a number.
 
 ```
 CLAIM 1: [First atomic claim from the argument]
 CLAIM 2: [Second atomic claim]
 ...
-CLAIM 24: [Twenty-fourth atomic claim]
 ```
 
 Each claim should be:
@@ -67,16 +89,33 @@ Each claim should be:
 
 ---
 
-## PHASE 2: Parallel Agent Deployment
+## PHASE 2: The Attack
 
-### Launch Protocol
-Deploy 32 agents in a SINGLE message with multiple Task tool calls. Each agent receives:
+Every perspective receives the same four things:
 1. The full original argument
-2. The 24-claim decomposition
-3. Their specific personality and attack angle
-4. Instructions to return a focused critique
+2. The claim list from Step 1.3
+3. The classification from Step 1.2
+4. Its role, personality and attack angle
 
-### Agent Roster: 8 Engineers
+### Solo
+
+Take the four roles one at a time: engineer, architect, pentester, intern. For each role, write the analysis in the output format of the prompt template below, drawing on that role's roster for angles. Finish one role before starting the next, and do not go back to revise an earlier role in light of a later one. Then continue to Phase 3.
+
+State in the final output that Solo was used and that the four perspectives shared one reader, so agreement between them is not independent confirmation.
+
+### Panel
+
+Launch eight agents in a single message with the host's subagent tool: EN-6, EN-7, AR-2, AR-5, PT-3, PT-4, IN-1 and IN-8 from the rosters below. Swap in another agent from the same role when the topic makes its angle a better fit.
+
+### Full
+
+After the user has said yes to the cost notice, launch all thirty-two agents in a single message with the host's subagent tool, or in batches when the host limits how many can run at once.
+
+### The Rosters
+
+Each role has eight agents. Full uses every row. Panel uses the eight named above. Solo uses the rows as a source of angles for each role.
+
+### Roster: Engineers
 
 Each focuses on **technical and logical rigor**:
 
@@ -91,7 +130,7 @@ Each focuses on **technical and logical rigor**:
 | EN-7 | **The Failure Mode Analyst** - Thinks only about how things break. | "Here are 5 ways this fails catastrophically." |
 | EN-8 | **The Technical Debt Accountant** - Calculates hidden costs. | "The real price of this approach is..." |
 
-### Agent Roster: 8 Architects
+### Roster: Architects
 
 Each focuses on **structural and systemic issues**:
 
@@ -106,7 +145,7 @@ Each focuses on **structural and systemic issues**:
 | AR-7 | **The Scalability Skeptic** - What works for 10 doesn't work for 10,000. | "This can't scale because..." |
 | AR-8 | **The Reversibility Analyst** - Some decisions can't be undone. | "Once you do this, you can't go back, and here's why that's bad." |
 
-### Agent Roster: 8 Pentesters
+### Roster: Pentesters
 
 Each focuses on **adversarial and security thinking**:
 
@@ -121,7 +160,7 @@ Each focuses on **adversarial and security thinking**:
 | PT-7 | **The Threat Modeler** - Maps attack surfaces systematically. | "You've left this entire surface undefended." |
 | PT-8 | **The Asymmetry Spotter** - Finds where defenders are outmatched. | "Attackers have unlimited time; defenders don't." |
 
-### Agent Roster: 8 Interns
+### Roster: Interns
 
 Each brings **fresh eyes and unconventional perspectives**:
 
@@ -138,7 +177,7 @@ Each brings **fresh eyes and unconventional perspectives**:
 
 ### Agent Prompt Template
 
-Each agent receives this prompt (customized with their personality):
+Each agent receives this prompt (customized with its personality):
 
 ```
 # BALANCED ANALYSIS - [AGENT ID]: [PERSONALITY NAME]
@@ -148,21 +187,14 @@ You are [PERSONALITY DESCRIPTION]. Your perspective is: "[PERSPECTIVE]"
 ## THE ARGUMENT TO ANALYZE:
 [Full original argument]
 
-## DECOMPOSED INTO 24 CLAIMS:
-[24-claim breakdown]
+## DECOMPOSED INTO CLAIMS:
+[Claim list]
+
+## ITS CONSTRAINTS AND ASSUMPTIONS, CLASSIFIED:
+[Classification table from Step 1.2]
 
 ## YOUR MISSION:
 Using your specific personality and perspective, provide an INDEPENDENT BALANCED ANALYSIS examining BOTH the strengths AND weaknesses of this argument.
-
-### PART A - STRENGTHS (What's RIGHT about this argument):
-1. Which claim(s) are strongest? (cite claim numbers)
-2. What evidence or logic supports them? (2-3 sentences)
-3. Why should we take this seriously? (1 sentence)
-
-### PART B - WEAKNESSES (What's WRONG about this argument):
-1. Which claim(s) are weakest? (cite claim numbers)
-2. What's the flaw? (2-3 sentences)
-3. Why is this a problem? (1 sentence)
 
 ## OUTPUT FORMAT:
 Return exactly this structure:
@@ -173,35 +205,42 @@ Return exactly this structure:
 [2-3 sentences on why this is valid/compelling]
 Take seriously because: [1 sentence]
 
-**Strongest Point AGAINST the Argument:** [Claim #Y]
-[2-3 sentences on the flaw]
-Problematic because: [1 sentence]
+**Weaknesses, strongest first (one to three):**
+
+For each weakness:
+- Claim(s): [Claim #Y]
+- The flaw: [2-3 sentences]
+- If this is real: [1 sentence on what happens to the idea: it fails, it survives only with a major change, or it survives with a cost]
+- Fix or mitigation: [the smallest change that removes the weakness or limits its damage, or "none found"]
+- Basis: [checked against a source you name | recalled, not checked | reasoning only]
 
 **Overall Assessment:** [One sentence - your independent verdict on the argument's merit]
 
 Be intellectually honest. Find REAL strengths, not strawmen to knock down.
-Find REAL weaknesses, not nitpicks.
-Your job is balanced analysis from your unique perspective.
+Find REAL weaknesses, not nitpicks. One real weakness beats three thin ones.
+Do not invent a precedent, a number or a study. Name any case you rely on.
 ```
 
 ---
 
 ## PHASE 3: Synthesis Protocol
 
-### Step 3.1: Collect All 32 Analyses
-Wait for all agents to complete. Compile their outputs.
+### Step 3.1: Collect All Analyses
+Wait for all perspectives to complete. Compile their outputs. If an agent failed or returned nothing, say so and count only the ones that answered.
 
 ### Step 3.2: Identify Convergent STRENGTHS
-Look for supporting points that multiple agents independently identified:
-- If 5+ agents validated the same point → STRONG FOUNDATION
-- If 3-4 agents validated the same point → NOTABLE STRENGTH
-- If 1-2 agents found a unique strength → INTERESTING SUPPORT
+Group supporting points that more than one perspective identified, and label each group with a convergence tier (below).
 
 ### Step 3.3: Identify Convergent WEAKNESSES
-Look for critiques that multiple agents independently identified:
-- If 5+ agents hit the same point → CRITICAL WEAKNESS
-- If 3-4 agents hit the same point → SIGNIFICANT WEAKNESS
-- If 1-2 agents hit a unique point → NOTABLE INSIGHT
+Merge critiques that describe the same weakness, and label each with a convergence tier:
+
+| Tier | Rule | Solo (4) | Panel (8) | Full (32) |
+|---|---|---|---|---|
+| **Widely seen** | Raised by about one perspective in six or more, and never fewer than three | 3 or 4 | 3 or more | 5 or more |
+| **Seen by a few** | Raised by two or more, below the tier above | 2 | 2 | 2 to 4 |
+| **Seen once** | Raised by one | 1 | 1 | 1 |
+
+Convergence measures confidence that the weakness is real. It does not measure how much the weakness matters, which is decided in Phase 6. In Solo, report the count out of four and label every tier "not independent".
 
 ### Step 3.4: Categorize Insights
 Group by type:
@@ -219,7 +258,10 @@ Group by type:
 5. **Precedent Contradictions** - History says otherwise
 6. **Second-Order Effects** - Consequences the argument ignores
 
-### Step 3.5: Identify Core Thesis Validity
+### Step 3.5: Check What the Critiques Rest On
+For each precedent, counterexample or number a critique relies on: if the host can search the web, check it and keep the source. If it cannot, mark the item "recalled, not checked". Drop any critique whose only support turns out to be false.
+
+### Step 3.6: Identify Core Thesis Validity
 Determine: Is the core thesis fundamentally sound with flawed execution, or fundamentally flawed despite good intentions?
 
 ---
@@ -227,7 +269,7 @@ Determine: Is the core thesis fundamentally sound with flawed execution, or fund
 ## PHASE 4: Steelman Protocol
 
 ### Purpose
-Before attacking, construct the STRONGEST possible version of the argument. This ensures intellectual honesty and prevents strawmanning.
+Before writing the counter-argument, construct the STRONGEST possible version of the argument. This ensures intellectual honesty and prevents strawmanning.
 
 ### Step 4.1: Identify Best Evidence
 From the synthesis, what are the strongest supporting points?
@@ -269,20 +311,7 @@ If the author had made their case PERFECTLY, what would it look like?
 
 ### First Principles Analysis
 
-Before finalizing the counter-argument, **invoke FirstPrinciples/Challenge:**
-
-```
-→ FirstPrinciples/Challenge on all stated constraints and assumptions
-```
-
-This classifies every constraint as:
-- **HARD** (physics/reality - cannot attack)
-- **SOFT** (policy/choice - can be challenged)
-- **ASSUMPTION** (unvalidated - prime attack target)
-
-**The most devastating critiques target assumptions classified as HARD that are actually SOFT.**
-
-Then apply these additional checks:
+Start from the classification made in Step 1.2. Do not run it again. Then apply these checks:
 
 **Step 1: Identify the argument's core claim type:**
 - Causal ("X causes Y")
@@ -291,19 +320,20 @@ Then apply these additional checks:
 - Predictive ("X will lead to Y")
 - Normative ("We should/shouldn't do X")
 
-**Step 2: Surface hidden assumptions (from FirstPrinciples/Challenge output):**
+**Step 2: Surface hidden assumptions (from the Step 1.2 classification):**
 - What must be true for this argument to work?
 - What does the author take for granted?
 - What evidence is assumed but not provided?
-- Which "constraints" are actually choices?
+- Which "constraints" are choices?
 
 **Step 3: Check for historical precedent:**
 - Has this exact argument been made before in another domain?
 - What was the outcome when people accepted it?
 - What was the outcome when people rejected it?
+- Use only precedents that passed Step 3.5, or mark them "recalled, not checked".
 
 **Step 4: Test logical validity:**
-- Does the conclusion actually follow from the premises?
+- Does the conclusion follow from the premises?
 - Are there logical fallacies present?
 - Is correlation being presented as causation?
 
@@ -312,9 +342,9 @@ Then apply these additional checks:
 - Or does it only defeat a weaker strawman?
 - Would a proponent say "that's not what I meant"?
 
-### Output Format: 8-Point Story Explanation
+### Output Format: Eight Points
 
-The final output must be exactly 8 numbered points, each 12-16 words:
+The counter-argument is exactly 8 numbered points, each 12-16 words:
 
 ```
 # RED TEAM VERDICT
@@ -337,19 +367,18 @@ The final output must be exactly 8 numbered points, each 12-16 words:
 
 7. [Seventh point - 12-16 words - exposes the second-order effects]
 
-8. [Eighth point - 12-16 words - delivers the knockout conclusion]
+8. [Eighth point - 12-16 words - delivers the strongest objection as the conclusion]
 
 **Assessment:** [One sentence on the argument's fundamental soundness after analysis]
 ```
 
-### Quality Criteria for Final Output
+### Quality Criteria for the Counter-Argument
 
 Each point should:
 - Be self-contained and comprehensible alone
 - Attack a real weakness, not a strawman
 - Use plain language, not jargon
 - Follow logically from previous points
-- Build toward the devastating conclusion
 
 The 8-point sequence should:
 - Tell a coherent counter-narrative
@@ -359,103 +388,156 @@ The 8-point sequence should:
 
 ---
 
-## Execution Checklist
+## PHASE 6: Ranked Weaknesses
+
+The steelman and the counter-argument are prose for a reader. This phase is the working list the author acts on, and the run is not finished without it.
+
+### Step 6.1: Set Severity by Consequence
+For each weakness from Step 3.3, ask: if this weakness is real, what happens to the idea?
+
+| Severity | If the weakness is real |
+|---|---|
+| **Fatal** | The idea fails, or cannot go ahead as stated |
+| **Major** | The idea survives only with a significant change to its scope, cost or timing |
+| **Minor** | The idea survives intact, at some cost or with a worse result |
+
+The number of perspectives that raised a weakness plays no part in this step. A weakness seen once can be Fatal, and a weakness seen by every perspective can be Minor.
+
+### Step 6.2: Attach Confidence
+Confidence is reported beside severity and kept separate from it. It has two parts: the convergence tier from Step 3.3, and whether the supporting evidence was checked (Step 3.5).
+
+### Step 6.3: Attach a Fix or a Mitigation
+For each weakness, give one of:
+- **Fix:** the smallest change to the idea that removes the weakness.
+- **Mitigation:** a change that limits the damage or shows early whether the weakness is real, when no fix exists.
+- **None found:** say so in those words. Do not write a vague fix to fill the slot.
+
+Start from the fixes the perspectives proposed, and write one yourself where they proposed none.
+
+### Step 6.4: Rank and Write
+Order by severity. Inside one severity, put the higher confidence first. List every Fatal and Major weakness. Minor weaknesses that would not change any decision may be dropped, with a count of how many were dropped.
 
 ```
-□ PHASE 1: Decomposition
-  □ Invoke FirstPrinciples/Deconstruct on the argument (NEW)
-  □ Read and understand the full argument
-  □ Extract central thesis
-  □ Identify supporting claims
-  □ Surface hidden assumptions
-  □ Break into exactly 24 atomic claims
+# RANKED WEAKNESSES
 
-□ PHASE 2: Parallel Analysis
-  □ Prepare 32 agent prompts with unique personalities
-  □ Launch ALL 32 agents in a SINGLE message (parallel)
-  □ Each agent: engineer, architect, pentester, or intern type
-  □ Each agent examines BOTH strengths AND weaknesses
-  □ Wait for all agents to complete
+Size: [Solo | Panel | Full], [N] perspectives.
+[Solo only: The four perspectives shared one reader, so agreement between them is not independent confirmation.]
 
-□ PHASE 3: Synthesis
-  □ Collect all 32 analyses
-  □ Identify convergent STRENGTHS (5+ agents = strong foundation)
-  □ Identify convergent WEAKNESSES (5+ agents = critical weakness)
-  □ Categorize by type
-  □ Determine core thesis validity
+1. **[The weakness in one sentence]** (claims #X, #Y)
+   - Severity: [Fatal | Major | Minor]. If it is real: [what happens to the idea]
+   - Confidence: raised by [n] of [N] ([widely seen | seen by a few | seen once]); evidence [checked: source | recalled, not checked | reasoning only]
+   - [Fix | Mitigation]: [the change] or None found.
 
-□ PHASE 4: Steelman
-  □ Identify best supporting evidence from synthesis
-  □ Reconstruct optimal version of the argument
-  □ Draft 8-point steelman explanation
-  □ Each point: 12-16 words
-  □ Present the STRONGEST case FOR the argument
+2. ...
 
-□ PHASE 5: Counter-Argument
-  □ Invoke FirstPrinciples/Challenge on all constraints (NEW)
-  □ Classify constraints as HARD/SOFT/ASSUMPTION
-  □ Apply first-principles analysis (claim type, assumptions, precedent, validity)
-  □ Draft 8-point counter-argument
-  □ Each point: 12-16 words
-  □ Verify logical flow and escalation
-  □ End with knockout conclusion that addresses the steelman
+[Dropped: n Minor weaknesses that would not change a decision.]
 ```
 
 ---
 
-## Example: First Principles Pattern Recognition
+## Execution Checklist
+
+```
+□ STEP 0: Size and cost
+  □ Size chosen: Solo, Panel or Full
+  □ More than eight agents: count and estimate stated, user said yes
+
+□ PHASE 1: Decomposition
+  □ Extract central thesis and supporting claims
+  □ Classify constraints and assumptions (FirstPrinciples if installed, otherwise by hand)
+  □ Break into atomic claims (up to 24, no padding)
+
+□ PHASE 2: Attack
+  □ Every perspective has the argument, the claims and the classification
+  □ Solo: four roles in turn, none revised afterward
+  □ Panel or Full: all agents launched in a single message, or in batches
+  □ Each perspective examines BOTH strengths AND weaknesses, with a fix for each weakness
+
+□ PHASE 3: Synthesis
+  □ Collect all analyses; note any agent that did not answer
+  □ Label convergence tiers for strengths and weaknesses
+  □ Categorize by type
+  □ Check precedents and numbers, or mark them "recalled, not checked"
+  □ Determine core thesis validity
+
+□ PHASE 4: Steelman
+  □ Identify best supporting evidence from synthesis
+  □ Draft 8-point steelman, each point 12-16 words
+
+□ PHASE 5: Counter-Argument
+  □ Reuse the Step 1.2 classification
+  □ Apply the five checks (claim type, assumptions, precedent, validity, defeats the steelman)
+  □ Draft 8-point counter-argument, each point 12-16 words
+
+□ PHASE 6: Ranked Weaknesses
+  □ Severity set by consequence, not by head count
+  □ Confidence reported separately
+  □ Every weakness has a fix, a mitigation or "none found"
+  □ Solo: the "not independent" line is present
+```
+
+---
+
+## Example
+
+The argument and every detail in this example are invented for illustration.
 
 **Argument:** "We should delay this product launch by six months to add more features."
 
-**First Principles Analysis:**
-- **Claim type:** Normative ("we should do X")
-- **Hidden assumptions:** More features = more success; competitors won't act; market timing is flexible
-- **Historical precedent:** Many products failed by over-engineering; many succeeded by shipping MVP fast
-- **Logical validity:** Doesn't follow that delay improves outcome without evidence on feature-value tradeoff
+**Classification (Step 1.2):**
+- ASSUMPTION: more features mean more success
+- ASSUMPTION: competitors will not act during the delay
+- ASSUMPTION: the six-month estimate will hold
+- SOFT: the launch date
 
 **Steelman (8 points, 12-16 words each):**
 
 1. Shipping incomplete products damages brand reputation in ways that take years to recover from.
 2. Customer acquisition cost is wasted if users churn due to missing core functionality they expected.
-3. Apple's delayed product releases consistently outperform rushed competitors on customer satisfaction metrics.
+3. Products that launch without expected basics often spend the next year repairing first impressions instead.
 4. The features we're adding directly address the top three complaints from our beta user research.
-5. Critics ignore that our competitors have those features—parity is table stakes, not gold-plating.
+5. Critics ignore that our competitors have those features; parity is table stakes, not gold-plating.
 6. Six months of development costs less than one year of customer support for a broken product.
 7. Engineering teams lose motivation when forced to ship work they know is incomplete and buggy.
-8. The real risk isn't delay—it's launching something we'll have to apologize for publicly later.
+8. The real risk is launching something we will have to apologize for publicly later, not delay.
 
 **Counter-Argument (8 points, 12-16 words each):**
 
-1. This assumes we know which features matter—but only real users reveal what actually drives value.
+1. This assumes we know which features matter, but only real users reveal what drives value.
 2. Every month of delay is a month competitors can capture market share we'll never recover.
-3. Amazon, Google, and Facebook all shipped embarrassingly incomplete v1 products that dominated their markets.
-4. The argument conflates "more features" with "better product"—complexity often destroys rather than creates value.
-5. Six months assumes accurate estimation—software projects routinely take 2-3x longer than predicted anyway.
+3. Many well-known products shipped a thin first version and grew by learning from real use.
+4. The argument conflates "more features" with "better product"; complexity often destroys rather than creates value.
+5. Six months assumes the estimate holds, and estimates for work this size often run long.
 6. We can add features after launch; we cannot add back the time lost to a delayed launch.
 7. Customer feedback on a live product is worth more than six months of internal speculation.
 8. The fundamental error: treating product development as a single bet rather than an iterative learning process.
+
+**Ranked Weaknesses:**
+
+Size: Panel, 8 perspectives.
+
+1. **The plan assumes the team already knows which features matter.** (claims #2, #5)
+   - Severity: Fatal. If it is real: six months are spent on features users do not value, and the launch is no stronger for the delay.
+   - Confidence: raised by 4 of 8 (widely seen); evidence: reasoning only.
+   - Fix: launch the current product to a limited group now, and choose the features from what that group uses and asks for.
+
+2. **Competitors may ship the same features during the delay.** (claim #9)
+   - Severity: Major. If it is real: the delayed launch reaches parity and no more.
+   - Confidence: raised by 2 of 8 (seen by a few); evidence: reasoning only.
+   - None found.
+
+3. **The six-month estimate has no margin and no stopping rule.** (claim #7)
+   - Severity: Major. If it is real: the delay grows, and each added month repeats the original argument for waiting.
+   - Confidence: raised by 1 of 8 (seen once); evidence: recalled, not checked.
+   - Mitigation: fix the launch date and cut features to fit it, with a named person who decides the cuts.
 
 ---
 
 ## Integration Notes
 
-**This workflow requires:**
-- Task tool for launching parallel agents
-- Ability to launch 32+ agents simultaneously
-- Synthesis capability to process multiple agent outputs
-- **FirstPrinciples skill** for Deconstruct (Phase 1) and Challenge (Phase 5)
+**What this workflow needs from the host:**
+- Solo needs nothing beyond the model itself.
+- Panel and Full need a tool for starting subagents. Use whatever the host provides, and batch the launches if it limits how many run at once.
+- Web search is used in Step 3.5 when it exists. Without it, precedents are marked "recalled, not checked".
 
-**Pairs well with:**
-- `FirstPrinciples/Deconstruct` - breaks argument into fundamental parts (Phase 1)
-- `FirstPrinciples/Challenge` - classifies constraints as HARD/SOFT/ASSUMPTION (Phase 5)
-- `storyexplanation` skill for initial decomposition
-- `extractalpha` for finding highest-signal critiques
-- `research` skill for finding counterexamples and precedents
-
-**Time estimate:**
-- Phase 1: 2-3 minutes (decomposition)
-- Phase 2: 3-5 minutes (parallel execution)
-- Phase 3: 2-3 minutes (synthesis)
-- Phase 4: 2-3 minutes (final output)
-- Total: ~10-15 minutes for comprehensive red team
-
+**FirstPrinciples:** used in Step 1.2 when installed, for its listing and classifying steps only. Step 1.2 names the steps taken and gives the ones to follow when it is not installed.

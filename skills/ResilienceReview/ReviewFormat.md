@@ -2,7 +2,7 @@
 
 Write the review to a Markdown file next to the package unless the user names another place. Name it after the main artifact (the design doc if there is one, otherwise the deck): `<main-artifact-stem>-resilience-review.md`. Then give the user the chat summary described in `Workflows/Review.md` step 11.
 
-**Length.** The review should be shorter than the package it reviews wherever it can be. Five well-argued holes are better than ten. Trim the review before you add to it.
+**Length.** The review should be shorter than the package it reviews wherever it can be. Trim the review before you add to it.
 
 ## Structure
 
@@ -46,7 +46,7 @@ Any finding the review deliberately softened because of a constraint (scale, an 
 
 ## Rules for each finding
 
-These rules apply to both workflows. The Quick workflow uses them with its own chat skeleton and no file; it ranks by these severity definitions without printing the labels. See `Workflows/Quick.md`.
+These rules apply to both workflows. The Quick workflow uses them with its own chat skeleton and no file; it ranks by these severity definitions without printing the labels, and in Quick the lens number alone satisfies the attribution rule. See `Workflows/Quick.md`.
 
 - **Severity.** High: a credible path to harm to people, loss or exposure of data, or loss of service with no recovery path; a defect source added with no fix capacity; a measure that will suppress reporting; blocks the proposal's own goal; or (for contradictions between artifacts) changes what is being approved. Medium: adds hazard, brittleness or backlog that a cheap change would remove. Low: polish, or a risk only under conditions that may not hold.
 - **Escape point is optional.** It belongs on defect-lifecycle holes (lens 3, and lens 8 where an incident's learning should have reached an earlier stage) and nowhere else. Most holes in an architecture review will not carry it. Do not force one.

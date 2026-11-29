@@ -1,4 +1,4 @@
-# The medium: live, read alone, or both
+# The medium: a large room, a table, read alone, or both
 
 Decide the medium before writing a word on any slide. The storyline (the ordered claims) is the same in every medium. The rendering is different, and the differences run in opposite directions.
 
@@ -20,8 +20,11 @@ Read together: in a room, words on the slide compete with the voice. Alone, word
 
 ## Rendering rules
 
+The two columns are the two ends. "Presented live" is the large room, where the speaker sets the pace. The deck talked through at a table sits between them and has its own section after the table.
+
 | Element | Presented live | Read alone |
 |---|---|---|
+| **Who sets the pace** | The speaker | The reader |
 | **Title** | The claim as a sentence, two lines at most | The claim as a sentence |
 | **Body text** | A few key terms that the speaker also says. Never the script, least of all beside a figure | Full sentences that carry the reasoning: because, therefore, despite |
 | **Where words sit** | On the figure, at the point they describe | The same, with the explanation next to the part it explains |
@@ -34,8 +37,31 @@ Read together: in a room, words on the slide compete with the voice. Alone, word
 | **Sources** | Small, present, and said aloud when they matter | Footnoted on the page |
 | **Opening** | The frame and the ask in the first minute | A summary page a reader can stop after |
 | **Closing** | The ask and what happens next | The ask, what happens next, and who to contact |
+| **The test** | Does the slide make sense when lifted out of the deck? Does the voice have room? | Can someone who was never in the room follow it and act? |
 
 Density is a matter of grouping. Working memory holds about four chunks, which supports "few groups per slide" and supports no particular count of bullets or words (strong for the capacity estimate, untested as a slide rule). Limit what is on each slide and leave the number of slides free.
+
+## The deck talked through at a table
+
+This is the small room: a few people sitting with the author, who interrupt, point at the page and discuss. A one-to-one walk-through is the same kind. The people at the table can stop the speaker and go back, so they share the pace with the speaker. Neither column above fits. A large-room slide gives the group nothing to point at, and a reading page asks them to read while someone is talking.
+
+Practitioners agree that this is a separate kind of deck and that its pages are denser than a projected slide (consensus). The list below is this skill's working rule, inferred from that agreement and from the pacing findings above. Nobody has tested it on an audience (untested), so bend it to the room.
+
+A small-room page carries:
+
+- **The claim title**, as a sentence.
+- **One visual or one table**, labelled directly, with axes and units printed, so that anyone can point at a value and ask about it.
+- **The two or three short sentences or figures the group will point at and argue over.** These are usually the numbers being compared, the options, or the ask. Whole sentences are fine here.
+- **No script.** What the author says to walk the group through the page stays in the notes. A page the group must read in silence before anyone can speak is a reading page, and it belongs in a pre-read.
+- **What the discussion needs in view.** The decision asked for and the numbers under comparison stay on the page being discussed.
+- **A page number**, so anyone can ask to go back to a page.
+- **The ask on the first page and again on the last**, with what happens next.
+
+Detail goes to the appendix and is pulled up on a question, as in a large room. Expect interruptions and questions out of order: "Senior audiences" below applies in full.
+
+**The test.** Does each page give the group something to point at and decide about, and does it leave the explaining to the conversation?
+
+**When the same file is also sent ahead or left behind,** the medium is "both". The copy that travels without the author follows the read-alone column and the eight items below. When the group will have read it before sitting down, the meeting gets the Discussion deck from `storylines.md`.
 
 ## What a speaker supplies, and a page must print
 
@@ -57,16 +83,28 @@ Experts disagree on whether one deck can serve both. One camp says never (slides
 The workable practice:
 
 - **Pick the primary medium, build it, derive the other.** The titles stay the same in both.
-- **With time for only one, build the read-alone version.** Present from a stripped copy with the detail pages hidden or moved to the appendix. This ordering is an inference from the pacing evidence and is flagged as such.
+- **With time for only one, build the read-alone version.** Present from a stripped copy with the detail pages hidden or moved to the appendix. A reading deck can be talked over, and a sparse live deck leaves a reader with too little. This ordering is an inference from the pacing evidence and is flagged as such.
 - **Do not rely on speaker notes to reach a reader.** Recipients usually see slide view, where notes are hidden, and nobody has measured how often they open them. If notes must carry the explanation, export notes pages so each printed page pairs the slide with its text.
 - **Send the reading version after a talk.** The live slides alone will not make sense to someone who was not there.
 
+A talk whose slides will be circulated is this case. A pre-read followed by a meeting is a different case, and it is two decks: see "The pre-read and the meeting after it" below.
+
+## Converting
+
+Convert mode re-renders a deck that exists, or turns a document into a deck. The storyline stays and the rendering changes.
+
+- **Live to read-alone.** Keep the titles. For each slide, write on the page what the speaker would have said: how to read the chart, what follows from it, the definition of each term at first use. Add the summary page, the tracker, sources, links to the appendix, and what happens next. Check the eight items above.
+- **Read-alone to live.** Keep the titles. Strip each page to its visual and a few key terms, and move the sentences to the notes. Split any page that holds more than one step. Add spoken signposts and the returning map. Decide where the room gets to talk. For a table, strip less: keep what "The deck talked through at a table" lists.
+- **Document to deck.** Do not paste the headings in as titles. Run Storyline mode on the document's argument. A document's order is usually the order the work was done, and a deck needs the order the audience needs.
+
+The meeting that follows a pre-read takes the short Discussion deck described in the next section and in `storylines.md`. Stripping the pre-read down does not produce that deck.
+
 ## The pre-read and the meeting after it
 
-- **Do not assume it was read.** No published figure exists for how many people read an internal pre-read or how long they spend. Some organizations read in silence at the start of the meeting for this reason. Either allow reading time or open with the one-page summary.
+- **Do not assume it was read.** The research behind this skill found no published figure for how many people read an internal pre-read or how long they spend. Some organizations read in silence at the start of the meeting for this reason. Either allow reading time or open with the one-page summary.
 - **Size it.** Adults read non-fiction at roughly 240 words a minute before any thinking time. Count the words and say how long the read takes. While the deck is still a storyline, set a word budget per page and state the reading time that budget implies.
 - **Write for scanning.** On screens most people scan, and headings turn the scan into a useful one. The claim titles and the summary page are what a scanning reader gets, so they must carry the argument alone.
-- **Change the meeting.** When people have read, do not re-present. Bring the short discussion deck from `storylines.md`: a one-page recap that also serves anyone who has not read, the open questions, the decision.
+- **Change the meeting.** When people have read, do not re-present. Bring the short discussion deck from `storylines.md`: a one-page recap that also serves anyone who has not read and carries anything new since the pre-read went out, then the open questions and the decision, with the pre-read's pages as backup.
 - **Sending slides ahead does not hurt the live session.** The direct tests found handouts given beforehand were neutral or helpful (contested at course level).
 
 ## Senior audiences

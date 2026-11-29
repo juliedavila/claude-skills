@@ -1,8 +1,10 @@
 # SystemsThinking — Meadows' 12 Leverage Points (Reference)
 
-Donella Meadows, "Leverage Points: Places to Intervene in a System," *Whole Earth* 1999; expanded in *Thinking in Systems* (2008). Ordered from **least** leverage (12) to **most** (1). Reversed from how most people instinctively attack a problem — which is why most interventions fail.
+Donella Meadows, "Leverage Points: Places to Intervene in a System," *Whole Earth* 1999; expanded in *Thinking in Systems* (2008). Ordered from the **weakest** leverage point (12) to the **strongest** (1), which reverses the order in which most people reach for a fix. "Level" in this skill means a number on this list, so a *higher* level is a *lower* number.
 
-**Counterintuitive point:** Meadows explicitly noted that people fight hardest over LP 12 (parameters) and ignore LP 1-3 (paradigms, goals, self-organization). The most powerful leverage points are the least visible and the most resisted when threatened.
+This file is the skill's one catalogue of leverage points. The FindLeverage workflow reads it to place each candidate intervention on the list.
+
+**Counterintuitive point:** Meadows' argument is that most attention goes to LP 12 (parameters), where a change moves the system least, and little goes to LP 2 to 4 (paradigms, goals, self-organization). The leverage points at the top of the list are the least visible and the most resisted when threatened.
 
 ---
 
@@ -24,7 +26,7 @@ Donella Meadows, "Leverage Points: Places to Intervene in a System," *Whole Eart
 
 **What:** Inventory, cash reserves, queue depths, cache sizes, team slack, battery capacity.
 
-**Why moderate:** Buffers stabilize but don't change generating dynamics. Too large = expensive, slow to respond. Too small = fragile.
+**Why weak:** Buffers stabilize but don't change generating dynamics. Too large = expensive, slow to respond. Too small = fragile.
 
 **When useful:** When a buffer is *too small* to absorb normal variation, fixing size is genuinely structural. Also: strategically-placed buffers (between stages of a pipeline) can decouple failure modes.
 
@@ -92,7 +94,7 @@ Donella Meadows, "Leverage Points: Places to Intervene in a System," *Whole Eart
 
 **Why strong:** Behavior changes when information becomes visible to the people whose behavior matters. The structure is the same; the information flow is different.
 
-**Meadows' famous example:** Moving an electric meter from the basement to the hallway reduced household energy consumption by 30%. No policy, no incentive, no rule change — just visible information.
+**Meadows' example, from the essay:** among otherwise identical houses, those built with the electric meter in the front hall used 30 percent less electricity than those with the meter in the basement. No policy, incentive or rule differed. The only difference was that the information was visible.
 
 **Another Meadows example:** The Toxics Release Inventory made industrial pollution public — reduction followed without regulation.
 
@@ -144,7 +146,7 @@ Donella Meadows, "Leverage Points: Places to Intervene in a System," *Whole Eart
 
 **When useful:** When the system is optimizing for the wrong thing — maximizing feature velocity when the real need is user trust; maximizing uptime when the real need is experimentation.
 
-**Meadows:** Reagan shifted US governance goals in a specific direction and "swung hundreds of thousands of people in new directions." Goal changes propagate through all subordinate structures.
+Goal changes propagate through all subordinate structures.
 
 **Example — software:** Changing a team's goal from "feature ship rate" to "user-reported quality." Everything below (rules, information flows, parameters) realigns.
 
@@ -182,7 +184,7 @@ Donella Meadows, "Leverage Points: Places to Intervene in a System," *Whole Eart
 
 ## Applied Selection
 
-**Rule of thumb:** Prefer the *highest* Meadows level that is feasible within the time and political budget. Don't waste cycles on parameter changes when a rule change is feasible.
+**Selection rule** (the FindLeverage workflow applies it step by step): drop candidates the user cannot carry out. Among the rest, take the highest level (the lowest number), unless a candidate within two levels below it is much cheaper, in which case take that one and say so. Do not spend effort on a parameter change when a rule change is feasible.
 
 **Bundle strategy:** A low-level tactical intervention (buy time) plus a high-level structural one (change the generator) is often optimal. The tactical patches; the structural fixes.
 
@@ -192,4 +194,4 @@ Donella Meadows, "Leverage Points: Places to Intervene in a System," *Whole Eart
 
 ## Attribution
 
-Donella Meadows, "Leverage Points: Places to Intervene in a System." *Whole Earth* (1999). Full text: donellameadows.org. Expanded in Meadows, *Thinking in Systems* (Chelsea Green, 2008). The 12-point list is canonical; minor ordering variations appear across sources, but the overall ranking is stable.
+Donella Meadows, "Leverage Points: Places to Intervene in a System." *Whole Earth* (1999). Full text: donellameadows.org. Expanded in Meadows, *Thinking in Systems* (Chelsea Green, 2008). The list and its order are Meadows' own. Treat the order as a guide to relative strength; the gap between adjacent levels is small, and the gap between the two ends is large.

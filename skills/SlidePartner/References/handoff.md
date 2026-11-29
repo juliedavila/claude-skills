@@ -24,7 +24,7 @@ The brief is everything a builder needs and nothing it has to guess. Give it to 
 ```markdown
 # Build brief: <deck title>
 
-**Medium:** <presented live / read alone> · **Format wanted:** <for example .pptx, 16:9>
+**Medium:** <presented live to a large room / talked through at a table / read alone> · **Format wanted:** <for example .pptx, 16:9>
 **Audience:** <one line> · **Purpose:** <debrief / decision: the ask>
 **Template:** <path or name, or "none">
 **Style when there is no template:** <for example "plain, dark text on a light ground, one accent colour for marked elements">
@@ -53,11 +53,12 @@ The brief is everything a builder needs and nothing it has to guess. Give it to 
 <the numbered author queries, with the slides each one sits on>
 ```
 
-Rules 1, 2 and 6 are the ones builders break. A builder asked to "make it look good" tends to shorten titles into topics, add an agenda and a thank-you slide, and fill gaps with plausible numbers. In the first test of this hand-off, the builder added one axis value the brief did not contain, and let a table run over a source line.
+Rules 1, 2 and 6 are the ones builders break. A builder asked to "make it look good" tends to shorten titles into topics, add an agenda and a thank-you slide, and fill gaps with plausible numbers. Builders also tend to add an axis value or a label the brief did not contain, and to let a table run over a source line.
 
 The line for the medium:
 
-- **Presented live:** "Titles two lines at most. Body text limited to the listed terms. Everything else the speaker says goes in the notes."
+- **Presented live to a large room:** "Titles two lines at most. Body text limited to the listed terms. Everything else the speaker says goes in the notes."
+- **Talked through at a table:** "Titles two lines at most. Each page carries its visual and the listed sentences, and every page is numbered. Everything else the speaker says goes in the notes."
 - **Read alone:** "Full sentences sit beside the visual they explain. Every page with a number or a factual claim carries its source line. Page 1 is the summary page."
 
 A backup page's title may be a topic ("Sampling method"), because a backup is looked up and does not carry the argument.
@@ -70,7 +71,7 @@ When the builder is a script or wants data, give the same content as JSON. This 
 {
   "deck": {
     "title": "",
-    "medium": "live | read-alone",
+    "medium": "live | small-room | read-alone",
     "format": "pptx-16x9",
     "audience": "",
     "purpose": "",
@@ -104,7 +105,7 @@ When the builder is a script or wants data, give the same content as JSON. This 
 
 - `id` is "1", "2" for the main line, "divider" for the appendix divider, and "B1", "B2" for backups.
 - `kind` uses short names for the kinds in `slides.md`: "claim" is "Claim and evidence", "summary" is "Summary page".
-- `text` holds the words for the deck's medium: a few terms for a live deck, the sentences for a reading deck. Leave `notes` empty for a reading deck.
+- `text` holds the words for the deck's medium: a few terms for a live deck, the listed sentences for a deck talked through at a table, the sentences for a reading deck. Leave `notes` empty for a reading deck.
 - `shows.data` holds the visual's values in a form a script can read, such as table rows or labelled numbers. It is `null` when all of the data is an open query, which tells the builder to draw a placeholder. When part is missing, give the known values and put the query string, such as `"[A9]"`, where each missing value would go.
 - `queries` is a checklist. Each query also appears inline in `text`, `notes`, `shows` or `source`, and the builder prints it there.
 - `backup` lists the ids of the backup pages this slide refers to.

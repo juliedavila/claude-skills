@@ -1,10 +1,15 @@
 # Review rubric
 
-This checklist is fixed on purpose. Reviewers who make up their own criteria as they go produce worse reviews than reviewers with no checklist, and a holistic "is this good?" judgment from a model agrees with human editors almost not at all. So work through every item, in order, and answer each with PASS, FLAG or N/A. Every FLAG must quote the exact words it refers to. If you can't quote it, it isn't a finding.
+This checklist is fixed on purpose. In one study about 40% of the checklist items a model wrote for itself were harmful, while a fixed, structured checklist reduced a model's bias toward its own text. In another, model judges barely agreed with people about which text reads as slop. So work through every item, in order, and answer each with one of four labels:
+
+- **PASS**: the check applies and the draft meets it.
+- **FLAG**: the check applies and the draft fails it. Every FLAG must quote the exact words it refers to. If you can't quote it, it isn't a finding.
+- **N/A**: the check does not apply to this kind of writing.
+- **NOT SEEN**: the check applies and could not be judged from what was provided, for example the subject line when only the body was shared, or an attachment the draft points to.
 
 Work top-down. Reader and document problems matter more than sentence problems, and there is no point polishing a sentence in a paragraph that should be cut. Length is never a finding by itself: a draft is not worse for being long or better for being short. The question is always whether each part does something for this reader.
 
-Each item lists what counts as a FLAG and what doesn't, because over-flagging is as harmful as missing things. An author who gets fifteen weak findings stops trusting the three real ones.
+Each item lists what counts as a FLAG and what doesn't, because over-flagging is as harmful as missing things. An author who gets fifteen weak findings stops trusting the three real ones. One defect often trips several checks: an ask that first appears in the last paragraph can flag R1, D1 and T4 together. After the pass, fold those flags into one finding that lists its check IDs in the Check column.
 
 ## Reader
 
@@ -79,4 +84,4 @@ Use the cold reader's list of unresolved items as the main input here. These che
 - **Consider**: a judgment call the author may reasonably decline.
 - **Nit**: minor; batch these into one line.
 
-Keep the list to about ten findings. If there are more, keep the most serious and summarize the rest in one line.
+Keep the list to about ten findings. If there are more, keep the most serious and summarize the rest in one line. Under the findings, account for every other check in one line: the IDs that passed, the IDs that were N/A, and the IDs that were NOT SEEN with what was missing.

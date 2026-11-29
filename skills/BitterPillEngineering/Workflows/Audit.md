@@ -1,52 +1,56 @@
 # Audit Workflow
 
-Full audit of all force-loaded AI instructions for over-prompting.
+A full audit of every instruction file that loads in every session.
 
 ## Steps
 
-### 1. Discover what's loaded
+### 1. List what loads every session
 
-Read `settings.json` to find:
-- whatever the harness force-loads every session (in Claude Code: CLAUDE.md files and their @-imports, plus any startup or post-compaction load lists the setup adds)
-- `dynamicContext` sections — relationship, learning, work summaries
-- CLAUDE.md — native instruction file
+First name the host. The host decides where instructions load from and what question 1 is measured against (see "Default behaviours" in SKILL.md).
 
-Also check for project-level CLAUDE.md files if working in a specific project.
+**In Claude Code**, list these:
 
-### 2. Read every instruction file
+- The CLAUDE.md files: the user file (`CLAUDE.md` in the `.claude` folder of the home directory), the project file (`./CLAUDE.md` or `./.claude/CLAUDE.md`), the personal project file (`./CLAUDE.local.md`), and an organization's managed-policy CLAUDE.md if the machine has one.
+- Every file those pull in with an `@path` import. An imported file loads with the file that imports it, so it costs context every session.
+- Rules files in `.claude/rules/`, both in the project and in the home directory. A rules file whose frontmatter has a `paths:` entry loads only when a matching file is in play, so record it as on-demand.
+- Auto memory, if it is on: the opening part of its `MEMORY.md` loads at the start of each session.
+- Anything a hook adds. Hooks are set under the `hooks` key of a settings file. There are three to read: the user settings file (`.claude/settings.json` in the home directory), the project settings file (`.claude/settings.json` in the project) and the local project settings file (`.claude/settings.local.json`). A `SessionStart` or `UserPromptSubmit` hook can add text to the context. Read the command each one runs to see which files it prints.
+- Any system prompt text the user adds when launching. You cannot see this from files, so ask.
 
-Read each discovered file completely. Count total lines and rules.
+Settings files do not list CLAUDE.md files. Do not look for them there.
 
-### 3. Evaluate each rule against the Five Questions
+**On any other host**, ask the user what is sent to the model at the start of every session, and audit that.
 
-For every rule found, apply the five questions from SKILL.md. Cross-reference with Claude Code's built-in system prompt behavior:
+### 2. Read every file on the list
 
-**Claude already does by default (common false adds):**
-- Read files before editing them
-- Ask before destructive operations (rm, reset --hard, force push)
-- Make minimal changes, don't add unrequested features
-- Don't modify quoted/user text
-- Check safer alternatives before destructive git ops
-- Use structured choices when asking questions
+Read each one completely. Count lines, and count rules using the definition under "What counts as a rule" in SKILL.md.
 
-### 4. Check for cross-file conflicts
+### 3. Apply the five questions to every rule
 
-Compare rules across all files for:
-- Same concept stated differently in two places
-- Rules that contradict each other
-- Outdated references (skill names, file paths, tool names)
+Use the five questions from SKILL.md. For question 1, follow "Default behaviours" there: it gives the baseline list for Claude Code, says when the list was written, and says what to do on another host. For question 4, follow the first gotcha in SKILL.md on failure history.
 
-### 5. Evaluate context-to-value ratio
+Then apply the core test from SKILL.md to each rule that passed all five.
 
-For each force-loaded file, estimate:
-- How many tokens it consumes
-- How often its content actually affects output quality
-- Whether it could be loaded on demand instead of always-loaded
+### 4. Check across files
+
+Compare the rules in all files for:
+- the same idea stated differently in two places
+- rules that contradict each other
+- references that are out of date (skill names, file paths, tool names)
+
+### 5. Weigh each always-loaded file
+
+For each file, and for each large section inside one, estimate:
+- how many tokens it uses (characters divided by four; say that it is an estimate)
+- in how many sessions its content changes what the model does. Ask the user if you cannot tell.
+- whether it could load on demand instead
+
+A file or section that is loaded every session and used in few of them gets MOVE to on-demand.
 
 ### 6. Produce the report
 
-Use the output format from SKILL.md. Include estimated token savings.
+Use the output format in SKILL.md. Give every rule exactly one verdict.
 
 ### 7. Offer trimmed versions
 
-If the user approves, produce cleaned versions of the files with dead weight removed.
+If the user approves, produce cleaned versions of the files. Apply CUT, MERGE, RESOLVE and SHARPEN verdicts the user agreed to. Leave every EVALUATE rule in place until its test has been run.

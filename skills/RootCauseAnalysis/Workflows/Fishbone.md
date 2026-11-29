@@ -17,7 +17,7 @@ Best tool when multiple stakeholders contribute domain knowledge, the problem pl
 ## The Structure
 
 ```
-                  People              Process             Material
+                  People              Method              Material
                      │                   │                   │
                ┌─────┴─────┐       ┌─────┴─────┐       ┌─────┴─────┐
                │           │       │           │       │           │
@@ -41,12 +41,14 @@ Ishikawa himself recommended **adapting categories to context**. Standard sets:
 
 | Category | Covers |
 |----------|--------|
-| **Manpower (People)** | Skills, training, experience, fatigue, motivation, staffing levels |
-| **Machine (Equipment)** | Hardware, software, tooling, calibration, version, configuration |
-| **Method (Process)** | Procedures, workflows, instructions, algorithms, runbooks |
+| **People** (Manpower in the original set) | Skills, training, experience, fatigue, motivation, staffing levels |
+| **Machine** (equipment) | Hardware, software, tooling, calibration, version, configuration |
+| **Method** (process) | Procedures, workflows, instructions, algorithms, runbooks |
 | **Material** | Inputs, dependencies, third-party libraries, data quality |
 | **Measurement** | Metrics, monitoring, testing, instrumentation accuracy |
-| **Mother Nature (Environment)** | Network conditions, load, ambient variables, seasonal effects |
+| **Environment** (Mother Nature in the original set) | Network conditions, load, ambient variables, seasonal effects |
+
+Use these six names (People, Machine, Method, Material, Measurement, Environment) in the diagram and in the output.
 
 ### 4 P's — Service / Customer-Facing Industries
 
@@ -81,13 +83,13 @@ PROBLEM: [Precise, observable statement]
 
 Based on problem type. Document the choice in output.
 
-### Step 3: Brainstorm Causes Within Each Category
+### Step 3: List Candidate Causes Within Each Category
 
-**Rules:**
-- **No evaluation during brainstorm.** Every candidate is captured.
-- **Multiple stakeholders contribute.** Different expertise surfaces different categories.
-- **Use sticky notes / whiteboard.** Visual helps.
-- **Empty category is a signal.** If People has zero causes, either this isn't a People problem or you need different experts in the room.
+In a room this step is a brainstorm among people with different expertise. You are doing it alone, so the rules become:
+
+- **List before you judge.** Fill every category with candidates before ranking any of them. Ranking comes in Step 5.
+- **Every candidate is a HYPOTHESIS** unless the user, a log or a measurement supports it. Mark the supported ones OBSERVED with the source.
+- **An empty category is a finding.** If you cannot put a cause under People, say whether the facts point away from that category or you lack the knowledge to fill it, and name the data or the expert that would.
 
 For each category, ask:
 - What in this category could have contributed?
@@ -112,11 +114,13 @@ Category: Process
 
 Not all identified causes matter equally. Apply Pareto analysis:
 
-1. **Quantify** each cause — frequency from incident history, estimated impact, or expert estimate.
+1. **Quantify** each cause from data you were given: frequency in the incident history, measured impact, or an estimate the user supplied.
 2. **Sort descending** by quantity.
 3. **Calculate cumulative percentage.**
 4. **Identify the vital few** (typically top 3-5 causes that account for 80% of impact).
 5. Focus remediation on the vital few; park the rest.
+
+If you were given no numbers, do not produce percentages. Rank the causes in order with one line of reasoning each, label the ranking "ordinal, no data", and return a query for the data that would quantify it. An impact share is the team's judgment to make.
 
 **Critical:** Pareto identifies *which* causes to focus on; it does not tell you *why* those causes occur. Always follow with 5 Whys depth on the vital few.
 
@@ -165,24 +169,31 @@ Measurement:
 Environment:
 - [Cause F1]
 
-PARETO (top causes by impact):
+PARETO (top causes by impact; source of the numbers: [data given | "ordinal, no data"]):
 | Cause | Impact | Cumulative % |
 |-------|--------|--------------|
-| [C1]  | 45%    | 45%          |
-| [B2]  | 25%    | 70%          |
-| [A1]  | 15%    | 85%          |  ← 80% threshold above this line
-| [D1]  | 10%    | 95%          |
+| [C1]  | [share, or rank 1] | [..] |
+| [B2]  | [share, or rank 2] | [..] |
+| [A1]  | [share, or rank 3] | [..] |
 | ...   | ...    | ...          |
+[Mark where the cumulative share passes 80%, if there are numbers.]
 
 VITAL FEW (primary focus):
-1. [Cause] — verification plan: [...]
-2. [Cause] — verification plan: [...]
-3. [Cause] — verification plan: [...]
+1. [Cause] (OBSERVED | HYPOTHESIS); verification plan: [...]
+2. [Cause] (OBSERVED | HYPOTHESIS); verification plan: [...]
+3. [Cause] (OBSERVED | HYPOTHESIS); verification plan: [...]
 
-CORRECTIVE ACTIONS: [after verification, each verified cause gets an action]
+EMPTY OR THIN CATEGORIES: [which, and what data or expert would fill them]
+
+CORRECTIVE ACTIONS: [after verification, each verified cause gets an action; owner and deadline as given, or a query]
+
+OPEN QUERIES:
+- [Q1: ...]
 ```
 
-## Worked Example — Elevated p99 Latency Post-Deploy
+## Worked Example: Elevated p99 Latency Post-Deploy
+
+In this example the user supplied the deploy diff, the infrastructure configuration and trace data from the incident. The impact shares in the Pareto come from that trace data, and the owners and deadlines were given by the user. Without those inputs the same analysis would carry an ordinal ranking and queries.
 
 ```
 PROBLEM: Checkout service p99 latency spiked from 200ms to 3,200ms after deploy on 2026-04-10.
@@ -191,7 +202,7 @@ CATEGORY SET: 6 M's
 
 CAUSE MAP:
 
-Manpower (People):
+People:
 - Deploying engineer was new to this service; unfamiliar with async-only pattern
 - Reviewer approved the PR without running benchmarks
 
@@ -215,8 +226,8 @@ Environment:
 - Deploy occurred during peak traffic window (14:00 UTC)
 - External dependency had elevated latency that day (not factored in)
 
-PARETO:
-| Cause | Est. impact | Cumulative |
+PARETO (source: share of added latency in the supplied traces):
+| Cause | Impact | Cumulative |
 |-------|-------------|------------|
 | Synchronous external call (Material) | 65% | 65% |
 | No canary (Method) | 15% | 80% |
@@ -238,7 +249,8 @@ CORRECTIVE ACTIONS:
 ## Common Mistakes
 
 - **Forcing causes into categories.** If a cause doesn't fit any category, consider adding a new one — don't distort the cause.
-- **Empty categories ignored.** An empty category often means you need a different expert. Don't just move on.
+- **Empty categories ignored.** An empty category often means knowledge is missing. Report it, with the data or expert that would fill it.
+- **Percentages with no data behind them.** A Pareto table of invented shares reads as measurement. With no numbers, rank in order and say so.
 - **Pareto skipped.** Without prioritization, you try to fix everything and fix nothing.
 - **Verification skipped.** A cause on the diagram is a hypothesis, not a conclusion. Test the top candidates before committing to remediation.
 - **Category choice wrong.** 6 M's for a pure policy problem produces a distorted diagram. Pick (or adapt) the right categories.
@@ -249,8 +261,4 @@ CORRECTIVE ACTIONS:
 - **5 Whys nests inside** — each sub-bone can become its own 5 Whys chain
 - **Pareto nests inside** — quantitative prioritization step
 - **Postmortem wraps Fishbone** — Postmortem uses Fishbone for the "contributing factors" section
-- **Feeds SystemsThinking** — if multiple fishbone causes point to structural issues, escalate to Iceberg
-
-## Attribution
-
-Kaoru Ishikawa, first used at Kawasaki Steel Works (1943), formally presented 1945, codified in *Guide to Quality Control* (JUSE Press, 1968) as one of the seven basic quality tools. Category-set variants from American Society for Quality (ASQ) training literature and AIAG manufacturing standards.
+- **Points to SystemsThinking**: Fishbone maps the causes of one failure, or of the same failure repeating. If the map shows different failures tracing back to the same area, or a past fix among the causes, name SystemsThinking (Iceberg) as the next step in what you hand back.

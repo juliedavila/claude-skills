@@ -1,4 +1,4 @@
-// Gate for every commit: leak guard over all files, coupling scan and frontmatter checks over skills.
+// Gate for every commit: leak guard over all files; coupling scan, frontmatter, description length and outside-skill checks over skills.
 //   bun scripts/check.ts        (also wired as the pre-commit hook)
 // A line may opt out of one false positive with the marker  guard:allow  in a trailing comment.
 import { $ } from "bun";
@@ -9,6 +9,8 @@ const ROOT = join(import.meta.dir, "..");
 const SELF = new Set(["scripts/guard.ts", "scripts/port.ts", "scripts/check.ts"]);
 const files = (await $`git -C ${ROOT} ls-files --cached --others --exclude-standard`.text()).split("\n").filter(Boolean);
 const problems: string[] = [];
+const DESC_MAX = 1300;
+let descTotal = 0;
 
 for (const f of files) {
   if (SELF.has(f)) continue;
@@ -33,9 +35,29 @@ for (const dir of skillDirs) {
   if (!fm) problems.push(`skills/${dir}/SKILL.md: no frontmatter`);
   else if (name !== dir) problems.push(`skills/${dir}/SKILL.md: name "${name}" does not match directory`);
   if (fm && !/^description:/m.test(fm[1])) problems.push(`skills/${dir}/SKILL.md: no description`);
+  // Every description is shown in every session, and the listing cuts long ones off, so the boundary at the end is what gets lost.
+  const desc = fm?.[1].match(/^description:\s*"?(.*?)"?\s*$/m)?.[1] ?? "";
+  descTotal += desc.length;
+  if (desc.length > DESC_MAX) problems.push(`skills/${dir}/SKILL.md: description is ${desc.length} characters (limit ${DESC_MAX})`);
+}
+
+// A skill outside this repository may be named only conditionally ("If the X skill is installed ..."), with what to do without it.
+const OUTSIDE = /\b(?:the |an? )?`?([A-Z][A-Za-z]+)`? skill\b/g;
+const ARTICLE = new Set(["The", "This", "That", "Each", "Every", "Another", "One", "Any", "Which", "Your", "Its", "A", "An"]);
+for (const f of files.filter((f) => f.startsWith("skills/") && f.endsWith(".md"))) {
+  const lines = (await Bun.file(join(ROOT, f)).text()).split("\n");
+  lines.forEach((l, i) => {
+    for (const m of l.matchAll(OUTSIDE)) {
+      const name = m[1];
+      // A family name counts too: "a Dalio skill" means one of the Dalio* skills here.
+      if (skillDirs.some((d) => d.startsWith(name)) || ARTICLE.has(name) || l.includes("guard:allow")) continue;
+      const near = [lines[i - 1] ?? "", l, lines[i + 1] ?? ""].join(" ");
+      if (!/\binstalled\b/.test(near)) problems.push(`${f}:${i + 1} [outside-skill] "${name} skill" is named without "if installed" and a fallback`);
+    }
+  });
 }
 
 const lists = await denylistsFound();
 if (!lists.length) console.warn("⚠ no personal denylist found; only built-in patterns ran (see README § Leak guard)");
 if (problems.length) { console.error(`✗ ${problems.length} problem(s):\n` + problems.join("\n")); process.exit(1); }
-console.log(`✓ ${files.length} files, ${skillDirs.length} skills clean (${lists.length} denylist file(s))`);
+console.log(`✓ ${files.length} files, ${skillDirs.length} skills clean (${lists.length} denylist file(s)); descriptions total ${descTotal} characters`);

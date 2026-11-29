@@ -1,12 +1,10 @@
 # RootCauseAnalysis — Foundation
 
-Canonical reference on the methods and theorists behind this skill. Load on demand when depth is needed beyond the workflows.
+Reference on the methods and sources behind this skill. Read it only when the user asks where a method comes from, asks for a citation, or asks about a method that has no workflow here (Apollo, FMEA, Pareto). The workflows are complete without it. This file holds the skill's attributions; the workflow files do not repeat them.
 
 ## 1. Five Whys
 
-**Origin.** Sakichi Toyoda developed the technique in the 1930s as a manufacturing interrogation discipline. Taiichi Ohno embedded it in the Toyota Production System as "the basis of Toyota's scientific approach — by repeating why five times, the nature of the problem as well as its solution becomes clear." Published in Ohno's *Toyota Production System: Beyond Large-Scale Production* (1988).
-
-**Historical note:** The technique was originally developed to understand *why new features were needed*, not as a formal RCA method — a distinction critics cite when evaluating its limits.
+**Origin.** The Five Whys come from the Toyota Production System, as described by Taiichi Ohno in *Toyota Production System: Beyond Large-Scale Production* (1988), and are often credited to Sakichi Toyoda. The credit is contested, so this skill states it with that hedge wherever it appears. Ohno called the practice "the basis of Toyota's scientific approach" and wrote that "by repeating why five times, the nature of the problem as well as its solution becomes clear."
 
 **Key pitfalls:**
 
@@ -14,9 +12,9 @@ Canonical reference on the methods and theorists behind this skill. Load on dema
 - **Single-chain bias.** Real systems have branching causal structures. Each "why" may have multiple valid answers. Treating the chain as strictly linear misses parallel contributing factors.
 - **Skipping levels.** Impatient investigators jump from symptom to distant cause, constructing a chain that feels complete but skips intermediate mechanisms.
 - **Knowledge ceiling.** The method cannot go beyond the investigator's existing knowledge. Different investigators consistently produce different chains for the same problem — the technique lacks repeatability.
-- **Shallow stop.** Teruyuki Minoura, former Toyota managing director of global purchasing, criticized the method as "too basic" for problems requiring deep structural analysis.
+- **Shallow stop.** Teruyuki Minoura, a former Toyota managing director of global purchasing, is widely reported to have called the method too basic a tool for analysing causes to the depth a lasting fix needs. The primary source for the remark was not checked for this skill.
 
-**Five Hows variant.** After identifying the root cause, apply "How do we prevent this?" five times to construct an equally rigorous corrective action chain — ensuring the solution is as deep as the diagnosis.
+**Five Hows variant.** After naming the contributing factors, ask "how do we make this hold?" of each corrective action, and again of each answer, until the action no longer depends on someone remembering. The workflow file gives the procedure.
 
 ## 2. Ishikawa / Fishbone Diagram
 
@@ -49,7 +47,9 @@ Canonical reference on the methods and theorists behind this skill. Load on dema
 
 ## 5. Apollo Root Cause Analysis / RealityCharting
 
-**Origin.** Dean Gano developed the Apollo method after working on the Three Mile Island nuclear incident analysis in the late 1970s. Published as *Apollo Root Cause Analysis: A New Way of Thinking* (Apollonian Publications, 1999; 3rd ed. 2007). RealityCharting software implements the method.
+**Origin.** Dean Gano developed the Apollo method after working on the Three Mile Island nuclear incident analysis in the late 1970s. Published as *Apollo Root Cause Analysis: A New Way of Thinking* (Apollonian Publications, 1999; later editions followed). RealityCharting software implements the method.
+
+**In this skill.** There is no Apollo workflow. FiveWhys, run with a branch at every fork and every cause marked OBSERVED or HYPOTHESIS, applies the same three distinctions listed below.
 
 **Core principle.** Problems do not have a single root cause — they have an infinite continuum of causes connected by cause-and-effect relationships. The analyst's job is to build a causal graph that is comprehensive enough to support effective solutions AND bounded at the level where actionable interventions exist.
 
@@ -61,6 +61,8 @@ Canonical reference on the methods and theorists behind this skill. Load on dema
 ## 6. FMEA — Failure Mode and Effects Analysis
 
 **Origin.** U.S. Military Procedure MIL-P-1629 (1949). Adopted by NASA (1960s), automotive industry (AIAG FMEA Manual), codified in IEC 60812. Current automotive standard: AIAG/VDA FMEA Handbook, 1st ed. 2019.
+
+**In this skill.** There is no FMEA workflow, because anticipating failures in a design is the ResilienceReview skill's job. This section is background only.
 
 **Relationship to RCA.** FMEA is **proactive** — applied before failures occur to identify and mitigate potential failure modes. RCA is **reactive** — applied after failure. FMEA findings feed RCA prevention frameworks; RCA findings reveal failure modes that FMEA should have anticipated.
 
@@ -99,7 +101,7 @@ Reason: "Unlike active failures whose effects are felt almost immediately, laten
 
 ## 9. Postmortem Culture
 
-**Canonical sources.** *Site Reliability Engineering* (Beyer, Jones, Petoff, Murphy — O'Reilly, 2016), Chapter 15: "Postmortem Culture." Google SRE Workbook (2018), Chapter 10. Etsy's Debriefing Facilitation Guide (John Allspaw, 2016), drawing on Sidney Dekker's *The Field Guide to Understanding Human Error* (2006).
+**Canonical sources.** *Site Reliability Engineering* (Beyer, Jones, Petoff and Murphy; O'Reilly, 2016), Chapter 15: "Postmortem Culture." Google SRE Workbook (2018), Chapter 10. John Allspaw's post "Blameless PostMortems and a Just Culture" (Etsy Code as Craft, 2012). Etsy's Debriefing Facilitation Guide (John Allspaw, Morgan Evans and Daniel Schauenberg, 2016), drawing on Sidney Dekker's *The Field Guide to Understanding Human Error* (2006).
 
 **Blameless definition (Google SRE).** A written record of an incident, its impact, actions taken to resolve it, root causes, and follow-up actions — conducted **without indicting any individual for bad behavior.** Goal: systemic learning, not personal accountability.
 
@@ -125,13 +127,13 @@ Reason: "Unlike active failures whose effects are felt almost immediately, laten
 
 ## 11. The Actionability Test
 
-A root cause is operationally defined as: **the deepest cause in the chain at which you can implement a change that prevents recurrence.** Two failure modes:
+A cause is deep enough to act on when it is **the deepest cause in its branch at which a change can be made that prevents recurrence.** An analysis usually ends with several such causes, one per branch, which the workflows call contributing factors. Two failure modes:
 
 **Stopped too shallow.** "The deployment failed" — you can't change that. Go deeper until you reach a systemic condition you control.
 
 **Gone too deep.** "Human beings make errors" — true, but not actionable at an organizational level. Back up one level.
 
-**Practical test.** For each identified cause, ask: "Can I define a specific, implementable intervention that addresses this cause and is within our organization's authority to execute?" If yes — that is your actionable root cause. If not — continue searching. <!-- guard:allow -->
+**Practical test.** For each identified cause, ask: "Can a specific, implementable intervention be defined that addresses this cause, and do the people who own the system have the authority to carry it out?" If yes, the cause is actionable. If not, continue searching. If you cannot tell who has that authority, ask.
 
 ## 12. RCA in Software Incidents
 
@@ -141,7 +143,7 @@ A root cause is operationally defined as: **the deepest cause in the chain at wh
 
 **Contributing factors framing.** Modern SRE postmortem templates list: (1) proximate cause, (2) contributing factors, (3) detection failure (why didn't we know sooner?), (4) response failure (why did recovery take longer than expected?). Each category has independent corrective actions.
 
-**Five Whys in distributed systems.** The depth-first, single-chain assumption breaks down completely in microservice architectures. Apollo/RealityCharting approach — explicit branching, evidence required at each node — is more appropriate than simple 5 Whys.
+**Five Whys in distributed systems.** The depth-first, single-chain assumption breaks down completely in microservice architectures. Explicit branching with evidence required at each node, which is the Apollo approach, fits better than a single chain. In this skill that means FiveWhys with a branch at every fork and an evidence note on every cause, usually inside a Postmortem.
 
 **Observability as precondition.** You cannot do RCA on a system you cannot observe. Structured logs, distributed traces, metrics with sufficient cardinality, correlation IDs are preconditions for meaningful RCA. First corrective action from any incident where observability was insufficient should be: instrument the system so the next incident of this type is diagnosable.
 
@@ -152,9 +154,10 @@ A root cause is operationally defined as: **the deepest cause in the chain at wh
 - Kepner, Charles H. and Benjamin B. Tregoe. *The New Rational Manager*. Princeton Research Press, 1981.
 - Reason, James T. *Human Error*. Cambridge University Press, 1990.
 - Reason, James T. *Managing the Risks of Organizational Accidents*. Ashgate, 1997.
-- Gano, Dean L. *Apollo Root Cause Analysis: A New Way of Thinking*. 3rd ed. Apollonian Publications, 2007.
+- Gano, Dean L. *Apollo Root Cause Analysis: A New Way of Thinking*. Apollonian Publications, 1999.
 - Beyer, Betsy, Chris Jones, Jennifer Petoff, and Niall Richard Murphy. *Site Reliability Engineering*. O'Reilly Media, 2016. Chapter 15.
-- Allspaw, John. "Debriefing Facilitation Guide." Etsy, 2016.
+- Allspaw, John. "Blameless PostMortems and a Just Culture." Etsy Code as Craft, 2012.
+- Allspaw, John, Morgan Evans and Daniel Schauenberg. "Debriefing Facilitation Guide." Etsy, 2016.
 - Dekker, Sidney. *The Field Guide to Understanding Human Error*. 3rd ed. Ashgate, 2014.
 - Juran, Joseph M. *Juran on Quality by Design*. Free Press, 1992.
 - Watson, H.A. "Launch Control Safety Study." Bell Telephone Laboratories / U.S. Air Force, 1961.

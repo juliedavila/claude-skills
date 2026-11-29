@@ -1,6 +1,6 @@
 {
   "name": "claude-skills",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Thinking, analysis and writing skills for Claude Code: first principles, red teaming, systems thinking, root cause analysis, writing and editing, deck storylines, resilience, delivery, visual and panel review, and more.",
   "author": { "name": "Julie Davila" },
   "license": "MIT",

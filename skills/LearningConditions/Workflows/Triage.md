@@ -9,16 +9,14 @@ workload is impossible and the mind quietly notices before you do.
 
 ## Why this runs before anything else
 
-The source corpus this skill was built from gets one thing importantly right: different *kinds*
-of material need different processes, and applying one process to all of them is the most common
-structural error in how people study. Its author sorts input into five kinds and routes each
-differently, and that triage is what makes his otherwise-contrarian position on flashcards
-coherent. The map is in `References/TriageMap.md`.
-
-The part he does not say, and which matters more for a working adult: **one of the destinations
-has to be "no."**
+Different *kinds* of material need different processes, and applying one process to all of them
+is a common structural error in how people study. This workflow sorts material into five
+destinations and treats each differently. **One of the destinations has to be "no."**
 
 ## Steps
+
+Before step 1, read the learning log's "Triage decisions" section, or ask the user to paste it
+(see "Records" in SKILL.md). It shows what is already in flight and what was refused before.
 
 ### 1. Establish what the material is for
 
@@ -32,21 +30,17 @@ Ask, and do not skip this even when it seems obvious:
 
 ### 2. Route to one of five destinations
 
-Load `References/TriageMap.md` for the full test on each. In brief:
-
-| Destination | When | What happens next |
-|---|---|---|
-| **Conviction** | You will have to defend, apply or teach it, and being wrong is costly | Hand off to `Internalize`. Stop here. |
-| **Working reference** | You need to *find* it reliably, not hold it | Knowledge Archive ingest, indexed for retrieval |
-| **Arbitrary detail** | No conceptual payload, must be recallable cold | Flashcard, and only this category earns one |
-| **Skim and drop** | Worth knowing it exists, not worth holding | One note on the claim and where it lives |
-| **No** | Fails every test above | Say so, and say why, out loud |
+Load `References/TriageMap.md`. It has the test for each destination and what to do next. The
+five destinations are conviction, working reference, arbitrary detail, skim and drop, and no.
+Give each item exactly one.
 
 ### 3. Sanity-check the routing against capacity
 
-Count what is already in flight. If conviction-level items outnumber what the next four weeks
-can carry, the triage is wrong regardless of how deserving each item felt. Downgrade the weakest
-until the load fits the *worst* week in the window, not the best one.
+Count what is already in flight: the conviction items in the log's "Triage decisions" section
+that are not finished, plus the ones routed just now. Compare that count with the next four weeks
+on the user's calendar (see "Records" in SKILL.md for how to get them). If conviction-level items
+outnumber what those weeks can carry, the triage is wrong regardless of how deserving each item
+felt. Downgrade the weakest until the load fits the *worst* week in the window, not the best one.
 
 This step is where triage actually earns its place. The failure it prevents is not choosing the
 wrong destination for one item. It is choosing the right destination for twelve items and
@@ -54,8 +48,10 @@ silently taking on a workload that ends the practice.
 
 ### 4. Record the decision, including the refusals
 
-A refusal that is not written down gets re-litigated every time the material resurfaces. One
-line per decision, with the reason. The refusals are the valuable half, because they are the
+A refusal that is not written down gets re-litigated every time the material resurfaces. Append
+one line per decision to the log's "Triage decisions" section: the date, the material, the
+destination and the reason. If you cannot write the file, give the user the lines to paste. The
+refusals are the valuable half, because they are the
 ones that will otherwise keep asking for attention.
 
 ## Output
@@ -67,11 +63,9 @@ against the coming four weeks.
 
 - **Do not route by how interesting it is.** Interest predicts the desire to start, not the
   value of finishing. Interesting-but-no is a real and common answer.
-- **Do not put conceptual material on flashcards.** This is the single most common misroute and
-  the one the source material is genuinely right about. A card can test whether you can produce
-  a cue's memorised partner; it cannot test whether you understand a relationship. Evidence for
-  this is unusually strong, stronger than the source's own argument for it. See
-  `References/EvidenceBase.md`.
+- **Do not put conceptual material on flashcards.** This is the single most common misroute. A
+  card can test whether you can produce a cue's memorised partner; it cannot test whether you
+  understand a relationship. The evidence for this is strong. See `References/EvidenceBase.md`.
 - **A thing can be re-triaged later.** Skim-and-drop now does not forbid conviction in six
   months if it turns out to matter. Saying that out loud makes the refusal easier to accept.
 - **Watch for conviction-routing as avoidance.** Deciding something needs deep study is an

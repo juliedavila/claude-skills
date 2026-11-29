@@ -3,6 +3,72 @@
 Versions follow [Semantic Versioning](https://semver.org). A new skill or a new workflow in an
 existing skill is a minor bump; a fix to an existing skill's text or tooling is a patch.
 
+## 0.8.0 - 2026-11-28
+
+An audit of all fifteen skills for fit and architecture, and the fixes it led to. Seven reviewers
+read every file and logged 105 findings, which folded into nineteen fixes. All nineteen are in this
+release.
+
+**What changes for you**
+
+- **Every skill that writes for you asks instead of inventing.** The three Dalio skills,
+  RootCauseAnalysis and FirstPrinciples now state back what they were given and put a visible
+  query where a fact is missing. RootCauseAnalysis marks each cause as observed or as a hypothesis
+  with the evidence that would confirm it.
+- **One owner for each common request.** All fifteen descriptions were rewritten so each boundary
+  is stated on both sides in words a user types. A deck's argument goes to SlidePartner and its
+  visuals to VisualizeReview. An approval request with no format named starts in WritingPartner.
+  RootCauseAnalysis investigates and writes the engineering record of an incident, and
+  DalioDiagnosisPrinciples writes the leadership version from it. The same failure repeating goes
+  to RootCauseAnalysis; different failures from one area go to SystemsThinking.
+- **RedTeam is reworked.** It runs at three sizes: Solo with no subagents, a Panel of eight by
+  default, and the Full roster of 32 only on request and after a cost notice. Its output now ends
+  in weaknesses ranked by consequence, each with a fix or a mitigation. Agreement between
+  perspectives is reported as confidence and no longer decides severity.
+- **PanelReview's merge fits the reviewers it seats.** Merge.md carries a field-by-field table of
+  what each reviewer type returns and a severity crosswalk. The brief names the mode each reviewer
+  runs, gives it the skill's path, and carries the output format for the Dalio checklist seat. The
+  panel now confirms every reviewer can read each file and gets a rendered view of Office files
+  before launch, pauses before a panel nobody asked for, and has a written procedure for hosts
+  without subagents. SlidePartner is seated for decks, with a place for its verdict and storyline.
+- **FirstPrinciples prices what it breaks.** Constraints fall into four classes (hard, binding,
+  soft, assumption), and before any recommendation the analysis lists each binding or soft
+  constraint the solution breaks, who could change it and what breaking it costs.
+- **RootCauseAnalysis and SystemsThinking no longer run in a forked context.** SystemsThinking takes
+  one position on interventions: it ends by saying where to act.
+- **The three review skills.** Review is the default for one file and Quick runs only when asked.
+  The Quick workflow has a step that applies the lenses it picks. The extraction tool is one
+  identical file in all three, with three bugs fixed. VisualizeReview states its fixed-template
+  rule once.
+- **SlidePartner** gains rules for a deck talked through at a table, a stop rule that agrees with
+  its worked example, and a lighter main file.
+- **WritingPartner** gains a size test and fallbacks for its hand-off to the Dalio skills, examples
+  that obey its own rule about invented facts, and a default place for voice profiles.
+- **DalioDecisionMemo** puts the recommendation first, names roles in place of labels that rank
+  the people in the room, and records a response to each dissent. The decision roles are credited
+  to their source. Each Dalio skill has a sources note and says it is an adaptation.
+- **BitterPillEngineering's** quick check reports every verdict the skill defines.
+  **LearningConditions** says where its records live and drops material that instructed nothing.
+
+**Housekeeping**
+
+- No skill depends on one you do not have. Every skill outside this repository is named only as
+  "if installed", with what to do without it, and `scripts/check.ts` now fails on any other mention.
+- `scripts/check.ts` also fails when a description passes 1,300 characters.
+- Leftovers from a private setup are removed, and examples are generic.
+- Attributions were checked. Several were corrected or softened, and claims with no source were
+  removed. Two examples lost figures that could not be confirmed.
+- The README groups the skills and says how they fit together. NOTICE lists all fifteen.
+
+**How it was tested.** After the fixes, a trigger test on the descriptions reached one clear skill
+for 40 of 45 aimed requests, against 30 before, and the remaining ties were then reworded. Three
+packages traced through PanelReview needed 5, 4 and 4 guesses, against 12, 7 and 8. Six skills were
+followed literally by a reader who had not seen them, and none stated an invented fact. A model
+from a second vendor reviewed the whole change. RedTeam was run live at its
+Panel size on one idea: all eight agents returned in the set format, and every weakness carried a
+consequence, a fix and a stated basis. Limits: no PanelReview panel was run live, RedTeam's Full
+size was not run, and the trigger test was a reviewer's judgment from the descriptions.
+
 ## 0.7.0 - 2026-11-28
 
 - **SlidePartner** gains a fifth mode, Hand-off. It passes an agreed slide spec to whatever builds

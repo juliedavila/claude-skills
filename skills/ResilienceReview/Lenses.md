@@ -1,8 +1,24 @@
 # The Nine Lenses
 
-Each lens is a question to put to the proposal, the signs that it fails the question, the signs that it passes, the thinkers whose mechanisms back the lens, and where the lens itself stops applying. Not every lens applies to every proposal. An architecture change needs lenses 1, 2, 5 and 6. A vulnerability or defect management program needs 3, 8 and 9. A proposal to automate an operational decision needs 1, 7 and 8. A README or release index for a design package has no running system behind it; review the claims it makes, and lenses 3, 7 and 9 usually carry it. Each lens lists more questions than any one artifact can answer; ask the ones the artifact can, and say which lenses you skipped and why.
+Each lens is a question to put to the proposal, the signs that it fails the question, the signs that it passes, the thinkers whose mechanisms back the lens, and where the lens itself stops applying. Not every lens applies to every proposal. An architecture change needs lenses 1, 2, 5 and 6. A vulnerability or defect management program needs 3, 8 and 9. A proposal to automate an operational decision needs 1, 7 and 8. Each lens lists more questions than any one artifact can answer; ask the ones the artifact can, and say which lenses you skipped and why.
 
 Thinker pages marked **(TD)** have a full editorial reading, including each thinker's own limits, at the Thinker Distillery: `https://juliedavila.github.io/thinker-distillation/thinkers/<slug>/`. Read the page when a finding leans on that thinker and you need the precise claim and web access is available. Without it, the summaries here are enough to cite the mechanism; do not quote a thinker beyond what this file says.
+
+## Index
+
+The Quick workflow picks its three lenses from this list and then reads only those three. The Review workflow reads the whole file.
+
+1. **Hazards and control structure.** Does the proposal say what must never happen, and does everything that can cause it have a controller with good enough feedback?
+2. **Failure modes, blast radius and coupling.** When a part fails, how far does the failure travel, and what stops it?
+3. **The defect lifecycle.** How does a defect get found, how fast is it fixed, and does the fix remove the defect or its whole class?
+4. **Drift toward the boundary.** What pressures act on the people running this, and what keeps them from drifting past the margin unnoticed?
+5. **Detection and sensemaking.** When something starts to go wrong, how fast do the people responsible know, and can they build an accurate picture?
+6. **Recovery and adaptive capacity.** When this fails in a way nobody designed for, can the system degrade gracefully, can people adapt, and has anyone rehearsed it?
+7. **Humans and automation.** Where the proposal automates something, do the humans who remain have a job they can do well?
+8. **Learning and just culture.** When this fails or nearly fails, will the organization learn something that changes the system, and can people tell the truth about it?
+9. **Evidence and assurance.** How would anyone know the system is as safe as the proposal claims, and does the evidence come from the running system?
+
+Each lens names a few strengths that a reviewer might not think to credit. A smell the proposal has avoided on purpose is also a strength, and is named the same way.
 
 ---
 
@@ -19,7 +35,7 @@ Thinker pages marked **(TD)** have a full editorial reading, including each thin
 
 **Smells:** a risk register made of component failures with no system-level hazards; "monitoring" as the only safety mechanism; automation that acts without reading back the result; safety constraints implied but never written; a new shared dependency or control plane that everything now routes through; "the operator will catch it" with no statement of how the operator would know.
 
-**Strengths to name:** hazards written as states to avoid, each with a named constraint; control loops where every action has a feedback path; a design that removes a hazard rather than guarding it; failure domains that keep a fault local.
+**Strengths to name:** a design that removes a hazard rather than guarding it; failure domains that keep a fault local; hazards written as states to avoid, each with a named constraint.
 
 **Grounding:**
 - Nancy Leveson **(TD)** `nancy-leveson`: STAMP and STPA. Accidents come from inadequate control of safety constraints, not only from component failures; analysis starts from hazards and the control structure, and asks which control actions would be unsafe. *Engineering a Safer World* (2011).
@@ -44,13 +60,13 @@ Thinker pages marked **(TD)** have a full editorial reading, including each thin
 
 **Smells:** synchronous call chains with no timeouts; retries without backoff; a single control plane everything depends on at runtime; "highly available" with no named failure domains; a new shared library, database or queue that joins formerly independent services into one fate; unbounded result sets or queues; health checks that test the process, not the dependency.
 
-**Strengths to name:** bulkheads (per-tenant, per-cell or per-shard isolation); explicit degraded modes; static stability (keeps serving when the control plane is down); load shedding with a stated priority order; fail-fast at the edge.
+**Strengths to name:** bulkheads (per-tenant, per-cell or per-shard isolation); load shedding with a stated priority order; explicit degraded modes.
 
 **Grounding:**
 - Michael Nygard, *Release It!* (2007; 2nd ed. 2018): stability antipatterns (integration points, chain reactions, cascading failures, blocked threads, unbalanced capacities, slow responses, unbounded result sets) and the patterns that answer them (timeouts, circuit breaker, bulkheads, steady state, fail fast, handshaking, decoupling middleware).
-- Richard Cook **(TD)**: change introduces new forms of failure; latent failures sit in the system until a combination exposes them; "going solid", where efficiency removes the slack that kept parts loosely coupled.
+- Richard Cook **(TD)**: change introduces new forms of failure; latent failures sit in the system until a combination exposes them; "going solid", where efficiency removes the slack that kept parts loosely coupled (Cook and Rasmussen, "'Going solid': a model of system dynamics and consequences for patient safety", 2005).
 - Charles Perrow, *Normal Accidents*: tight coupling means a disturbance in one place reaches another before anyone can intervene.
-- John Allspaw **(TD)** `john-allspaw`: dark debt, latent failure modes in the interactions between parts that no inspection of any single part can find.
+- John Allspaw **(TD)** `john-allspaw`: dark debt, latent failure modes in the interactions between parts that no inspection of any single part can find. The term comes from the STELLA report of the SNAFUcatchers workshop (2017), a group product that Allspaw has written about.
 
 **Where this lens breaks:** Isolation costs money and complexity. A ten-user internal tool does not need cells. Size the ask to the cost of the outage, and name the cost in the review so the authors can disagree with a number rather than a principle.
 
@@ -86,7 +102,9 @@ The queue questions need an operating system to point at; a design or a README c
 - Don Reinertsen, *The Principles of Product Development Flow* (2009): queues are inventory; a defect backlog is a queue, with the same economics of utilization, arrival rate and cost of delay as any other.
 - Capers Jones, *Applied Software Measurement* (1991; 3rd ed. 2008): defect removal efficiency, the share of defects found before release, as the measure of how well upstream stages catch what they should.
 - Jez Humble **(TD)** `jez-humble` and Dave Farley **(TD)** `dave-farley`: build quality in; the deployment pipeline as the place where checks run automatically on every change, so a class of defect, once known, never ships again.
-- This skill's position, from the paved-road and security-validation work of its author: in security and in any domain without a fixed specification, where the adversary or the requirement adapts, zero-defect and sigma-level targets are fiction. The honest measure is escapes per change, by defect class, against a fixed comparison, and the critical capability is the speed of fixing real defects without stalling the business, because finding has always outrun fixing.
+- This skill's own position, which is a stance and not a cited finding: in security and in any domain without a fixed specification, where the adversary or the requirement adapts, zero-defect and sigma-level targets are fiction. The honest measure is escapes per change, by defect class, against a fixed comparison, and the critical capability is the speed of fixing real defects without stalling the business.
+
+**Shared ground with DeliveryReview.** How change flows through the pipeline belongs to DeliveryReview's lens 3. Here the pipeline and the queue matter only as the places where defects are caught and where they wait to be fixed.
 
 **Where this lens breaks:** Some defects are correctly accepted as risk, with an owner and a date; the lens checks that the acceptance is explicit, not that it never happens. Stop-the-line is only right when the cost of a defect flowing downstream exceeds the cost of stopping; for a low-stakes internal tool, a ticket is fine. A proposal at the earliest stage cannot baseline an escape rate; ask for the cheapest honest proxy and a date.
 
@@ -105,13 +123,13 @@ The queue questions need an operating system to point at; a design or a README c
 
 **Smells:** efficiency gains captured fully as capacity; procedures that assume unlimited time; exceptions approved case by case with no count kept; alert thresholds relaxed to cut noise with no analysis of what was lost; a target that rewards skipping a step; "temporary" workarounds with no end date; headroom not stated anywhere.
 
-**Strengths to name:** margins written as numbers with owners; leading indicators of drift (exception rate, skipped-step rate, muted-alert count, on-call hours); slack deliberately retained; a scheduled look at whether accepted deviations have accumulated.
+**Strengths to name:** leading indicators of drift (exception rate, skipped-step rate, muted-alert count, on-call hours); a scheduled look at whether accepted deviations have accumulated; margins written as numbers with owners.
 
 **Grounding:**
 - Jens Rasmussen **(TD)** `jens-rasmussen`: under pressure for less effort and lower cost, work migrates toward the boundary of acceptable performance; accidents happen where that boundary is invisible until crossed. "Risk management in a dynamic society" (1997).
 - Diane Vaughan, *The Challenger Launch Decision* (1996): normalization of deviance, where each accepted anomaly becomes the baseline for judging the next, until the abnormal is routine.
 - Erik Hollnagel **(TD)** `erik-hollnagel`: the efficiency-thoroughness trade-off; people adjust constantly between the two, so a procedure that assumes full thoroughness describes work as imagined, not as done.
-- David Woods **(TD)** `david-woods`: the Law of Stretched Systems, where every improvement in capacity is consumed by running closer to the edge.
+- David Woods **(TD)** `david-woods`: the Law of Stretched Systems, where every improvement in capacity is consumed by running closer to the edge. The law is credited to Lawrence Hirschhorn; Woods and Hollnagel carried it into resilience engineering.
 - Sidney Dekker **(TD)** `sidney-dekker`: *Drift into Failure* (2011), where failure emerges from locally rational decisions under resource pressure, not from a broken part.
 
 **Where this lens breaks:** Some drift is adaptation that works, and people routing around a bad procedure are often right. The lens asks that the margin be visible and the drift be noticed, not that practice be frozen to the written procedure.
@@ -132,7 +150,7 @@ The queue questions need an operating system to point at; a design or a README c
 
 **Smells:** dashboards defined in advance as the whole observability plan; alerts on component health owned by no one; near misses not recorded; one person who understands how it works; a single notification channel at 2 a.m.; telemetry sampled or aggregated in a way that loses the rare case; "we will know because customers will tell us".
 
-**Strengths to name:** wide, structured, high-cardinality events; alerts tied to user-facing objectives; a near-miss channel that is used; shared mental models built through exercises; explicit authority to act under uncertainty.
+**Strengths to name:** alerts tied to user-facing objectives; shared mental models built through exercises; explicit authority to act under uncertainty.
 
 **Grounding:**
 - Charity Majors **(TD)** `charity-majors`: observability as the ability to ask new questions of a system from the outside without changing it; arbitrarily wide structured events.
@@ -159,7 +177,7 @@ The queue questions need an operating system to point at; a design or a README c
 
 **Smells:** recovery defined as "page the on-call"; backups never restored; a disaster-recovery plan never exercised; automation that must be perfect because there is no manual path; runbooks as the only answer to surprise; time to restore not measured; heroics praised rather than investigated; an error budget with no policy attached to exhausting it.
 
-**Strengths to name:** game days or fault-injection exercises with findings fixed; restores tested on a schedule; degraded modes that are run regularly; authority to act held close to the work; an error-budget policy with consequences; recovery time measured and trending.
+**Strengths to name:** game days or fault-injection exercises with findings fixed; degraded modes that are run regularly; authority to act held close to the work.
 
 **Grounding:**
 - David Woods **(TD)**: four concepts of resilience (rebound, robustness, graceful extensibility, sustained adaptability); graceful extensibility as the ability to stretch when surprise exceeds the design envelope; brittleness as its opposite. "Four concepts for resilience" (2015).
@@ -189,7 +207,7 @@ This lens applies with full force to agentic systems. An agent acting in product
 
 **Smells:** "a human will monitor the agent" as the safety mechanism; no manual mode, or a manual mode never used; silent mode changes; removing the people who understood the system once the automation is in; alerts that assume the human knows what the automation was doing; automation designed by people who will never operate it.
 
-**Strengths to name:** automation decisions logged and inspectable; a manual path exercised on a schedule; a fast override with a clear owner; operators in the design team; automation that calls for help early and specifically rather than failing late.
+**Strengths to name:** automation that calls for help early and specifically rather than failing late; a fast override with a clear owner; automation decisions logged and inspectable.
 
 **Grounding:**
 - Lisanne Bainbridge, "Ironies of Automation" (1983): automation removes the easy parts of a task and leaves the human the hard parts, while eroding the skills and situational awareness needed to do them; monitoring for rare failure is a task humans do badly.
@@ -218,12 +236,12 @@ This is where the defect lifecycle closes. A production defect or incident that 
 
 **Smells:** "root cause: human error"; action items that are retraining and reminders; postmortems only for the highest severity; action items closed with no evidence they worked; incident counts as a target; reports that name individuals; lessons that stay inside the team.
 
-**Strengths to name:** a written blameless process; action items with evidence of effect; near-miss reviews; cross-team sharing of incident learning; Safety-II reviews of surprising successes; an explicit line between error and recklessness, agreed in advance.
+**Strengths to name:** Safety-II reviews of surprising successes; an explicit line between error and recklessness, agreed in advance; action items with evidence of effect.
 
 **Grounding:**
 - Sidney Dekker **(TD)**: *Just Culture* (2007; 3rd ed. 2016), where accountability and learning are compatible only when the organization decides in advance how it will draw the line and who draws it.
 - John Allspaw **(TD)**: the blameless postmortem (Etsy, 2012); the review of an incident is the organization's main chance to learn how its systems actually behave, and blame is what makes people stop telling it.
-- James Reason **(TD)** `james-reason`: *Managing the Risks of Organizational Accidents* (1997), latent conditions and the reporting culture that a just culture makes possible; added defensive layers only help when their holes are independent.
+- James Reason **(TD)** `james-reason`: *Managing the Risks of Organizational Accidents* (1997), latent conditions and the reporting culture that a just culture makes possible.
 - Erik Hollnagel **(TD)**: Safety-II, learning from what goes right as well as what goes wrong, because the same adjustments produce both.
 - David Woods **(TD)**: the incident review is where adaptive capacity is built; its value is in the revised understanding, not the action item list.
 
@@ -246,7 +264,7 @@ This is where the defect lifecycle closes. A production defect or incident that 
 
 **Smells:** compliance presented as safety; "we passed the audit" as evidence; a trust chain that ends at a name that can be moved; a certificate standing in for an argument; incident counts as the only measure; evidence from staging only; no baseline; metrics turned into targets for teams; a safety case written to satisfy a reviewer rather than to find a flaw.
 
-**Strengths to name:** claim, argument and evidence laid out so a reader can attack any step; measures from production; escape rate by defect class against a fixed comparison; a rising near-miss report rate read as improved reporting, not worse safety; a stated falsification condition; speed and stability reported together.
+**Strengths to name:** a rising near-miss report rate read as improved reporting, not worse safety; a stated falsification condition; claim, argument and evidence laid out so a reader can attack any step.
 
 **Grounding:**
 - Tim Kelly and Rob Weaver, "The Goal Structuring Notation" (2004), and Peter Bishop and Robin Bloomfield, "A Methodology for Safety Case Development" (1998): a safety case as a structured argument, supported by evidence, that a system is acceptably safe for a given use.
@@ -254,5 +272,7 @@ This is where the defect lifecycle closes. A production defect or incident that 
 - Erik Hollnagel **(TD)**: Safety-I measures the absence of bad outcomes, which says little when bad outcomes are rare; Safety-II asks for measures of how often things go right under variation.
 - Nicole Forsgren **(TD)** `nicole-forsgren`: change failure rate and time to restore as stability measures that move with throughput in well-run systems; measures diagnose a system and should not become targets.
 - Capers Jones: defect removal efficiency as a measure that can be baselined and compared across releases.
+
+**Shared ground with DeliveryReview.** Delivery measures (deployment frequency, lead time, and whether a team's measures have become its targets) belong to DeliveryReview's lens 9. Here ask only what the evidence says about safety, and note speed only where safety was bought by freezing change.
 
 **Where this lens breaks:** Early proposals cannot baseline, and a safety case can become paperwork, which is Leveson's point. Ask for the argument and the one or two measures that would change a decision, not for a document. Where a regulator mandates a particular assurance artifact, the review checks that it argues honestly, not whether it should exist.

@@ -66,25 +66,25 @@ Injection      ████████████  12  →  ██  2
 Auth           ██████        6   →  ████  4
 Config         ████          4   →  ████  4
 ```
-Title: "The injection class fell to a sixth; config did not move." Real version: a slope chart or paired bars on one scale, from the escape ledger.
+Title: "The injection class fell to a sixth; config did not move." Real version: a slope chart or paired bars on one scale, drawn from the team's defect records.
 
 **A structure trapped in prose**
 
 ```mermaid
 flowchart TB
-  subgraph Org["Organization's estate"]
+  subgraph Team["The team's delivery path"]
     Repos[Repositories]
     CI[Pipeline]
   end
-  subgraph Edition["Ratchet edition (read-only)"]
+  subgraph Scan["Scanning service (read-only)"]
     Checks[Checks]
-    Ledger[Evidence ledger]
+    Results[Results store]
   end
-  CI -- runs --> Checks
-  Checks -- write proofs to --> Ledger
-  Repos -- changes enter --> CI
+  Repos -->|changes enter| CI
+  CI -->|sends each build to| Checks
+  Checks -->|write results to| Results
 ```
-Title: "The edition sits beside the estate and never writes into it." Arrows mean "data flows to". Replaces the description in §Adopt a design.
+Title: "The scanner sits beside the pipeline and never writes into it." Arrows mean "data flows to". Replaces the description in §Architecture.
 
 **A slide layout**
 

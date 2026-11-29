@@ -1,303 +1,159 @@
-# FindArchetype Workflow — SystemsThinking
+# FindArchetype Workflow: SystemsThinking
 
 ## Purpose
 
-Match the observed system behavior to one of the ~10 canonical **systems archetypes**. Archetypes are the recurring structural patterns that Senge and others codified: once you recognize the archetype, the canonical intervention is already documented. You don't have to reinvent it.
+Match the observed system behavior to one of the ten **systems archetypes** in `../Archetypes.md`. Archetypes are recurring structural patterns. Once you recognize one, its canonical intervention is already documented, and the work left is to adapt it to the case and say where to start.
 
-This is the fastest, highest-leverage systems-thinking workflow when the pattern is common — which it usually is.
+This is the fastest systems-thinking workflow when the pattern is a common one, which it usually is.
 
 ## Invocation
 
 - "Systems archetype"
 - "Fixes that fail," "shifting the burden," "tragedy of the commons," "limits to growth," "escalation" (user naming an archetype)
-- "Why does this keep happening?" combined with clear recurring pattern
+- "Why does this keep happening?" combined with a clear recurring pattern
 - After CausalLoop, to check whether the loop structure matches a known archetype
-
-## The Archetypes
-
-### 1. Fixes That Fail (a.k.a. Fixes That Backfire)
-
-**Structure:** Problem → Quick fix → Problem relieved (short term) → Unintended consequence → Problem worsens (long term).
-
-**Classic signs:**
-- A fix worked initially but the problem returned larger
-- Each fix requires more force than the last
-- Energy is spent on remediation rather than prevention
-
-**Recognition:** "We keep fixing this and it keeps coming back bigger."
-
-**Canonical intervention:**
-- Identify the unintended consequence of the fix
-- Find a fundamental solution that doesn't trigger the consequence
-- Accept short-term pain to stop the cycle
-- If a quick fix is unavoidable, explicitly time-box it and commit to a fundamental solution on a deadline
-
-**Example:** Adding timeouts to flaky distributed calls. Short-term: calls complete. Long-term: timeouts mask real latency, services drift to worse performance, eventually total outage. Fix: address actual latency cause (often a database or an upstream bottleneck), not the symptom.
-
----
-
-### 2. Shifting the Burden
-
-**Structure:** A problem can be solved by a **symptomatic solution** (fast, shallow) OR a **fundamental solution** (slow, deep). The symptomatic solution creates dependency, atrophies the capacity for fundamental solutions, and eventually the fundamental solution becomes impossible.
-
-**Classic signs:**
-- Heavy reliance on a workaround
-- Team loses the skill to do it "the right way"
-- The burden shifts from problem-solver to problem-depender
-
-**Recognition:** "The hack became the system." "Only Alice knows how to run it."
-
-**Canonical intervention:**
-- Deliberately invest in the fundamental solution even though the symptomatic one is cheaper short-term
-- Put the symptomatic solution on a sunset timer
-- Measure the atrophy explicitly — track whether the fundamental capacity is growing or shrinking
-
-**Example:** Relying on one senior engineer to diagnose production incidents. Short-term: fast resolution. Long-term: team never learns diagnosis, the senior engineer burns out, the team is now incapable. Fix: enforce rotation and documentation even when it slows resolution.
-
----
-
-### 3. Limits to Growth (a.k.a. Limits to Success)
-
-**Structure:** A reinforcing loop of growth hits a balancing loop of limits. Growth slows or reverses as the limit activates.
-
-**Classic signs:**
-- Early growth was exponential
-- Growth is now linear, flat, or declining
-- The thing that worked initially no longer works
-- Doing more of what worked makes it worse
-
-**Recognition:** "We used to 10x. Now we barely 1.5x. Nothing we try helps."
-
-**Canonical intervention:**
-- Don't push harder on the reinforcing loop (it's exhausted)
-- Identify the limit (balancing loop)
-- Attack the limit directly — change the constraint, raise the ceiling
-- Often requires structural change, not more effort
-
-**Example:** Adding engineers past team size 12-15 (see `CausalLoop.md` worked example). Fix: attack coordination cost, not hiring throttle.
-
----
-
-### 4. Tragedy of the Commons
-
-**Structure:** A shared resource is used individually rationally, but collectively destroyed. Each actor's gain is local; the cost is distributed.
-
-**Classic signs:**
-- Shared resource (staging environment, shared service, common infrastructure, database)
-- Each team optimizes locally; resource degrades for all
-- "Nobody owns it" / "It's always broken"
-
-**Recognition:** "Staging is a wasteland." "The shared cache is always full." "Everyone blames everyone else."
-
-**Canonical intervention:**
-- Make the commons non-shared (partition, quota, per-team instance)
-- Or: make individual use visible and collectively managed (observability + governance)
-- Or: assign ownership with budget and authority
-- Or: price the commons (charge-back, resource budgets)
-
-**Example:** A shared test database. Each dev writes data; nobody cleans up; tests get slower; everyone blames "the test database." Fix: ephemeral per-branch databases, or named owner + automated cleanup.
-
----
-
-### 5. Escalation
-
-**Structure:** Two actors respond to each other's threats or investments. Each escalation triggers a larger counter-escalation. Driven by mutual reinforcing loops.
-
-**Classic signs:**
-- Arms race dynamics
-- Feature wars with a competitor
-- Alerting escalation (more alerts → alert fatigue → more alerts to "make sure you see it")
-- Price wars
-
-**Recognition:** "Both sides are doing more, nobody is winning."
-
-**Canonical intervention:**
-- Unilateral de-escalation (break the symmetry)
-- Reframe the goal (compete on a different axis)
-- Find a higher-order cooperation (both sides benefit from stopping)
-
-**Example:** Alerting system bloat — every postmortem adds alerts; alert fatigue increases; incidents missed; postmortems add more alerts. Fix: alert-budget with forced decommission; alert quality metric.
-
----
-
-### 6. Success to the Successful
-
-**Structure:** Two actors compete for a limited resource. Whoever gets more early wins more future allocations. The gap widens.
-
-**Classic signs:**
-- A team / product / feature that got initial attention gets disproportionate ongoing attention
-- "The rich get richer, the poor get poorer" dynamic
-- Neglected areas decay and receive even less
-
-**Recognition:** "Feature A has 3 PMs and Feature B has none, even though Feature B is more strategic."
-
-**Canonical intervention:**
-- Change allocation from competitive (winner takes more) to independent (each gets what it needs)
-- Explicit re-balancing events (budget reallocations, leadership attention shifts)
-- Measure absolute value, not relative — prevent relative comparison from determining allocation
-
-**Example:** Two products sharing an engineering team. Product A ships fast, gets more engineers, ships faster; Product B starves despite strategic importance. Fix: allocate by strategic value, not velocity.
-
----
-
-### 7. Drifting Goals (a.k.a. Eroding Goals)
-
-**Structure:** A goal is set. Reality falls short. Instead of closing the gap, the goal is lowered. Repeated indefinitely, "quality" or "standard" drifts downward.
-
-**Classic signs:**
-- SLAs are met because SLAs keep dropping
-- "Normal" performance is worse than it used to be
-- Nobody remembers when quality was the current definition
-
-**Recognition:** "Our standard used to be 99.9%. Then 99.5%. Now nobody talks about it."
-
-**Canonical intervention:**
-- Anchor the goal externally (industry benchmark, competitor, first-principles calculation)
-- Make drift visible — dashboard the historical goal line, show the erosion
-- Build capacity to close the gap rather than lower the goal
-
-**Example:** Test suite runtime used to be 2 min; drifted to 20 min; now nobody tests locally. Fix: hard target ("CI must be <5min by Q3") and invest structurally.
-
----
-
-### 8. Growth and Underinvestment
-
-**Structure:** Growth creates demand. Demand exceeds capacity. Investment in capacity lags (due to delays or perceived cost). Customers leave; growth stalls. Investment no longer feels justified.
-
-**Classic signs:**
-- Onboarding is overwhelmed
-- Support queue is always behind
-- Capacity was "just about to be added" for quarters
-- Growth slowed and now there's "no need to invest"
-
-**Recognition:** "We grew too fast to support, now we're slow because we're not supporting well."
-
-**Canonical intervention:**
-- Invest in capacity *during* growth, not after
-- Measure capacity as a leading indicator, not a lagging one
-- Accept that capacity investment must exceed current load
-
-**Example:** Customer support team stays flat as user base 5x's. Response times crater. Churn rises. Growth stalls. "No need for more support, growth is flat." Fix: hire capacity proactively; measure support saturation, not ticket count.
-
----
-
-### 9. Accidental Adversaries
-
-**Structure:** Two parties who should cooperate (allies, partners, teammates) end up working against each other due to hidden feedback loops. Each party's local fix creates friction for the other.
-
-**Classic signs:**
-- Two teams / departments / partners with aligned goals, but friction
-- Each is defensively protecting its own workflow
-- Communication has collapsed into blame
-
-**Recognition:** "Infra and product used to work together. Now each protects its own territory."
-
-**Canonical intervention:**
-- Surface the hidden dependency
-- Make the shared goal explicit and measurable
-- Create a shared scoreboard where both succeed or fail together
-- Explicit interfaces and contracts replace informal cooperation
-
-**Example:** Platform team optimizes for stability (rejects risky launches); product team optimizes for velocity (works around platform). Each action makes the other's job harder. Fix: shared launch readiness review with both goals counted.
-
----
-
-### 10. Policy Resistance
-
-**Structure:** A policy or intervention is resisted by the system — multiple actors adjust their behavior to neutralize it. Net effect: little or no change, often with negative side effects.
-
-**Classic signs:**
-- Intervention had no measurable effect
-- Unintended workarounds appeared
-- "Gaming" the metric
-
-**Recognition:** "We added the control; nothing changed; people just routed around it."
-
-**Canonical intervention:**
-- Understand who is resisting and why (their incentives)
-- Align with the resistors' incentives rather than fighting them
-- Change the goal, not the control
-
-**Example:** Code review policy to reduce bugs. Developers add LGTM without reading. Bug rate unchanged. Fix: measure review depth (time spent, comments added); make code complexity visible to reviewers.
-
----
 
 ## Execution
 
+### Step 0: Read the Catalogue
+
+Read `../Archetypes.md` before matching. It is the only catalogue: each entry gives the loop structure, the arrows, the behavior, recognition phrases, examples and the canonical intervention. This file does not repeat them.
+
 ### Step 1: Describe the Behavior
 
-In 2-4 sentences, state the behavior you're trying to explain:
-- What's happening
+In 2-4 sentences, state the behavior you are trying to explain:
+- What is happening
 - Over what time period
 - Who is involved
-- What has been tried
+- What has been tried, and what followed each attempt
+
+Use what you were given. Where one of these four is missing, write a query in its place, such as `[Q1: what was tried before?]`. "What has been tried" matters most: several archetypes differ only in what happened after a fix.
 
 ### Step 2: Check Against Each Archetype
 
-Walk the list above. For each archetype, ask: "Does this shape match?"
+Walk the catalogue, starting from its Recognition Guide table. For each candidate, ask: "Does this shape match?"
 
-For borderline cases, look at the *mechanism* — not just the surface symptoms. Two different archetypes can have similar visible symptoms but different structures.
+Look at the *mechanism*, not the surface symptoms. Two different archetypes can show similar symptoms and have different structures.
 
-### Step 3: If a Match — Apply the Canonical Intervention
+### Step 3: Map the Case onto the Arrows
+
+For the best candidate, take the arrows listed in its catalogue entry and name the variable in this case that plays each role.
 
 ```
 ARCHETYPE MATCH: [name]
-EVIDENCE: [why the structure matches]
-CANONICAL INTERVENTION: [from the archetype documentation]
-ADAPTATION: [how this applies to the specific situation]
+MAPPING:
+- [archetype variable] = [variable in this case] (given | inferred)
+- ...
 ```
 
-### Step 4: If No Match — Fall Back to CausalLoop
+An arrow whose counterpart you had to infer weakens the match; mark it. If half or more of the arrows have no counterpart in the facts, the match is forced. Go to Step 6.
 
-If no archetype matches, build a CLD from scratch (`CausalLoop.md`). The behavior may be a composite of two archetypes, or a novel structure.
+### Step 4: Tell It Apart from Its Nearest Neighbour
 
-### Step 5: Confirm Fit — Negative Test
+Find the matched archetype in the Nearest Neighbours table of the catalogue. Name the nearest other archetype and the one observation that would separate the two. Then say whether you have that observation.
 
-Check that the intervention makes sense:
-- Does it address the underlying loop, not just a symptom?
-- Does it account for delays?
-- Have others tried it in similar situations?
+- You have it, and it favors the match: the match is **confirmed**.
+- You have it, and it favors the neighbour: switch, and repeat Step 3.
+- You do not have it: the match is **provisional**. Return the observation as a query and carry on with the provisional match, labelled as such.
 
-If you can't find any record of the canonical intervention helping similar situations, you may have misidentified the archetype.
+### Step 5: Adapt the Canonical Intervention
+
+Take the canonical intervention from the catalogue entry and adapt it:
+
+```
+CANONICAL INTERVENTION: [from ../Archetypes.md, the bullets that apply]
+ADAPTATION: [how each applies to this situation]
+FIRST MOVE: [the one action to start with, and where in the structure it lands]
+```
+
+The recommendation is where to intervene and how to begin. Choosing among the bullets, and owning the change, is the user's.
+
+Test the match once more before returning it. Ask the user whether this kind of intervention has already been tried here. If it was tried properly and the behaviour did not change, the archetype is probably wrong: say so and go back to Step 2 with the next-nearest pattern.
+
+### Step 6: If No Match, Fall Back to CausalLoop
+
+If no archetype matches, build a causal loop diagram from scratch (`CausalLoop.md`). The behavior may be a composite of two archetypes, or a novel structure. Say which archetypes you considered and why each failed.
 
 ## Output
 
 ```
-🧩 ARCHETYPE MATCH: [name]
+🧩 ARCHETYPE MATCH: [name] ([confirmed | provisional])
 
 BEHAVIOR DESCRIPTION:
-[What is happening, 2-4 sentences]
+[What is happening, 2-4 sentences, with a query wherever a fact was not given]
 
 WHY THIS ARCHETYPE:
-- Signature: [structural signature that matches]
-- Evidence: [observable pattern]
-- Dynamic: [reinforcing + balancing loops involved]
+- Mapping: [archetype variable = case variable (given | inferred), one line per arrow role]
+- Evidence: [the observed pattern]
+- Dynamic: [which reinforcing and balancing loops are involved]
+
+NEAREST OTHER ARCHETYPE: [name]
+- Observation that separates them: [...]
+- Do we have it: [yes, and it shows ... | no; returned as Q]
 
 CANONICAL INTERVENTION:
-[From archetype documentation]
+[From ../Archetypes.md]
 
 ADAPTATION TO CONTEXT:
 - First move: [specific action]
-- Measure of success: [how you'll know it's working]
-- Timeline: [when to re-evaluate]
+- Measure of success: [how the user will know it is working]
+- When to re-evaluate: [as given, or a query]
 
-RISK: [which other archetype could be mimicked — second-order check]
+OPEN QUERIES:
+- [Q1: ...]
+```
+
+## Worked Example
+
+In this example the user described the behavior and the history of fixes. They did not say whether the team knows what a lasting fix would be, which is the observation Step 4 needs.
+
+```
+🧩 ARCHETYPE MATCH: Shifting the Burden (provisional)
+
+BEHAVIOR DESCRIPTION:
+A queue-processing service stalls about twice a week. Each time, the on-call engineer restarts it by hand and it recovers. This has gone on for [Q1: how long?]. Restarts were scripted last quarter so they take one command. Nobody has investigated why it stalls.
+
+WHY THIS ARCHETYPE:
+- Mapping:
+  - Problem symptom = service stalls (given)
+  - Symptomatic solution = manual restart, now scripted (given)
+  - Fundamental solution = finding and removing the cause of the stall (given: not attempted)
+  - Side effect = restarts are cheap, so the pressure to investigate keeps falling (inferred)
+- Evidence: the fix has been made easier while the investigation has not started
+- Dynamic: B1 (restart relieves the stall) is fast; B2 (investigate and fix) is slow and unused; R1 (cheap restarts lower the pressure to investigate) is inferred
+
+NEAREST OTHER ARCHETYPE: Fixes That Fail
+- Observation that separates them: is there a known fundamental solution being displaced, or is the restart itself feeding the stalls (for example by leaving work half-processed)?
+- Do we have it: no; returned as Q2
+
+CANONICAL INTERVENTION:
+- Sunset date on the symptomatic solution
+- Explicit investment in the fundamental capability while the symptomatic fix is in place
+- Measure whether the fundamental capacity is growing or shrinking
+
+ADAPTATION TO CONTEXT:
+- First move: time-box one investigation of the next stall before restarting (capture state first), and give it an owner [Q3]
+- Measure of success: stalls per week falls; restarts per week falls with it
+- When to re-evaluate: [Q4]
+
+OPEN QUERIES:
+- [Q1: how long has this been happening?]
+- [Q2: do stalls become more frequent after restarts, or is the rate flat?]
+- [Q3: who would own the investigation?]
+- [Q4: when should this be looked at again?]
 ```
 
 ## Common Mistakes
 
 - **Seeing archetypes everywhere.** Not every recurring problem is an archetype. If the match is forced, fall back to CausalLoop.
-- **Naming the archetype but not applying the intervention.** The point is the canonical fix, not the label.
-- **Ignoring the delay structure.** Delays are integral to most archetypes. If the timing doesn't match, the archetype probably doesn't either.
-- **Skipping the CLD check.** Archetypes are CLD templates. Draw your specific CLD and verify it maps to the archetype's CLD, not just in words.
+- **Naming the archetype and stopping.** The label is the means. The output the user needs is the adapted intervention and the first move.
+- **Ignoring the delay structure.** Delays are integral to most archetypes. If the timing does not match, the archetype probably does not either.
+- **Matching in words only.** Step 3 exists so that each arrow of the archetype is tied to something in the case. A match that skips the mapping is a resemblance.
+- **Reporting a provisional match as confirmed.** If the separating observation is missing, say so.
 
 ## Integration
 
 - Entry point from **Iceberg** (Layer 3 structure resembles an archetype)
-- Entry point from **CausalLoop** (drawn CLD resembles an archetype template)
-- Exit to **FindLeverage** for intervention prioritization
-- Reference: `../Archetypes.md` for full archetype structures with CLD templates
-
-## Attribution
-
-Systems archetypes: Peter Senge, *The Fifth Discipline* (1990); William Braun, *The System Archetypes* (2002). Original case studies: System Dynamics Society; Pegasus Communications.
+- Entry point from **CausalLoop** (drawn diagram resembles an archetype's arrows)
+- Exit to **FindLeverage** when the user wants the candidate interventions ranked
+- Catalogue: `../Archetypes.md`

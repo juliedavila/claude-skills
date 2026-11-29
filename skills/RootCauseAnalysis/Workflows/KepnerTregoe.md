@@ -4,7 +4,7 @@
 
 Identify the cause of a **deviation** — something that was working and stopped, or something that works in one context but not another — by rigorously specifying what IS the problem and what IS NOT, then finding the **distinction** and the **change**.
 
-From Charles Kepner and Benjamin Tregoe, *The Rational Manager* (1965). The method was derived from behavioral research on how effective managers actually solve problems vs. how they *think* they solve them — particularly powerful for subtle, intermittent, or environment-specific defects.
+The method is strongest on subtle, intermittent, or environment-specific defects.
 
 ## Core Principle
 
@@ -49,6 +49,8 @@ Example:
 Fill the matrix methodically. **The IS NOT column is equally important as IS** — it defines the boundary of the problem.
 
 Each cell should be specific and comparable to its opposite.
+
+Fill cells only from what you were given. The IS NOT column is where facts are most often missing, because people report where a problem is and seldom where it is absent. Where a cell has no supplied fact, put a query in it (`[Q1: does it fail on dedicated runners?]`) and return the queries before testing causes if the person is there to answer. A guessed IS NOT cell makes the both-sides test in Step 6 worthless.
 
 ### Step 3: Identify Distinctions
 
@@ -96,7 +98,7 @@ This "explain both sides" test is the heart of KT. It is what distinguishes KT f
 
 ### Step 7: Verify the Surviving Cause
 
-Confirm the identified cause produces the problem when present and doesn't when absent. Ideally: revert the change in a test environment and observe recovery.
+A cause that survives Step 6 is still a HYPOTHESIS until someone confirms that it produces the problem when present and does not when absent. You usually cannot run that test yourself, so write the verification plan for the user. The strongest plan: revert the change in a test environment and observe recovery. If more than one cause survives, keep them all and say what observation would separate them.
 
 ## Output Format
 
@@ -135,8 +137,15 @@ TESTING:
   - Consistent with IS NOT? ✓ / ✗ — [why]
 - Cause B: ...
 
-SURVIVING CAUSE: [the one that explains all]
-VERIFICATION PLAN: [how we'll confirm]
+SURVIVING CAUSE(S): [each cause that explains both sides] (HYPOTHESIS until verified | OBSERVED: [source])
+VERIFICATION PLAN: [how the user can confirm it]
+
+REMEDIATION:
+- Immediate: [action that stops the deviation]
+- Structural: [change that keeps this kind of change from causing it again]
+
+OPEN QUERIES:
+- [Q1: ...]
 ```
 
 ## Worked Example — Memory Spike
@@ -178,7 +187,7 @@ TESTING:
   - Consistent with IS NOT When (before 18:00 fine): ✓ — lower session rate, growth slower; OOM not yet reached
   - ✓ All consistent.
 
-SURVIVING CAUSE: 3.4.2 introduces session cache without eviction; unbounded at peak load.
+SURVIVING CAUSE: 3.4.2 introduces session cache without eviction; unbounded at peak load. (HYPOTHESIS until the heap dump confirms it)
 
 VERIFICATION: Pull heap dump from affected pod; expect to see session objects dominating. Check 3.4.2 diff for session cache implementation.
 
@@ -211,8 +220,4 @@ REMEDIATION:
 - **Entry from Postmortem** — when the incident is a deviation with unclear cause
 - **Feeds 5 Whys** — once KT finds the change, 5 Whys can go deeper into *why that change wasn't caught*
 - **Pairs with Fishbone** — if KT eliminates categories, Fishbone structures what remains
-- **Pairs with Observability** — KT requires data about both IS and IS NOT. Poor observability → cannot run KT
-
-## Attribution
-
-Charles H. Kepner and Benjamin B. Tregoe, *The Rational Manager* (McGraw-Hill, 1965); updated *The New Rational Manager* (Princeton Research Press, 1981). Grounded in behavioral research on effective managerial problem-solving vs. self-reported problem-solving. The methodology remains the canonical framework for deviation-based troubleshooting in engineering and operations.
+- **Needs data on both sides**: KT requires facts about where the problem IS and where it IS NOT. If the system cannot be observed well enough to fill the IS NOT column, say that the method cannot be completed and what instrumentation would make it possible.

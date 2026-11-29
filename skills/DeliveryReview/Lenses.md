@@ -4,6 +4,22 @@ Each lens is a question to put to the proposal, the signs that it fails the ques
 
 Thinker pages marked **(TD)** have a full editorial reading, including each thinker's own limits, at the Thinker Distillery: `https://juliedavila.github.io/thinker-distillation/thinkers/<slug>/`. Read the page when a finding leans on that thinker and you need the precise claim and web access is available. Without it, the summaries here are enough to cite the mechanism; do not quote a thinker beyond what this file says.
 
+## Index
+
+The Quick workflow picks its three lenses from this list and then reads only those three. The Review workflow reads the whole file.
+
+1. **Flow and batch size.** Does work move in smaller batches with shorter waits, or does the proposal add queues, batching or handoffs?
+2. **Feedback and learning.** Does it shorten the time between doing something and learning whether it worked?
+3. **The path to production.** Does it keep one automated, repeatable path from commit to production, with a way to undo a release?
+4. **Change control and governance.** Where it adds a control, does the control reduce risk, and is it the cheapest way to get that reduction?
+5. **Changeability and design.** Will the system be easier or harder to change afterwards?
+6. **Teams, coordination and cognitive load.** Does it reduce how many people and teams must agree for a change to ship, and keep each team's load within what it can hold?
+7. **Platforms, paved roads and adoption.** If it builds something for other engineers, will they choose to use it, and what happens to the teams that do not?
+8. **Production, operability and resilience.** When it meets real traffic and real failures, can people see what is happening, act and recover?
+9. **Measurement and outcomes.** How will anyone know it worked, and do its measures describe outcomes for the system?
+
+Each lens names a few strengths that a reviewer might not think to credit. A smell the proposal has avoided on purpose is also a strength, and is named the same way.
+
 ---
 
 ## 1. Flow and batch size
@@ -19,7 +35,7 @@ Thinker pages marked **(TD)** have a full editorial reading, including each thin
 
 **Smells:** release trains or fixed windows introduced to "reduce risk"; a shared team or environment everyone must pass through; "we will batch these into a quarterly …"; plans that schedule specialists at 100%; prioritization by loudest stakeholder or by HiPPO with no cost-of-delay reasoning; long-lived branches.
 
-**Strengths to name:** smaller increments than today; a WIP limit; an explicit cost-of-delay or WSJF ordering; removing a handoff; making a queue visible.
+**Strengths to name:** a WIP limit; a queue made visible; a handoff removed.
 
 **Grounding:**
 - Don Reinertsen, *The Principles of Product Development Flow* (2009): queues are the hidden inventory of product development; high utilization inflates them; optimal batch size is a U-curve set by holding cost against transaction cost; "if you only quantify one thing, quantify the cost of delay". Cost of delay is older than this book: it runs through Smith and Reinertsen, *Developing Products in Half the Time* (1991).
@@ -43,7 +59,7 @@ Thinker pages marked **(TD)** have a full editorial reading, including each thin
 
 **Smells:** a big-bang rollout with no pilot; success criteria that can only be judged at the end; feedback that arrives quarterly; "phase 1" that is most of the cost; no stated assumptions; a plan that treats the design as known when it is a guess.
 
-**Strengths to name:** a pilot with a named team and a decision date; explicit assumptions with tests; a reversible first step; faster local test or build loops.
+**Strengths to name:** a pilot with a named team and a decision date; a reversible first step; faster local test or build loops.
 
 **Grounding:**
 - Dave Farley **(TD)** `dave-farley`: optimize for learning (iteration, feedback, incrementalism, experiment) and for managing complexity; software engineering as an empirical discipline.
@@ -73,7 +89,7 @@ Thinker pages marked **(TD)** have a full editorial reading, including each thin
 
 **Smells:** environment-specific builds; manual sign-off steps inside the pipeline; a staging environment treated as proof of production readiness; long-lived release branches; "hardening sprints"; no rollback plan; a migration that cannot be run backwards with no flag to hide it; schema changes that require every consumer to deploy at once; a long end-to-end suite as the main safety net; flaky tests that teams rerun until they pass; environments configured by hand, so staging drifts from production.
 
-**Strengths to name:** pipeline as the only route to deploy; build once, promote everywhere; flags or canaries; automated rollback; trunk-based development with short-lived branches; a commit stage that answers in minutes; expand-and-contract schema changes; environments built from version-controlled code.
+**Strengths to name:** flags or canaries that separate deploy from release; automated rollback; a commit stage that answers in minutes.
 
 **Grounding:**
 - Jez Humble **(TD)** and Dave Farley **(TD)**: the deployment pipeline (a release candidate carried through gates, the same binary in every environment), continuous delivery, and release decoupled from deploy. *Continuous Delivery* (2010).
@@ -102,12 +118,12 @@ Thinker pages marked **(TD)** have a full editorial reading, including each thin
 
 **Smells:** a change advisory board or new approval tier for routine changes; manual evidence gathering for audits; separation of duties implemented as a handoff instead of as peer review plus pipeline evidence; security or compliance as a phase at the end; a policy whose exception process is already sketched as a large workflow.
 
-**Strengths to name:** controls encoded in the pipeline with audit evidence produced automatically; peer review as the approval; risk-tiered gates where low-risk changes flow freely; a design that removes a hazard instead of guarding it.
+**Strengths to name:** risk-tiered gates where low-risk changes flow freely; a design that removes a hazard instead of guarding it; audit evidence produced automatically by the pipeline.
 
 **Grounding:**
 - Nicole Forsgren, Jez Humble and Gene Kim, *Accelerate* (2018): approval by an external body correlated negatively with lead time, deployment frequency and time to restore, and showed no correlation with change fail rate. The authors recommend lightweight peer review plus a deployment pipeline. The finding is correlational; present it as such.
 - Kelly Shortridge **(TD)** `kelly-shortridge`: Security Obstructionism, practices whose outcome is to impede progress for security's speculative sake; the Ice Cream Cone hierarchy, where elimination and substitution by design beat procedures and warnings.
-- Will Larson **(TD)** `will-larson`: exception debt, what accumulates when an organization spends its time granting exceptions to its own policies.
+- Will Larson **(TD)** `will-larson`, *An Elegant Puzzle* (2019): exception debt, what accumulates when an organization spends its time granting exceptions to its own policies.
 - James Reason **(TD)** `james-reason`: the Swiss cheese model; added layers help only when their holes are independent. A second approval by people who look at the same summary adds a slice with the same holes.
 
 **Where this lens breaks:** Some controls are mandated (SOX, PCI DSS, FDA, FedRAMP and the like). Do not suggest removing a mandated control. Suggest meeting it more cheaply: automated evidence, pre-approved standard changes, controls in the pipeline. Separation of duties is often satisfiable by peer review plus an immutable audit trail; say "check with your auditors" rather than asserting it.
@@ -127,10 +143,10 @@ Thinker pages marked **(TD)** have a full editorial reading, including each thin
 
 **Smells:** big-bang rewrites; a shared library or schema every team must upgrade in lockstep; a "framework" with no second user; a second system carrying every feature the first left out; breaking API changes with a flag day; "we'll clean it up later" with no slot to do it.
 
-**Strengths to name:** strangler-fig migration; additive interface changes; clear module boundaries; a tidy-first step that makes the main change cheap; an explicit statement of what the proposal will not do.
+**Strengths to name:** a tidy-first step that makes the main change cheap; an explicit statement of what the proposal will not do; strangler-fig migration.
 
 **Grounding:**
-- Kent Beck **(TD)**: Constantine's Equivalence, the cost of software is roughly the cost of changing it; "make the change easy, then make the easy change"; tidying.
+- Kent Beck **(TD)**, *Tidy First?* (2023): Constantine's Equivalence, the cost of software is roughly the cost of changing it; "make the change easy, then make the easy change"; tidying.
 - Rich Hickey **(TD)** `rich-hickey`: simple versus easy; complecting, which entwines concerns that could stay independent; accretion versus breakage, where interfaces should grow, not break.
 - Fred Brooks **(TD)** `fred-brooks`: essential versus accidental complexity; conceptual integrity; the second-system effect.
 - Martin Fowler **(TD)**: strangler fig application; design stamina hypothesis (internal quality pays back within weeks).
@@ -153,7 +169,7 @@ Thinker pages marked **(TD)** have a full editorial reading, including each thin
 
 **Smells:** a new central team as a mandatory gate; a reorg described only as boxes, with no interaction model; every team asked to learn a new specialty; dependency charts with many cross-team arrows; heroics in the plan ("the platform team will support all migrations").
 
-**Strengths to name:** stream-aligned ownership end to end; a named interaction mode between teams and an end date for collaboration phases; fewer coordination points; load moved off product teams onto a platform they choose to use.
+**Strengths to name:** a named interaction mode between teams, with an end date for collaboration phases; stream-aligned ownership end to end.
 
 **Grounding:**
 - Matthew Skelton and Manuel Pais, *Team Topologies* (2019): four team types (stream-aligned, platform, enabling, complicated-subsystem), three interaction modes (collaboration, X-as-a-Service, facilitating), and team cognitive load as a design constraint; reverse Conway, shaping teams to get the architecture you want. Melvin Conway's 1968 paper is the antecedent.
@@ -177,7 +193,7 @@ Thinker pages marked **(TD)** have a full editorial reading, including each thin
 
 **Smells:** a platform with a mandate and no users yet; success measured by adoption percentage under a mandate; every team expected to do its own migration; no product owner; a feature list with no non-goals; "golden path" that only covers the easy cases.
 
-**Strengths to name:** a first customer team named; the platform absorbing migration cost; a self-service interface; an opt-in path with a deprecation plan for the old way; explicit non-goals.
+**Strengths to name:** a first customer team named; a self-service interface; an opt-in path with a deprecation plan for the old way.
 
 **Grounding:**
 - Camille Fournier **(TD)** `camille-fournier`: (with Ian Nowland, *Platform Engineering*, 2024) the over-general swamp, glue, shadow platforms, centralizing the cost of migrations, and platform as a product that teams choose to adopt.
@@ -201,18 +217,20 @@ Thinker pages marked **(TD)** have a full editorial reading, including each thin
 
 **Smells:** "observability" meaning three dashboards defined in advance; efficiency targets that cut spare capacity; automation with no manual override or with a hidden mode; on-call ownership missing from the plan; a dependency that makes formerly independent services fail together; incident review framed around human error.
 
-**Strengths to name:** structured, high-cardinality telemetry; progressive rollout with automatic abort; error budgets; runbooks written by operators; an incident review practice that looks for systemic conditions.
+**Strengths to name:** progressive rollout with automatic abort; error budgets; runbooks written by operators.
 
 **Grounding:**
 - Charity Majors **(TD)**: observability as the ability to ask unpredicted questions; arbitrarily wide structured events.
-- David Woods **(TD)** `david-woods`: adaptive capacity and graceful extensibility; the Law of Stretched Systems, where any gain is spent on running closer to the limit.
-- Richard Cook **(TD)** `richard-cook`: how complex systems fail; above and below the line of representation; going solid, where efficiency strips the buffers that kept parts loosely coupled.
+- David Woods **(TD)** `david-woods`: adaptive capacity and graceful extensibility; the Law of Stretched Systems, where any gain is spent on running closer to the limit. The law is credited to Lawrence Hirschhorn; Woods and Hollnagel carried it into resilience engineering.
+- Richard Cook **(TD)** `richard-cook`: how complex systems fail; above and below the line of representation; going solid, where efficiency strips the buffers that kept parts loosely coupled (Cook and Rasmussen, "'Going solid': a model of system dynamics and consequences for patient safety", 2005).
 - Jens Rasmussen **(TD)** `jens-rasmussen`: migration toward the boundary of acceptable performance under pressure for less effort and lower cost.
-- John Allspaw **(TD)** `john-allspaw`: blameless postmortems; dark debt, latent failure modes in interactions that no component inspection can find.
+- John Allspaw **(TD)** `john-allspaw`: blameless postmortems; dark debt, latent failure modes in interactions that no component inspection can find. The term comes from the STELLA report of the SNAFUcatchers workshop (2017), a group product that Allspaw has written about.
 - Erik Hollnagel **(TD)**: the efficiency-thoroughness trade-off, which people make all day, so procedures that demand both are fiction.
 - Nancy Leveson **(TD)** `nancy-leveson`: STPA, safety as a control problem; useful when the proposal automates a decision that used to have a human in the loop.
 
-**Going deeper:** when the proposal's main subject is failure, recovery, hazards or defect handling, hand it to the ResilienceReview skill, which treats each of these as its own lens.
+**Going deeper:** this one lens covers ground that the ResilienceReview skill treats in six lenses of its own. When the proposal's main subject is failure, recovery, hazards or defect handling, finish this review, keep this lens to its questions above, and name ResilienceReview in the closing summary as the review the package also needs.
+
+**Shared ground with ResilienceReview.** How change flows through the pipeline (lens 3) and delivery measures (lens 9) are owned here. Defect handling and evidence of safety are owned by ResilienceReview's lenses 3 and 9.
 
 **Where this lens breaks:** Not everything needs resilience engineering. An internal tool with a ten-person user base can fail loudly and get fixed Monday. Size the operational ask to the cost of the outage.
 
@@ -231,7 +249,7 @@ Thinker pages marked **(TD)** have a full editorial reading, including each thin
 
 **Smells:** success measured as adoption, tickets closed, story points or lines of code; DORA metrics as team targets or for comparing teams; "productivity" measured per developer; no baseline; outcome measures promised for after the budget is spent.
 
-**Strengths to name:** a baseline for the four DORA measures or equivalent; a mix of system and survey data; a stated hypothesis ("lead time drops from X to Y because Z"); measures reviewed at a set date with a decision attached.
+**Strengths to name:** a stated hypothesis ("lead time drops from X to Y because Z"); a mix of system and survey data; measures reviewed at a set date with a decision attached.
 
 **Grounding:**
 - Nicole Forsgren **(TD)**: the DORA four key measures (deployment frequency, lead time for changes, change failure rate, time to restore); the finding that throughput and stability move together in well-run systems; SPACE, five dimensions instead of a single productivity number; DevEx.

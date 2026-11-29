@@ -74,7 +74,9 @@ For each pair of variables, ask: *does a change in A directly cause a change in 
 - **Polarity** — assign (+) or (−)
 - **Delay** — mark with ═══ or || if the effect takes significantly longer than the rhythm of the system
 
-**Sanity check each arrow** — can you describe the mechanism in one sentence? If not, the arrow is probably wrong.
+**Sanity check each arrow**: can you describe the mechanism in one sentence? If not, the arrow is probably wrong.
+
+An arrow the user described or the data shows is given. An arrow you added because the mechanism seems likely is an inference: mark it `(inferred)` in the arrow list and say what observation would confirm it.
 
 ### Step 4: Identify Loops
 
@@ -99,13 +101,13 @@ Many real-world behaviors flip: reinforcing loop dominates early (growth), balan
 
 ### Step 6: Stress-Test Interventions
 
-Before recommending a change, simulate it on the CLD:
+Before recommending a change, trace it on the CLD. If the user proposed an intervention, trace that one. If they proposed none, take the one or two changes the dominant loops point to and trace those. Do not put a size on an effect unless the user gave you the numbers.
 
 ```
 PROPOSED INTERVENTION: [change to a variable, a flow, or a loop]
 
 Trace the effect:
-- Directly affected variable: [X goes up/down by how much]
+- Directly affected variable: [X goes up or down]
 - First-order downstream: [what changes next, via which arrows]
 - Second-order: [loops now pull differently, what behavior emerges]
 - Third-order: [after delays complete, what's the new equilibrium]
@@ -137,14 +139,20 @@ LOOPS:
 - B1 "Coordination tax": A → D → E → A (balancing)
   Dynamic: opposes growth, scales with team size
 
+DIAGRAM:
+[A Mermaid flowchart block, or a labelled list of arrows. See "Giving the Diagram" below.]
+
 DOMINANT LOOP: [which is driving behavior now]
 EMERGING DOMINANT LOOP: [which will dominate as system grows]
 
 INTERVENTION ANALYSIS:
-- Proposed: [X]
+- Proposed: [X] (by the user | by this analysis)
 - Intended effect: [Y]
 - Unintended: [which loop pushes back]
-- Recommended: [attack the balancing loop directly, or accept tradeoff]
+- Recommended: [where to intervene and the first move, or the tradeoff to accept; the choice is the user's]
+
+OPEN QUERIES:
+- [Q1: ...]
 ```
 
 ## Worked Example — Team Growth Paradox
@@ -154,7 +162,8 @@ QUESTION: Why does engineering velocity plateau past team size 12-15?
 
 VARIABLES:
 - Team size
-- Output (features shipped/week)
+- Total output (features shipped/week)
+- Revenue
 - Hiring budget
 - Pending features backlog
 - Coordination cost per engineer
@@ -175,8 +184,8 @@ ARROWS:
 
 LOOPS:
 - R1 "Success → hiring → output": Team size → Total output → Revenue → Hiring budget → Team size (reinforcing; drives growth)
-- B1 "Coordination tax": Team size → Coordination cost → Per-engineer output → Total output → (pulls back against R1 via less hiring demand pressure)
-- B2 "Onboarding drag": Team size → Onboarding load → Per-engineer output → Total output (balancing, delayed)
+- B1 "Coordination tax": Team size → Coordination cost → Per-engineer output → Total output → Revenue → Hiring budget → Team size (balancing; one negative arrow)
+- B2 "Onboarding drag": Team size → Onboarding load → Per-engineer output → Total output → Revenue → Hiring budget → Team size (balancing, delayed)
 
 DOMINANT LOOP: R1 dominant early; B1 and B2 dominant once team > 12.
 
@@ -187,25 +196,39 @@ INTERVENTION ANALYSIS:
 - Recommended: Don't attack R1 (slowing hiring just slows the dynamic). Attack B1 directly: invest in coordination mechanisms (async docs, modular architecture, team topology) that break the "team size → coordination cost" arrow.
 ```
 
-This is Meadows' **"Limits to Growth"** archetype — see `FindArchetype` workflow for the canonical intervention template.
+This is the **"Limits to Growth"** archetype. See `../Archetypes.md` for its canonical intervention.
 
-## CLD Conventions
+## Giving the Diagram
 
-- **Horizontal layout** when possible; feedback loops naturally form ovals
-- **Reinforcing loops** often drawn with circular arrow symbol ↻ in center with "R"
-- **Balancing loops** often drawn with "=" or scales symbol with "B"
-- **Delays** drawn with double lines on the arrow ═══ or `||`
-- **Exogenous variables** (outside the model) drawn without incoming arrows, in a distinct color/shape
-- **Stocks** (accumulations) vs **Flows** (rates) — advanced stock-and-flow notation; use when the CLD underdetermines behavior
+Always give the diagram yourself, in the DIAGRAM field of the output. Write a Mermaid `flowchart` block:
 
-## Rendering via Art Skill
+- one node per variable
+- one edge per arrow, labelled `+` or `-`
+- a dotted edge (`-.->`) for a delayed link, with `delayed` in the label
+- a comment line (`%%`) naming each loop and the variables it runs through
 
-To render a CLD as an actual diagram:
+The diagram for the worked example above:
 
-```bash
-# Use Art skill with Mermaid or diagram rendering
-Skill("Art", "Mermaid flowchart showing causal loop diagram with R1 and B1 loops, variables: [list], arrows with polarity: [list]")
+```mermaid
+flowchart LR
+  TS[Team size] -->|+| TO[Total output]
+  TO -->|+| RV[Revenue]
+  RV -->|+| HB[Hiring budget]
+  HB -.->|+ delayed| TS
+  PF[Pending features] -->|+| HB
+  TS -->|+| CC[Coordination cost per engineer]
+  CC -->|-| PO[Per-engineer output]
+  PO -->|+| TO
+  TS -->|+| OL[Onboarding load]
+  OL -.->|- delayed| PO
+  %% R1 Success to hiring to output: TS, TO, RV, HB, TS
+  %% B1 Coordination tax: TS, CC, PO, TO, RV, HB, TS
+  %% B2 Onboarding drag: TS, OL, PO, TO, RV, HB, TS
 ```
+
+Where Mermaid will not render (plain text output), give the same content as a labelled list: the ARROWS list with polarity and delay, followed by one line per loop naming the variables in order.
+
+If the Art skill is installed, use it to render the Mermaid block as an image when the user wants a picture. If it is not, the Mermaid block or the labelled list is the diagram, and nothing further is needed.
 
 ## Common Mistakes
 
@@ -221,8 +244,3 @@ Skill("Art", "Mermaid flowchart showing causal loop diagram with R1 and B1 loops
 - Feeds **FindLeverage** — once the CLD is drawn, Meadows' leverage points apply (which variable, arrow, loop, or boundary gives the most leverage).
 - Feeds **FindArchetype** — many CLDs match a named archetype; if so, use the canonical intervention.
 - Called from **Iceberg** when Layer 3 structure is a feedback loop.
-- Renderable via **Art** — Mermaid / diagram output.
-
-## Attribution
-
-Causal Loop Diagrams: Jay Forrester (*Industrial Dynamics*, 1961), Dennis Meadows et al. (*Limits to Growth*, 1972), Peter Senge (*The Fifth Discipline*, 1990). Modern reference: John Sterman, *Business Dynamics* (2000).

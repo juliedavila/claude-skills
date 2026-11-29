@@ -44,7 +44,7 @@ No study has measured these habits directly, so the detection rules below come f
 | No orientation | The document starts mid-thought, with no line saying what it is and what the reader should do | Add a one- to three-sentence opening that does |
 | Over-structure | Bullets nested three deep, every paragraph a heading, tables for two items | Flatten to prose, at most two levels of nesting |
 
-A worked repair (illustrative, not from a real document). The shorthand draft: "Moved SCA gate pre-merge (per Option B) → FP rate roughly flat w/ shim; rollout to Tier-2 next." The repair: "We moved the dependency scan from the nightly build to the pre-merge check, the second of the three options in the March proposal. False positives stayed about the same [Q1: what rate did you measure before and after?], because we kept the adapter that filters out packages already approved as safe. Next we'll roll it out to the second group of services [Q2: which teams, and by when?]." The repair is longer, and should be, and it asks for the two facts it would otherwise have had to make up.
+A worked repair (illustrative, not from a real document). The author explained each label when asked, and the repair uses only those explanations. The shorthand draft: "Moved SCA gate pre-merge (per Option B) → FP rate roughly flat w/ shim; rollout to Tier-2 next." The repair: "We moved the dependency scan from the nightly build to the pre-merge check, the second of the three options in the March proposal. False positives stayed about the same [Q1: what rate did you measure before and after?], because we kept the adapter that filters out packages already approved as safe. Next we'll roll it out to the second group of services [Q2: which teams, and by when?]." The repair is longer, and should be, and it asks for the two facts it would otherwise have had to make up.
 
 ## Rules not to enforce
 
@@ -52,13 +52,13 @@ These rules are widely repeated and either wrong or too blunt. Mention one only 
 
 | Popular rule | Why not |
 |---|---|
-| Never use the passive voice | The rule is based on misidentified examples, and models already underuse the agentless passive. Flag a passive only when it hides who is responsible |
+| Never use the passive voice | The rule is based on misidentified examples, and one large comparison found a current model using the agentless passive at about half the rate people do. Flag a passive only when it hides who is responsible |
 | Never start a sentence with "However", "And" or "But" | Good writers do it routinely |
 | Restrictive clauses must use "that", not "which" | E. B. White invented the rule; it isn't a rule of English |
 | Avoid adjectives and adverbs | The real target is empty modifiers ("very", "really", "truly") |
 | "Omit needless words" | It gives no test for which words are needless. Use the specific padding patterns instead |
 | Hard sentence-length caps or reading-grade targets | The commonly cited limits rest on weak evidence. Use length as a flag, judge the sentence |
-| Emails must be 50 to 125 words | The figure comes from correlational industry data |
+| Emails must be 50 to 125 words | The figure is a rule of thumb, and `evidence.md` holds no controlled test of it. Judge the length against what this reader needs |
 | Informal tone always gets more action | A large field study found formal letters drove more action for institutional requests |
 | Define jargon and you're fine | Definitions don't restore the clarity jargon costs. Use the plain term where one exists |
 | Never hedge | Honest statements of limits raise trust. Hedge interpretations, not facts |

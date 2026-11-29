@@ -2,7 +2,7 @@
 
 Use this file in Slides mode, after the storyline is agreed. A spec describes each slide well enough that a person or a deck tool can build it without guessing what the slide is for. It does not design the chart: it says what the visual has to prove and names its form.
 
-Grades follow `evidence.md`.
+Grades follow `evidence.md`. A rule below with no grade beside it is consensus: practitioners agree and nobody has tested it on audiences.
 
 ## Rules for a single slide
 
@@ -22,13 +22,13 @@ Grades follow `evidence.md`.
 
 **Every change means something.** A change of colour, size or layout tells the audience that something differs. Real decks break this more than almost any other rule. Keep the same entity the same colour and shape through the deck.
 
-**The caveat that would change the decision goes at the top.** In the title, or beside it at the same size. Never in a sub-bullet or a footnote.
+**The caveat that would change the decision goes at the top.** In the title, or beside it at the same size. Never in a sub-bullet or a footnote (consensus, with one well-known case study behind it).
 
 **Numbers carry their context.** The unit, the period, the comparison that makes the number mean something, and the source. Uncertainty as a range with what it rests on. A probability word with its number beside it.
 
 **Pair the deciding number with a case.** When the decision comes after the meeting, one concrete case beside that number helps it survive in memory (experimental).
 
-**The slide survives being lifted out.** Decks get reordered and forwarded, so each slide carries its own claim, units, date and source.
+**The slide survives being lifted out.** A slide may be reordered, forwarded or reused without its neighbours, so each slide carries its own claim, units, date and source.
 
 ## Rules that depend on the medium
 
@@ -39,6 +39,8 @@ Grades follow `evidence.md`.
 | What must be remembered | Stays on screen, or is brought forward to the slide that needs it | Already on a page the reader can return to |
 | Builds | Optional. Worth it for a diagram too dense for a newcomer to take in at once: one layer at a time, then the whole left up. A diagram that reads clearly as one picture needs none. Not for bullet lists as a habit | A run of pages, one layer each, when the diagram is that dense |
 | How to read the chart | In the notes, for the speaker to say | Printed on the page |
+
+A deck talked through at a table follows neither column whole. Its page rules are in `medium.md` under "The deck talked through at a table".
 
 Spoken words vanish. Anything the audience has to hold or compare while listening should stay visible (experimental). The evidence on step-by-step reveals is split: segmenting supports them for complex explanations, and one classroom study found animated bullet builds did worse than showing the slide whole (contested).
 
@@ -83,7 +85,7 @@ Field notes:
 - **Title** is the claim from the agreed storyline. If writing the spec changes the claim, update the storyline.
 - **Job** names the slide's place in the argument and the question it answers. A slide with no job is cut.
 - **Shows** names the form in plain words (sorted bars, a two-column table, a flow), the comparison, the sort and the one marked element. It does not style anything. The sketch table in `VisualizeReview` lists forms, and opening it is optional.
-- **On the slide** and **On the page**: write the one for the deck's primary medium, and both when the same deck will be rendered twice. A pre-read page that later serves as meeting backup is specified as read-alone only.
+- **On the slide** and **On the page**: write the one for the deck's primary medium, and both when the same deck will be rendered twice. A pre-read page that later serves as meeting backup is specified as read-alone only. For a deck talked through at a table, write the field as "On the page (small room)" and list what `medium.md` says such a page carries. The walk-through goes in "Speaker says".
 - **Speaker says** holds what would otherwise be text on a live slide. For a read-alone deck, leave this field out: its content is on the page.
 - **Stays visible** records anything a later slide depends on. For a read-alone deck, use it to note what later pages repeat, or write "none".
 - **Tracker**: in a reading deck longer than about ten pages, add one line to "On the page" naming the section strip and which section is marked.
@@ -102,4 +104,5 @@ Return the spec with the storyline table at the top (or a pointer to it when it 
 - For a decision: the ask is an action, the strongest objection is answered, doing nothing is an option with a cost, and the main weakness is stated.
 - For read-alone: the eight items in `medium.md` are on the pages.
 - For live: no slide holds the script, and anything a later slide needs is carried forward.
+- For a table: each page has something for the group to point at, the script is in the notes, and every page is numbered.
 - Every query to the author is listed.

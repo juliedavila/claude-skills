@@ -4,7 +4,7 @@
 
 Build a **concept map** — a visual network of entities and their labeled relationships — to understand a domain's structure. Unlike causal loop diagrams (which model *dynamics*), concept maps model *relationships* and *semantics*. Use them when you're trying to understand "what are the things, and how are they connected?"
 
-Concept maps come from Joseph Novak's work on meaningful learning (Cornell, 1972). The key invariant: every link is a **labeled proposition**, not just an arrow.
+Concept maps come from Joseph Novak's work on meaningful learning. The key invariant: every link is a **labeled proposition**. An arrow with no label says only that two things are related.
 
 ## Invocation
 
@@ -102,15 +102,23 @@ Check:
 - **Cross-links present?** If none, you may be missing the valuable non-obvious connections.
 - **Appropriate granularity?** 10-30 concepts for most maps. Under 5 is too thin; over 50 is unreadable.
 
-### Step 7: Render
+### Step 7: Give the Diagram
 
-Concept maps benefit enormously from visual rendering. Use the Art skill:
+Always give the map yourself, in the DIAGRAM field of the output. Write a Mermaid `flowchart TD` block: one node per concept, one edge per proposition with the link phrase as the edge label, and a dotted edge (`-.->`) for each cross-link. For example:
 
-```bash
-Skill("Art", "Mermaid concept map with focus question [Q], concepts: [list], labeled links: [list], cross-links: [list]")
+```mermaid
+flowchart TD
+  P[Pipeline] -->|is triggered by| SC[Source control]
+  B[Build] -->|produces| A[Artifact]
+  D[Deploy] -->|pulls from| AR[Artifact registry]
+  O[Observe] -.->|informs future| T[Test]
 ```
 
-Mermaid or graphviz both work. Mermaid renders inline in most editors; graphviz produces higher-quality static images.
+Where Mermaid will not render (plain text output), the PROPOSITIONS and CROSS-LINKS lists are the diagram; say so in the DIAGRAM field.
+
+If the Art skill is installed, use it to render the Mermaid block as an image when the user wants a picture. If it is not, the Mermaid block or the labelled lists are the diagram, and nothing further is needed.
+
+Map only concepts and relationships that the user's material supports. A relationship you inferred goes in with `(inferred)` after its link phrase.
 
 ## Output
 
@@ -137,6 +145,9 @@ PROPOSITIONS (concept → [link] → concept):
 CROSS-LINKS:
 - [C5] → [feeds back into] → [C3] — reveals non-obvious dependency
 - [C6] → [validates through] → [C2] — hidden validation path
+
+DIAGRAM:
+[A Mermaid flowchart block, or "see PROPOSITIONS and CROSS-LINKS" for plain text output]
 
 KEY INSIGHTS:
 - [Insight from cross-link 1]
@@ -197,9 +208,4 @@ INSIGHTS:
 
 - Feeds **Iceberg** — Layer 3 (structure) often benefits from a concept map of the actors and relationships
 - Feeds **CausalLoop** — concepts and relationships from the map inform variables and arrows
-- Pairs with **Knowledge** skill — concept maps make excellent Knowledge Archive entries
-- Rendered via **Art** skill — Mermaid, Graphviz, or d2
-
-## Attribution
-
-Joseph D. Novak, concept map methodology developed at Cornell University (1972), building on David Ausubel's theory of meaningful learning. Canonical reference: *Learning How to Learn* (Novak & Gowin, 1984). Modern software: CmapTools (IHMC), Miro, d2, Mermaid.
+- This is the one workflow in the skill that does not end in a place to intervene. It lays out what exists so that Iceberg or CausalLoop can find one.

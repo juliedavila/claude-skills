@@ -16,7 +16,7 @@ Use only writing the author wrote themselves, without heavy AI help. Ask if unsu
 4. Collect 20 to 30 sentences that sound most like them, labeled by channel.
 5. Validate: draft two short pieces with the profile, ask the author to edit them, and update the profile from their edits. Their edits are better evidence than the samples.
 
-Save the profile somewhere the author controls (a file in their skills folder or project, or a document) and say where it lives.
+Save the profile to `voice-profiles/<channel>.md` in the project. When there is no project, save it to a `voice-profiles` folder inside the user's Claude configuration folder, which is `.claude` in their home directory. Tell the author where it lives. Name the file for the channel, for example `peer-email.md` or `exec-memo.md`. Intake looks in those two places, in that order, so a profile saved anywhere else has to be pasted in by the author each time. If the author wants it kept elsewhere, save it there and say that a later session will need the path.
 
 ## How to use it
 

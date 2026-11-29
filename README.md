@@ -3,25 +3,57 @@
 Thinking, analysis and writing skills for [Claude Code](https://docs.claude.com/en/docs/claude-code/overview).
 Each skill is a folder with a `SKILL.md` that Claude loads when a request matches its description.
 
+## The skills
+
+**Think: work a problem through**
+
 | Skill | Use it when |
 |---|---|
-| **FirstPrinciples** | A stated constraint needs testing, or a problem should be rebuilt from fundamentals. |
-| **RedTeam** | An idea, plan or strategy should be attacked hard to find where it breaks. |
-| **SystemsThinking** | A problem keeps recurring, or a fix produces side effects. |
-| **RootCauseAnalysis** | You need to know why something failed, in a way that holds up. |
-| **BitterPillEngineering** | A prompt, rules file or `CLAUDE.md` has grown and needs auditing for dead weight. |
-| **LearningConditions** | You are setting up, repairing or checking a learning practice. |
-| **DeliveryReview** | A design proposal, RFC or strategy deck would change how software gets built, shipped or run, and you want a lean and agile review of it. |
-| **WritingPartner** | A piece of business writing needs drafting, a critique or an edit, so it reads clearly to its reader and sounds like a person rather than a corporation or a model. |
-| **SlidePartner** | A deck needs its argument and order worked out before the slides: what it is for, the claim each slide makes, and how it changes between a pre-read and a live presentation. Also reviews an existing deck, converts between the two, and hands the plan to a deck builder and checks what it built. |
-| **VisualizeReview** | A deck, document or page should be reviewed for whether its charts, diagrams, tables and layout carry the story, and for what should have been a visual and wasn't. |
-| **PanelReview** | A package should be reviewed from several angles at once: the review skills run as parallel seats in fresh contexts and their findings merge into one ranked review with an order of work. |
-| **DalioDecisionMemo** | A document asks someone to make a decision, in Ray Dalio's layered, expected-value style. |
-| **DalioStrategyAnalysis** | You are writing a strategy, plan, or recurring status or risk report, built on a model of how the system works and where it stands now. |
-| **ResilienceReview** | A design, architecture, operating model or defect and vulnerability program should be reviewed for how it fails, how defects get found and fixed, and how it recovers. |
-| **DalioDiagnosisPrinciples** | You are writing up a postmortem or diagnosis once the causes are known, or drafting team operating principles. |
+| **FirstPrinciples** | A constraint everyone accepts needs testing, or a problem should be rebuilt from fundamentals. It prices each commitment the rebuilt solution would break. |
+| **RootCauseAnalysis** | Something broke, or the same failure keeps happening, and you need to know why. It writes the engineering record of the incident. |
+| **SystemsThinking** | Different problems keep coming from the same area, or a fix made things worse. It says where an intervention would change the most. |
+| **RedTeam** | An idea, plan or strategy should be attacked hard to find where it breaks. It returns the weaknesses ranked, with a fix for each. |
+
+**Review: get a critique of something that exists**
+
+| Skill | Use it when |
+|---|---|
+| **DeliveryReview** | A proposal, RFC or plan changes a process, pipeline, platform or team, and you want a lean and agile review of it. |
+| **ResilienceReview** | A new system, architecture or program should be reviewed for how it fails, how its defects get found and fixed, and how it recovers. |
+| **VisualizeReview** | A document, page or deck should be reviewed for whether its charts, diagrams, tables and layout carry the claims, and for what should have been a visual. |
+| **PanelReview** | A package should be reviewed from several angles at once. The review skills run in separate fresh contexts and their findings merge into one ranked review. |
+| **BitterPillEngineering** | A prompt, rules file, `CLAUDE.md` or skill has grown and needs auditing for dead weight. |
+
+**Write: make something for a reader**
+
+| Skill | Use it when |
+|---|---|
+| **WritingPartner** | A piece of workplace writing needs drafting, a critique or an edit. Also where an approval request starts when you have not chosen a format. |
+| **SlidePartner** | A deck needs its argument and order worked out before the slides, a review, a conversion between a pre-read and a presented version, or a hand-off to a deck builder. |
+| **DalioDecisionMemo** | A standalone document asks someone to make a decision. |
+| **DalioStrategyAnalysis** | You are writing a standalone strategy, a landscape analysis, or a recurring status or risk report. |
+| **DalioDiagnosisPrinciples** | The causes of a problem are understood and need writing up for leadership, or you are drafting team operating principles. |
+
+**Learn**
+
+| Skill | Use it when |
+|---|---|
+| **LearningConditions** | You are deciding what in a pile of material deserves real study, or setting up, repairing or checking a study practice. |
+
+## How they fit together
+
+- **One failure or many.** One failure, or the same failure repeating, goes to RootCauseAnalysis. Different failures from the same area, or fixes that backfire, go to SystemsThinking.
+- **An incident, start to finish.** RootCauseAnalysis investigates and writes the engineering record. DalioDiagnosisPrinciples turns that into the version leadership reads, or into operating principles.
+- **A decision.** With no format chosen, start in WritingPartner. It calls DalioDecisionMemo when a standalone memo is the right form, and SlidePartner takes it when you want slides.
+- **A deck.** SlidePartner owns the argument, the order and the titles. VisualizeReview owns whether the charts, diagrams and layout carry the claims. WritingPartner edits the words.
+- **A review.** A new system or architecture goes to ResilienceReview. A change to process, pipeline, platform or teams goes to DeliveryReview. For several angles at once, PanelReview seats the reviewers that fit the package and merges what they find.
+- **Attacking an idea.** RedTeam uses the first two steps of FirstPrinciples to surface an idea's assumptions before it attacks, when that skill is installed.
+
+Every skill that writes for you follows one rule about facts: where a number, a name, a date or a probability is missing, it writes a visible question in its place and never fills it in.
 
 ## Install
+
+Three of the review skills, and SlidePartner through them, read `.pptx` and `.docx` files with a small [Bun](https://bun.sh) script. Install Bun if you will work with Office files. Everything else needs nothing.
 
 **As a plugin (recommended).** In Claude Code:
 
@@ -33,8 +65,7 @@ Each skill is a folder with a `SKILL.md` that Claude loads when a request matche
 Plugin skills are namespaced, so they appear as `claude-skills:RedTeam` and so on.
 
 **Without plugins.** Clone the repo and link the skills into your Claude config directory.
-Links follow `git pull`; pass `--copy` to copy instead, or `--remove` to undo.
-Requires [Bun](https://bun.sh).
+Links follow `git pull`. This route runs on Bun.
 
 ```
 git clone https://github.com/juliedavila/claude-skills
@@ -42,8 +73,14 @@ cd claude-skills
 bun scripts/install.ts
 ```
 
+Pass `--copy` to copy the folders instead of linking them. Pass `--remove` to remove the links
+the script created; it does not delete copied folders, so remove those by hand. A copied skill is
+not updated when you run the script again.
+
 Plain copying works too: put each folder under `skills/` into the `skills/` folder of your
 Claude config directory.
+
+Use one route. Installing as a plugin and also linking the folders lists every skill twice.
 
 ## Adding a skill
 
@@ -61,23 +98,28 @@ into your Claude config directory, and the port script will refuse to overwrite 
 Skills whose names start with an underscore are private by convention and the port script refuses
 them.
 
-## Leak guard
+## Checks before every commit
 
-`scripts/check.ts` scans every file for secrets, local paths, private addresses, email addresses,
+`scripts/check.ts` runs three kinds of check.
+
+**Leaks.** It scans every file for secrets, local paths, private addresses, email addresses,
 first-person workplace phrasing, and private-system wiring. It also reads a personal term
 denylist kept **outside** the repo, at `~/.config/claude-skills/denylist.txt`, because a public <!-- guard:allow -->
 list of forbidden words would publish the words. One term per line; `/regex/flags` lines are
 regular expressions. Set `SKILLS_DENYLIST` to a colon-separated list of paths to use other files.
-
 Without a denylist the check still runs and warns. Keep one on every machine that commits here.
+
+**Descriptions.** Claude sees every skill's description in every session, and the listing cuts
+long ones off. The check fails when a description passes 1,300 characters and prints the total
+for the set.
+
+**Skills outside this repo.** A skill that is not in this repo may be named only conditionally,
+as in "If the Art skill is installed, use it to render the diagram. If it is not, give the
+Mermaid block." The check fails on any other mention, so no skill here depends on one you do not
+have.
 
 A line can opt out of one false positive with `guard:allow` in a trailing comment. Never put the
 marker inside a code block, where it renders as text.
-
-## Known gaps
-
-Some skills mention other skills that are not in this repo yet, such as Research or BeCreative.
-Claude treats those as suggestions and carries on without them.
 
 ## License
 

@@ -13,8 +13,11 @@ The bar is deliberately high. Conviction work runs in months, not evenings, and 
 here competes with every other. If you cannot name the situation in which you will be held to it,
 it is not this.
 
-**Next step:** hand off to `Internalize`, which owns the per-topic loop, the cold-recall gate and
-the later spaced review. Stop here. Do not design study technique in this skill.
+**Next step:** if the Internalize skill is installed, use it for the study itself (it runs the
+work on one topic, with recall tests and later spaced review): hand off and stop. If it is not,
+say that the item earned deep work, offer to frame the first session with `Workflows/Session.md`,
+and leave the method inside the session to the user. Do not design a study method for the topic
+in this skill.
 
 ## 2. Working reference
 
@@ -24,8 +27,9 @@ use is acceptable and carries no real cost.
 Most technical documentation, most standards, most numbers, and nearly everything you would
 reasonably re-derive or re-read rather than recall.
 
-**Next step:** Knowledge Archive ingest, indexed so future-you can actually retrieve it. The work
-here is the indexing, not the reading.
+**Next step:** file it wherever the user keeps searchable notes, with one line saying what it is
+and when they would look for it, so that a later search finds it. The work here is the indexing,
+not the reading.
 
 **Common error:** routing something to conviction because forgetting it feels sloppy. Forgetting
 retrievable things is correct behaviour, not a failure of discipline.
@@ -73,12 +77,4 @@ This destination is not a failure state. A triage system that cannot decline any
 eventually route everything to conviction, produce an impossible workload, and end the practice
 it was meant to protect. The refusals are what make the rest affordable.
 
-## Load check
-
-After routing a batch, count the conviction items against the next four weeks, sized to the
-**worst** week in that window rather than the best. If the load does not fit, downgrade the
-weakest conviction items until it does.
-
-Getting the destination right for each item individually, while collectively taking on more than
-the calendar can carry, is the most common way this whole approach fails. It fails silently,
-because each individual decision was defensible.
+After routing a batch, return to step 3 of `Workflows/Triage.md` for the load check.

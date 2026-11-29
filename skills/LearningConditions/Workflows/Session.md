@@ -3,10 +3,17 @@
 **Gate:** the session has a stated target, a stopping rule defined before it starts, and a
 first-five-minutes action that is generative rather than receptive.
 
-This workflow sets up conditions. It does not teach technique; once the session is running and
-the work is learning a specific thing to conviction, that is `Internalize`'s job.
+This workflow sets the frame of a session: the target, the opening, the length of the block, the
+stopping rule and the close. Those steps are all the technique this skill gives. The method used
+inside the block, for the subject itself, is not this skill's. If the Internalize skill is
+installed, use it for that work. If it is not, the method is the user's choice, and this workflow
+still applies around it.
 
 ## Steps
+
+Before step 1, read the last entries of the learning log's "Practice log" section, or ask the
+user to paste them (see "Records" in SKILL.md). The confusion carried forward from the last
+session is the first candidate for this one's target.
 
 ### 1. Name the target as a capability, not a quantity
 
@@ -23,10 +30,10 @@ Start by producing, not consuming. Before reading, write down what you expect to
 attempt the question cold, or state what you already believe about the topic and where you think
 it is shaky.
 
-Guessing at material you have not learned yet genuinely helps, and this is one of the better
-supported and more counterintuitive findings available. Two real qualifiers: a near-miss beats a
-wild guess, so guess from whatever partial structure you have rather than at random, and at least
-one well-powered study found nothing, so treat this as a good default rather than a certainty.
+Guessing at material you have not learned yet helps, and the finding is counterintuitive. Two
+qualifiers: a near-miss beats a wild guess, so guess from whatever partial structure you have
+rather than at random, and the benefit does not appear in every study, so treat this as a good
+default rather than a certainty.
 
 ### 3. Size the block to the worst realistic case
 
@@ -69,10 +76,15 @@ Confusion identified is the next session's target and the cheapest possible hand
 gives the session an output that drift cannot fake, because a fluent empty session produces no
 specific confusions, only a vague sense that it went fine.
 
+When the session is over, append one entry to the log's "Practice log" section: the date, the
+target, whether it was the full or the minimum version, and the confusion. If you cannot write
+the file, give the user the entry to paste. If the session has not happened yet, give the user
+the entry with the confusion left blank to fill in.
+
 ## Output
 
 Target capability, opening generative action, block length, stopping rule, and the confusion
-carried forward.
+carried forward, with the log entry.
 
 ## Gotchas
 

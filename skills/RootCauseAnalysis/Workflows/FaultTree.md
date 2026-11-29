@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Construct a **Fault Tree Analysis (FTA)** — a top-down, deductive, Boolean-logic diagram that decomposes an undesired top event into its contributing events using logic gates. Developed at Bell Laboratories in 1961 for the Minuteman missile program; standardized in IEC 61025, NRC NUREG-0492 (nuclear), SAE ARP4761 (aerospace).
+Construct a **Fault Tree Analysis (FTA)**: a top-down, deductive, Boolean-logic diagram that decomposes an undesired top event into its contributing events using logic gates.
 
 Unlike 5 Whys (linear) or Fishbone (categorical), FTA captures **Boolean structure**: which combinations of events *must* occur for the top event to happen. The key insight: incidents rarely have one cause; they have **minimal cut sets** — the smallest sets of basic events whose joint occurrence produces the top event.
 
@@ -14,7 +14,7 @@ Unlike 5 Whys (linear) or Fishbone (categorical), FTA captures **Boolean structu
 - Need quantitative probability estimate for a failure mode
 - Systems with redundancy — need to reason about which defense combinations must all fail
 
-**Not for:** fast operational triage. FTA is thorough but time-intensive; construction typically 2-8 hours.
+**Not for:** fast operational triage. A fault tree is long and thorough. When the user wants a quick answer, use FiveWhys and offer the tree as a follow-up.
 
 ## The Structure
 
@@ -42,8 +42,6 @@ Unlike 5 Whys (linear) or Fishbone (categorical), FTA captures **Boolean structu
 
 ### OR Gate
 
-**Symbol:** Shape resembling a plus / pointed top.
-
 **Semantics:** Top event occurs if **any** input occurs.
 
 ```
@@ -60,8 +58,6 @@ Top occurs if A OR B OR C.
 **Meaning:** Each input alone is sufficient. **No redundancy.** Models single-point-of-failure structures.
 
 ### AND Gate
-
-**Symbol:** Flat-bottom, rounded top.
 
 **Semantics:** Top event occurs only if **all** inputs occur (usually simultaneously).
 
@@ -141,11 +137,15 @@ A **cut set** is a set of basic events whose joint occurrence causes the top eve
 **How to find them** (for small trees, by hand):
 - Under an OR gate, each input generates its own cut sets
 - Under an AND gate, combine cut sets from each input (Cartesian product)
-- For large trees, use MOCUS algorithm or FTA software
+- A tree with more than about 20 basic events is too large to work by hand. Say so and recommend dedicated fault tree software.
 
-### Step 5: Quantitative Analysis (if probabilities available)
+Mark each event in the tree OBSERVED (it happened in this incident, with the source) or HYPOTHESIS (a path that could produce the top event; name the evidence that would show whether it did).
 
-For each basic event, assign a probability P(event). Propagate upward using Boolean algebra:
+### Step 5: Quantitative Analysis (only with supplied probabilities)
+
+Do this step only when the user or their reliability data gives a probability for each basic event. Never assign a probability yourself. Without them, write `P = [Q]` on the events that need one, skip the arithmetic, and do the qualitative analysis: rank cut sets by size, smallest first, because a one-event cut set is a single point of failure whatever its probability.
+
+With probabilities, propagate upward using Boolean algebra:
 
 - **OR gate:** P(output) = 1 - ∏(1 - P(input_i))
   (Approximate for small probabilities: P(output) ≈ Σ P(input_i))
@@ -156,13 +156,15 @@ For each basic event, assign a probability P(event). Propagate upward using Bool
 ### Step 6: Prioritize Mitigation
 
 For each minimal cut set:
-- Quantify: what is P(cut set)?
-- Rank: which cut sets have highest probability?
+- Quantify, if probabilities were supplied: what is P(cut set)?
+- Rank: by probability if you have it, otherwise by size (fewest events first)
 - Identify leverage: can any single basic event within the cut set be dramatically reduced?
 
 **Key insight:** Eliminating one basic event from a 3-event cut set *collapses* its probability dramatically. Focus mitigation on the cheapest-to-eliminate basic event within the highest-probability cut set.
 
 ## Output Format
+
+The probabilities in this template show where numbers go when they were supplied. With none supplied, write `P = [Q]`, leave out the TOP EVENT PROBABILITY line, and rank by cut-set size.
 
 ```
 🌲 FAULT TREE ANALYSIS: [top event]
@@ -193,7 +195,7 @@ MINIMAL CUT SETS:
 3. {Basic 4} — P = 0.03
 4. {Basic 5} — P = 1.0e-3
 
-TOP EVENT PROBABILITY (approx): ~0.054 per event exposure
+TOP EVENT PROBABILITY (approx): ~0.051 per event exposure (sum of the cut sets; source of the inputs: [who supplied them])
 
 PRIORITY MITIGATION:
 1. Basic 4 — highest single-event cut set; eliminate or reduce
@@ -208,9 +210,14 @@ RECOMMENDED ACTIONS:
 - Eliminate single-event cut sets first
 - Harden against common-mode failures
 - Add defenses that raise smallest cut-set size
+
+OPEN QUERIES:
+- [Q1: probability or failure rate for Basic N?]
 ```
 
-## Worked Example — Payment Processing Unavailable
+## Worked Example: Payment Processing Unavailable
+
+In this example the probabilities came from the team's own reliability records, supplied with the request. They are per-day figures for each basic event.
 
 ```
 TOP EVENT: User payment processing unavailable for > 60 seconds.
@@ -261,7 +268,7 @@ PRIORITY:
 - **Confusing OR with AND.** OR = single point of failure; AND = defense-in-depth. Getting this wrong inverts the analysis.
 - **Assuming independence.** Real failures have common modes — shared deploys, shared dependencies, shared power. An AND gate is only as strong as its independence assumption.
 - **Decomposing too deep.** "Electron did the wrong thing" is not a useful basic event. Stop at components with known failure rates.
-- **Using FTA for non-quantitative problems.** If you have no probability data, the quantitative benefit is lost; 5 Whys or Fishbone may suffice.
+- **Inventing probabilities to make the tree quantitative.** With no probability data the tree still gives cut sets ranked by size. If there is no redundancy to reason about either, 5 Whys or Fishbone will do the job with less work.
 - **Neglecting human-error basic events.** Software FTA often skips human errors (deploy mistakes, misconfigurations) — these are frequently the largest basic-event probabilities.
 - **Static tree.** FTA must be updated as the system changes. An old tree analyzing an old architecture is misleading.
 
@@ -273,24 +280,10 @@ PRIORITY:
 | Probability estimates needed | Qualitative understanding sufficient |
 | Complex multi-path failures | Single-thread failures |
 | Redundant defenses exist | No redundancy — OR gate dominates |
-| Time permits (hours-days) | Triage (minutes) |
-
-## Tool Support
-
-For non-trivial trees, use dedicated FTA software:
-- **SAPHIRE** (free, NRC-distributed) — nuclear/aerospace
-- **FaultTree+** (commercial) — engineering
-- **EC FTA** (open source) — research
-- **Graphviz/d2/Mermaid** — sketching only; no cut set calculation
-
-For simple trees (< 20 basic events), manual analysis is feasible.
+| The user wants depth and can wait for it | The user wants a quick triage answer |
 
 ## Integration
 
-- **Entry from Postmortem** — when the incident has redundant defenses that all failed
-- **Pairs with FMEA** — FMEA enumerates failure modes; FTA traces consequences
-- **Feeds SystemsThinking** — if common-mode failures keep appearing, the structure is generating them; escalate to CausalLoop / Archetypes
-
-## Attribution
-
-H.A. Watson, Bell Telephone Laboratories (1961), original FTA development for U.S. Air Force Minuteman program. Formalized in IEC 61025 (*Fault tree analysis*), NRC NUREG-0492, SAE ARP4761 (aerospace safety). Canonical modern reference: W.E. Vesely et al., *Fault Tree Handbook* (NUREG-0492, NRC, 1981).
+- **Entry from Postmortem**: when the incident has redundant defenses that all failed
+- **Points to ResilienceReview**: a fault tree drawn for a system that has not failed yet is a design review, which is that skill's job
+- **Points to SystemsThinking**: if common-mode failures keep appearing across different incidents, the structure is generating them. Name SystemsThinking (CausalLoop or FindArchetype) as the next step in what you hand back.

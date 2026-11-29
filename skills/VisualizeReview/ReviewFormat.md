@@ -2,14 +2,14 @@
 
 Write the review to a Markdown file next to the package unless the user names another place. Name it after the main artifact: `<main-artifact-stem>-visual-review.md`. Then give the user the chat summary described in `Workflows/Review.md` step 12.
 
-**Length.** The review should be shorter than the artifact it reviews wherever it can be. Five well-argued holes are better than ten. Trim the review before you add to it. Sketches count against the length: at most one per hole, each small enough to read in one screen.
+**Length.** The review should be shorter than the artifact it reviews wherever it can be. Trim the review before you add to it. Sketches count against the length: at most one per hole, each small enough to read in one screen.
 
 ## Structure
 
 ```markdown
 # Visual Review: <artifact title>
 
-**Reviewed:** <artifacts with versions or dates> · **Reader and medium:** <stated or inferred> · **Purpose:** <…>
+**Reviewed:** <artifacts with versions or dates> · **Reader and medium:** <stated or inferred> · **Stage:** <stated or inferred> · **Purpose:** <…>
 **Seen as rendered:** <yes / partly (which) / no, and from what instead>
 **Author controls:** <template fixed / free / inferred> · **Lenses applied:** <list> · **Skipped:** <list, one reason each>
 
@@ -17,7 +17,7 @@ Write the review to a Markdown file next to the package unless the user names an
 Three to five sentences. What the artifact is trying to make the reader see, whether its visual layer does that, and the one change that would most improve it. No hedging boilerplate.
 
 ## The artifact as we read it
-The proposal map from Intake.md, compressed: reader, medium, purpose, the story in a paragraph, what the authors control.
+The proposal map from Intake.md, compressed: reader, medium, stage, purpose, the story in a paragraph, what the authors control.
 
 ## Visual inventory
 | # | Where | Kind | Message (one sentence, or "none stated") | Finding carried by | Verdict |
@@ -45,12 +45,12 @@ Improvements to visuals that are not broken: a sharper title, a sort, a second c
 Numbered. Facts the review needed and could not find (who reads it, how, what the template allows, where the data comes from), phrased so a short answer settles them. Mark the ones that would change a severity.
 
 ## Where the lenses don't fit
-Anything the review softened or set aside because of a constraint: the fixed template, a mandated chart tool, a reference artifact not read in order. One line each. This shows the authors the review saw their constraints and is where template faults go, once.
+Anything the review softened or set aside because of a constraint: the fixed template, a mandated chart tool, a reference artifact not read in order. One line each. This shows the authors the review saw their constraints. Faults in what the template fixes go here, in one line (fixed-template rule, `Lenses.md`).
 ```
 
 ## Rules for each finding
 
-These rules apply to both workflows. The Quick workflow uses them with its own chat skeleton and no file; it ranks by these severity definitions without printing the labels. See `Workflows/Quick.md`.
+These rules apply to both workflows. The Quick workflow uses them with its own chat skeleton and no file; it ranks by these severity definitions without printing the labels, and in Quick the lens number alone satisfies the attribution rule. See `Workflows/Quick.md`.
 
 - **Severity.** High: the reader will take away a wrong claim (an integrity failure, a visual that contradicts the text, a decision-point with no visual case), or a key distinction is invisible to a meaningful share of readers. Medium: the reader gets there, but slower or less surely than a cheap change would allow; a passage that plainly wants a visual. Low: polish, or a cost only in a medium the artifact may never be read in.
 - **Sketch is optional.** It belongs on holes whose suggestion is a new visual or a change of form (lenses 2 and 6 most often, and every "add" row in the inventory) and nowhere else. A sketch names what the real version needs (the data, a tool, a designer) when that matters.

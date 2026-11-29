@@ -1,4 +1,8 @@
-# Adversarial Validation Pattern (Battle of Bots)
+# Adversarial Validation Pattern
+
+Competing proposals are generated from different perspectives, critiqued by one harsh reader, and merged into a single solution. Whether to use this workflow at all is decided in `SKILL.md`, which carries its triggers and its "do not use when" list.
+
+**Size.** With subagents, a run starts two or three proposers and one critic, then a synthesis: at most seven agent runs. Without subagents, use the single-prompt template under "Complete Adversarial Validation Template" and say in the output that one reader wrote every proposal.
 
 ## The Three-Round Protocol
 
@@ -77,7 +81,7 @@ Be harsh but fair. The goal is truth, not destruction.
 
 ### Round 3: Collaborative Synthesis
 
-The original agents read the critique and collaborate on a final solution:
+The original agents read the critique and each proposes a unified solution. If the host's agents cannot talk to each other, write the final synthesis yourself from their Round 3 answers, the proposals and the critique.
 
 ```
 <instructions>
@@ -102,7 +106,7 @@ than any individual proposal, not just a blend.
 
 ## Complete Adversarial Validation Template
 
-For a single-prompt execution:
+For a single-prompt execution, and for any host without subagents:
 
 ```
 <instructions>
@@ -142,28 +146,23 @@ OUTPUT:
 
 ---
 
-## Integration with Existing RedTeam
+## Relationship to ParallelAnalysis
 
-**Relationship to 32-Agent Protocol:**
-- The 32-agent parallel analysis (parallelAnalysis.md) is for DEPTH - attacking one argument from 32 perspectives
-- Adversarial Validation is for SYNTHESIS - producing better output through competition and refinement
+- ParallelAnalysis (`ParallelAnalysis.md`) is for depth: it attacks one existing argument from many perspectives and returns ranked weaknesses.
+- Adversarial Validation is for synthesis: it produces new content through competition and refinement.
 
-**When to Use Which:**
-- **32-Agent Protocol:** "Red team this argument/idea" - stress-test existing content
-- **Adversarial Validation:** "Help me design/decide/create X" - produce new content through adversarial refinement
-
-**Combining Both:**
-1. Use Adversarial Validation to produce initial solution
-2. Use 32-Agent Protocol to stress-test the synthesized result
-3. Iterate if critical flaws found
+**Combining both:**
+1. Use Adversarial Validation to produce the initial solution.
+2. If the user wants it stress-tested, run ParallelAnalysis on the synthesized result, at the size its Step 0 selects.
+3. Iterate if a Fatal weakness is found.
 
 ---
 
 ## Quality Signals
 
 **Good Adversarial Validation:**
-- Each proposal genuinely represents its perspective (not strawmen)
-- Critic finds real flaws, not just nitpicks
+- Each proposal represents its perspective at full strength (no strawmen)
+- Critic finds flaws that would change the decision
 - Synthesis is demonstrably better than any individual proposal
 - Trade-offs are honestly acknowledged
 - Final output withstands scrutiny
@@ -209,22 +208,13 @@ Start with A's JWT approach (pragmatic), add B's short-lived tokens (15 min) and
 2. **Brutal but fair critique** - Find real flaws, acknowledge real strengths
 3. **Synthesis > Compromise** - The goal is BETTER, not BLENDED
 4. **Honest trade-offs** - Don't pretend tensions are fully resolved
-5. **Permission to fail applies** - If no synthesis is clearly superior, say so
+5. **No forced winner** - If no synthesis is clearly superior, say so
 
 ---
 
-## When NOT to Use
-
-- Simple decisions with obvious answers (overkill)
-- Time-critical situations (too slow)
-- Creative tasks where multiple valid outputs are fine
-- Problems where expert consensus already exists
-
-**Principle:** Adversarial Validation is for decisions where quality matters more than speed.
+**Principle:** Adversarial Validation is for decisions where quality matters more than speed. The list of cases where it should not run is in `SKILL.md`, because that is where the choice is made.
 
 ---
 
-**Related Workflows:**
-- `parallelAnalysis.md` - For stress-testing existing arguments
-- `Tree-of-thought.md` (PAI) - For exploring branches before committing
+**Related workflow:** `ParallelAnalysis.md`, for stress-testing an existing argument.
 

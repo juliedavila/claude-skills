@@ -8,7 +8,7 @@ A support operations lead has six weeks of analysis on a growing ticket backlog.
 
 ## Intake, stated back
 
-> Two decks: a pre-read sent two days ahead, then a short deck for a 30-minute meeting with the same four people. The purpose is a decision: the director approves or declines budget for triage automation. She is neutral, knows the backlog exists, and does not know the pilot ran (inferred from your notes). Hiring is her usual answer to capacity, so she stands to lose a headcount request she has already floated. This is the first time she sees the proposal, so the pre-read does the job of the early conversation. The argument is short enough for a deck, so I have not suggested a memo.
+> Two decks: a pre-read sent two days ahead, then a short deck talked through at a table in a 30-minute meeting with the same four people. The purpose is a decision: the director approves or declines budget for triage automation. She is neutral, knows the backlog exists, and does not know the pilot ran (inferred from your notes). Hiring is her usual answer to capacity, so she stands to lose a headcount request she has already floated. This is the first time she sees the proposal, so the pre-read does the job of the early conversation. The argument is short enough for a deck, so I have not suggested a memo.
 
 ## The spine
 
@@ -51,13 +51,17 @@ The titles now read as the argument. Page 1 is the summary page a reader can sto
 
 **Questions for you.** A1: what is the full-year cost of each option, so page 5 can show the ratio? A2: can we name the renewal account on page 2? A3: who owns the build?
 
+The notes gave no full-year cost. The work did not stop for it, because who decides, what she is asked to do and by when were all known. The cost is query A1 and the first question back.
+
 ## Slide 4 rendered for each medium
 
 **Read alone (the pre-read).** Title as above. A paired bar chart, before and after, on one scale, the "after" bars in the accent colour and labelled directly. Beside it, three sentences: the pilot ran for four weeks on 1,140 tickets of the four repeat types; first response is measured from ticket creation to the first human or automated reply that addresses the issue; ticket types outside the pilot did not change over the same weeks. A footnote gives the source and the date. A link goes to the pilot detail in the appendix.
 
-**Presented live.** Title as above. The same chart and one large label: "19 h to 3 h". Nothing else. The speaker says how to read it, tells the story of the first week, and names the comparison group. The three sentences from the reading version sit in the notes.
+**Presented live to a large room.** Title as above. The same chart and one large label: "19 h to 3 h". Nothing else. The speaker says how to read it, tells the story of the first week, and names the comparison group. The three sentences from the reading version sit in the notes.
 
-## The meeting deck, pattern "Discussion deck", live
+**Talked through at a table.** Title as above. The same chart with its axis and units printed, the label "19 h to 3 h", and two short sentences the group may want to question: the pilot ran for four weeks on 1,140 tickets, and ticket types outside the pilot did not change. A page number. How to read the chart and the story of the first week stay in the notes.
+
+## The meeting deck, pattern "Discussion deck", live, small room
 
 1. Automating triage clears the backlog by March for a third of the cost of hiring. The ask and the three reasons on one page, plus what is new since Tuesday: the vendor confirmed the exit terms.
 2. Two questions for the room. Is a 4% misroute rate with a review queue acceptable for renewal accounts? Should the two reassigned agents report into the complex-cases team?

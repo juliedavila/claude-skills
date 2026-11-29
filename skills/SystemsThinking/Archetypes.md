@@ -1,6 +1,8 @@
 # SystemsThinking — Archetypes Reference
 
-The ten canonical systems archetypes (Senge, Goodman, Kiefer, Kemeny, codified in *The Fifth Discipline*, 1990; expanded by Braun, 2002). Each archetype is a **template** — recognizing the template suggests the intervention.
+The ten systems archetypes this skill uses. Peter Senge named and popularized the archetypes in *The Fifth Discipline* (1990), building on work with Michael Goodman and Jennifer Kemeny and on earlier system dynamics research; William Braun's *The System Archetypes* (2002) catalogues ten. Each archetype is a **template**: recognizing the template suggests the intervention.
+
+This file is the skill's one catalogue of archetypes. The FindArchetype workflow reads it for recognition, loop structure and interventions. Arrows use the CausalLoop notation: `→(+)` same direction, `→(−)` opposite direction, `(delay)` where the effect lags. Count the `(−)` arrows around a loop: an even number makes it reinforcing (R), an odd number balancing (B).
 
 Structure-first: every archetype is defined by its feedback-loop shape, not by its surface symptoms. Two different archetypes can have similar-looking symptoms but different generating structures.
 
@@ -10,17 +12,24 @@ Structure-first: every archetype is defined by its feedback-loop shape, not by i
 
 **Loop structure:** B (symptom fix) + R with delay (unintended consequence).
 
+**Arrows:**
+- Problem symptom →(+) Fix applied
+- Fix applied →(−) Problem symptom (closes B1, the fix that works)
+- Fix applied →(+) Unintended consequence (delay)
+- Unintended consequence →(+) Problem symptom (closes R1, the fix that fails)
+
 **Behavior:** Quick fix relieves symptom short-term. Delayed side effects worsen the underlying problem. More fixes required. Side effects compound.
 
 **Recognition:** "We keep fixing this and it keeps coming back bigger." Each fix requires more force than the last. Energy spent on remediation rather than prevention.
 
-**Example 1 — Manufacturing:** Antibiotics for viral respiratory infections. Symptom relief (real). No pathogen addressed (fix fails underlying problem). Repeated prescribing selects for antibiotic resistance (unintended consequence).
+**Example 1 (medicine):** Antibiotics for viral respiratory infections. Symptom relief (real). No pathogen addressed (fix fails underlying problem). Repeated prescribing selects for antibiotic resistance (unintended consequence).
 
 **Example 2 — Software:** Adding timeouts to flaky distributed calls. Short-term: calls complete. Long-term: timeouts mask real latency; services drift to worse performance; eventually total outage.
 
 **Example 3 — Business:** Cutting engineering headcount to hit Q4 margins → reduces short-term burn → increases engineering bottleneck → product velocity drops → revenue falls → need deeper cuts.
 
 **Canonical intervention:**
+- Identify the unintended consequence of the fix.
 - Surface and accept the delay explicitly. Ask "what are the second-order effects of this fix in 6 months?" before implementing.
 - Find a fundamental solution that doesn't trigger the consequence.
 - Accept short-term pain to stop the cycle.
@@ -31,6 +40,14 @@ Structure-first: every archetype is defined by its feedback-loop shape, not by i
 ## 2. Shifting the Burden
 
 **Loop structure:** Two balancing loops (symptomatic B + fundamental B) + one reinforcing loop where the symptomatic solution atrophies the fundamental capability.
+
+**Arrows:**
+- Problem symptom →(+) Symptomatic solution
+- Symptomatic solution →(−) Problem symptom (closes B1)
+- Problem symptom →(+) Fundamental solution (delay)
+- Fundamental solution →(−) Problem symptom (closes B2)
+- Symptomatic solution →(+) Side effect (dependence, lost capability)
+- Side effect →(−) Fundamental solution (closes R1 through the symptom: two minus signs)
 
 **Behavior:** Symptomatic solution is fast and feels effective. It atrophies the fundamental solution capability. The more successful the symptomatic solution, the less capable the system becomes of addressing root causes. Eventually the system is entirely dependent on the symptomatic fix.
 
@@ -52,6 +69,12 @@ Structure-first: every archetype is defined by its feedback-loop shape, not by i
 ## 3. Limits to Growth (a.k.a. Limits to Success)
 
 **Loop structure:** R (growth engine) + B (limiting constraint, often delayed).
+
+**Arrows:**
+- Growing action →(+) Performance
+- Performance →(+) Growing action (closes R1)
+- Performance →(+) Pressure on the limiting condition (delay)
+- Pressure on the limiting condition →(−) Performance (closes B1)
 
 **Behavior:** System grows initially, then growth slows as limiting constraint activates. If actors push harder (trying to maintain growth by pushing on the growth engine), growth continues briefly then collapses.
 
@@ -75,6 +98,13 @@ Structure-first: every archetype is defined by its feedback-loop shape, not by i
 
 **Loop structure:** Each actor has R (individual gain from shared resource) + B (resource degradation from total use). Actors experience own gain immediately but share degradation cost collectively.
 
+**Arrows** (shown for actor A; every other actor has the same pair of loops):
+- A's activity →(+) A's gain
+- A's gain →(+) A's activity (closes R1)
+- A's activity →(+) Total activity (so does every other actor's)
+- Total activity →(−) Gain per unit of activity (delay, as the shared resource runs down)
+- Gain per unit of activity →(+) A's gain (closes B1)
+
 **Behavior:** Rational individual actors over-exploit shared resource until it collapses. No actor is irrational. The system structure produces the outcome regardless of intentions.
 
 **Recognition:** Shared resource (staging environment, shared service, common infrastructure). Each team optimizes locally; resource degrades for all. "Nobody owns it." "Everyone is extracting too much but no one wants to go first in cutting back."
@@ -94,7 +124,15 @@ Structure-first: every archetype is defined by its feedback-loop shape, not by i
 
 ## 5. Escalation
 
-**Loop structure:** Two reinforcing loops, each driven by one actor's position relative to the other's.
+**Loop structure:** Two balancing loops, one per actor, each trying to restore that actor's position relative to the other. Joined, they form one reinforcing loop.
+
+**Arrows:**
+- A's action →(+) A's position relative to B
+- A's position relative to B →(+) Threat felt by B
+- Threat felt by B →(+) B's action
+- B's action →(−) A's position relative to B
+- A's position relative to B →(−) Threat felt by A
+- Threat felt by A →(+) A's action (the full circuit has two minus signs, so it reinforces)
 
 **Behavior:** Actor A's actions perceived as threatening by Actor B. B responds. A perceives B's response as escalation. A escalates further. Loop accelerates.
 
@@ -118,6 +156,13 @@ Structure-first: every archetype is defined by its feedback-loop shape, not by i
 
 **Loop structure:** Two reinforcing loops sharing a finite resource, competing.
 
+**Arrows:**
+- Allocation to A →(+) Success of A
+- Success of A →(+) Allocation to A (closes R1)
+- Allocation to A →(−) Allocation to B (the resource is finite)
+- Allocation to B →(+) Success of B
+- Success of B →(+) Allocation to B (closes R2, which runs downward while R1 runs upward)
+
 **Behavior:** Initial small advantages compound into structural dominance. The winner wins bigger over time. The loser's resource atrophy is self-confirming.
 
 **Recognition:** "The rich get richer" operating as a structural feature, not an accident. "Team A has 3 PMs and Team B has none, even though Team B is more strategic."
@@ -138,7 +183,15 @@ Structure-first: every archetype is defined by its feedback-loop shape, not by i
 
 ## 7. Drifting Goals (a.k.a. Eroding Goals)
 
-**Loop structure:** Two balancing loops — one improving performance, one reducing the goal.
+**Loop structure:** Two balancing loops: one improving performance, one reducing the goal.
+
+**Arrows:**
+- Goal →(+) Gap
+- Actual performance →(−) Gap
+- Gap →(+) Corrective action
+- Corrective action →(+) Actual performance (delay; closes B1)
+- Gap →(+) Pressure to lower the goal
+- Pressure to lower the goal →(−) Goal (closes B2, the faster loop)
 
 **Behavior:** Goal is set. Reality falls short. Instead of closing the gap, the goal is lowered. Repeated indefinitely, "quality" or "standard" drifts downward. The path of least resistance is always lowering the goal.
 
@@ -163,6 +216,16 @@ Structure-first: every archetype is defined by its feedback-loop shape, not by i
 
 **Loop structure:** R (growth) + B (limiting constraint) + second B (capacity investment that could expand the limit, but only if investment is made).
 
+**Arrows:**
+- Growth effort →(+) Demand
+- Demand →(+) Growth effort (closes R1)
+- Demand →(−) Performance (as demand outruns capacity)
+- Performance →(+) Demand (closes B1)
+- Performance →(−) Perceived need to invest
+- Perceived need to invest →(+) Investment in capacity
+- Investment in capacity →(+) Capacity (delay)
+- Capacity →(+) Performance (closes B2)
+
 **Behavior:** Growth is strong, approaches limits. If investment in capacity is made, limits recede, growth continues. If investment is not made (because limits haven't fully activated yet, or because short-term costs are visible while long-term benefits are not), limits bite hard. Growth stalls. Investment no longer feels justified.
 
 **Recognition:** "We'll invest in capacity after we see the growth sustain." Onboarding is overwhelmed; support queue always behind.
@@ -183,7 +246,19 @@ Structure-first: every archetype is defined by its feedback-loop shape, not by i
 
 ## 9. Accidental Adversaries
 
-**Loop structure:** Two parties who should cooperate have hidden reinforcing loops working against each other.
+**Loop structure:** One reinforcing loop of mutual support, one balancing loop per party for its own local fix, and a hidden reinforcing loop in which each party's fix undercuts the other.
+
+**Arrows:**
+- A's support of B →(+) B's success
+- B's success →(+) B's support of A
+- B's support of A →(+) A's success
+- A's success →(+) A's support of B (closes R1, the cooperation)
+- A's success →(−) A's local fix
+- A's local fix →(+) A's success (closes B1)
+- A's local fix →(−) B's success (unintended)
+- B's success →(−) B's local fix
+- B's local fix →(+) B's success (closes B2)
+- B's local fix →(−) A's success (unintended; closes R2 through both fixes: four minus signs)
 
 **Behavior:** Two parties with aligned goals end up working against each other. Each party's local fix creates friction for the other. Communication collapses into blame.
 
@@ -203,9 +278,17 @@ Structure-first: every archetype is defined by its feedback-loop shape, not by i
 
 ## 10. Policy Resistance
 
-**Loop structure:** A policy / intervention is resisted by the system — multiple actors adjust behavior to neutralize it. Net effect: little or no change, often with negative side effects.
+**Loop structure:** Several balancing loops, one per actor, all acting on the same system state and each pulling it toward a different goal. When one actor pushes harder, the others' gaps widen and they push back.
 
-**Behavior:** Intervention had no measurable effect. Unintended workarounds appeared. Metric is gamed.
+**Arrows** (shown for two actors; A wants the state higher, B wants it lower):
+- System state →(−) A's gap from goal
+- A's gap from goal →(+) A's effort
+- A's effort →(+) System state (closes B1)
+- System state →(+) B's gap from goal
+- B's gap from goal →(+) B's effort
+- B's effort →(−) System state (closes B2)
+
+**Behavior:** Multiple actors adjust their behavior to neutralize the intervention. Net effect: little or no change, often with negative side effects. Intervention had no measurable effect. Unintended workarounds appeared. Metric is gamed.
 
 **Recognition:** "We added the control; nothing changed; people just routed around it." Goodhart's Law in action.
 
@@ -238,6 +321,15 @@ Structure-first: every archetype is defined by its feedback-loop shape, not by i
 | Allies becoming adversaries | Accidental Adversaries |
 | Policy had no effect; behavior routed around it | Policy Resistance |
 
-## Attribution
+## Nearest Neighbours
 
-Systems archetypes: Peter Senge, *The Fifth Discipline* (1990); Senge, Goodman, Kiefer, Kemeny codification. William Braun, *The System Archetypes* (MIT CTL, 2002). Original case studies: System Dynamics Society; Pegasus Communications.
+Archetypes that are easy to confuse, and the observation that tells them apart. FindArchetype Step 4 uses this table.
+
+| If you matched | Also check | The observation that separates them |
+|---|---|---|
+| Fixes That Fail | Shifting the Burden | Is there a known fundamental solution that the quick fix is displacing? If yes, Shifting the Burden. If the fix simply produces a side effect that feeds the problem, Fixes That Fail. |
+| Limits to Growth | Growth and Underinvestment | Could the limit be raised by an investment the system itself controls and is postponing? If yes, Growth and Underinvestment. |
+| Escalation | Accidental Adversaries | Do the two parties gain from each other's success? If yes, Accidental Adversaries. If each gains only relative to the other, Escalation. |
+| Tragedy of the Commons | Success to the Successful | Does everyone lose as the shared resource degrades, or does one party gain as the other loses? The first is Tragedy of the Commons. |
+| Drifting Goals | Policy Resistance | Is the standard itself moving down, or is a fixed standard being worked around? The first is Drifting Goals. |
+| Policy Resistance | Fixes That Fail | Is the pushback coming from other actors with their own goals, or from a side effect of the fix itself? The first is Policy Resistance. |

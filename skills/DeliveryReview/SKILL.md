@@ -1,6 +1,6 @@
 ---
 name: DeliveryReview
-description: "Reviews an engineering or product proposal that changes how software gets built, shipped or run (developer workflow, CI/CD, release, environments, platforms, team structure, change control, operations) through lean and agile delivery thinking. Takes a package of artifacts (Markdown, PDF, decks, Word, images, links) and returns a balanced review: specific strengths, ranked holes with the mechanism behind each (queues, batch size, feedback delay, coupling, cognitive load) and the smallest change that closes each one. Nine lenses, from flow and batch size to measurement. Two workflows: Review (full package) and Quick (one artifact). USE WHEN asked to review, critique, poke holes in or pressure-test a proposal, RFC, design doc, strategy deck or plan that would change how software is built, shipped or run. NOT FOR code review, incident investigation (RootCauseAnalysis), a review centred on failure, recovery or defect handling (ResilienceReview), attacking an idea with no delivery dimension (RedTeam) or editing prose."
+description: "A review of how a proposal changes the way software gets built, shipped or run: developer workflow, pipelines, release, environments, platforms, team structure, change control, operations. USE WHEN asked to review, critique, poke holes in or pressure-test a proposal, RFC, design doc or plan that changes a process, pipeline, platform or team. With no angle named, choose by what the document proposes: a change to how work flows belongs here. NOT FOR a new system or architecture reviewed for how it fails (ResilienceReview), a read of the writing before sending (WritingPartner), both angles at once (PanelReview), code review, investigating an incident (RootCauseAnalysis), attacking an idea with no delivery side (RedTeam) or editing prose (WritingPartner). Reads a package (documents, decks, PDFs, images, links) through nine lean and agile delivery lenses and returns specific strengths, ranked holes with the mechanism behind each (queues, batch size, feedback delay, coupling, cognitive load) and the smallest change that closes each one. Two workflows: Review, the default for any package including one file, and Quick, only when asked for a quick or first read."
 effort: high
 ---
 
@@ -12,7 +12,7 @@ The review is constructive and critical at once. It names what the proposal does
 
 ## Inputs
 
-A **package**: one or more artifacts that together make the proposal. A deck, a design doc, an appendix, a diagram, a link. Optional context from the user: the audience for the review, the decision being asked for, the stage (early idea, pre-approval, post-approval) and anything off limits.
+A **package**: one or more artifacts that together make the proposal. A deck, a design doc, an appendix, a diagram, a link. Optional context from the user: the audience for the review, the decision being asked for, the stage (early idea, pre-approval, approved and planning, mid-rollout, in operation) and anything off limits.
 
 If the user gives no context, infer the stage, the decision and the reader from the package and state the inferences at the top of the review. Do not interview the user before starting; anything you cannot infer becomes a question in the review.
 
@@ -22,15 +22,21 @@ If the user gives no context, infer the stage, the decision and the reader from 
 
 | Workflow | When | File |
 |---|---|---|
-| **Review** (default) | Any package, any size. Full pass across all lenses. | `Workflows/Review.md` |
-| **Quick** | One artifact, or the user wants a fast read. Top three strengths, top five holes, the one question that matters most. | `Workflows/Quick.md` |
+| **Review** (default) | Any package, any size, including a single file. Full pass across all lenses. | `Workflows/Review.md` |
+| **Quick** | Only when the user asks for a quick or first read, or names a time limit. One artifact only. Up to three strengths, up to five holes, limits and gaps, and the one question that matters most. | `Workflows/Quick.md` |
 
 Reference files, loaded by the workflows:
 
 - `Intake.md`: reading each artifact type, including decks with speaker notes, and building the proposal map.
-- `Lenses.md`: the nine lenses, each with questions, proposal smells, the thinkers behind it, and where the lens itself breaks.
+- `Lenses.md`: an index of the nine lenses, then each lens with questions, proposal smells, the thinkers behind it, and where the lens itself breaks.
 - `ReviewFormat.md`: the shape of the output and the rules each finding must meet.
-- `Tools/extract.ts`: pulls slide text and speaker notes from `.pptx`, and body text from `.docx`, in order.
+- `Tools/extract.ts`: pulls slide text and speaker notes from `.pptx`, and body text from `.docx`, in order. It sits in this skill's own folder; `Intake.md` says how to run it and what to do without Bun.
+
+## Where this skill stops
+
+- **No angle named.** A change to process, pipeline, platform or teams is reviewed here. A new system or architecture goes to the ResilienceReview skill. A request for both angles goes to the PanelReview skill.
+- **The subject turns out to be failure.** When the proposal's main subject is failure, recovery, hazards or defect handling, finish this review and name ResilienceReview in the closing summary. Lens 8 says the same.
+- **Shared ground with ResilienceReview.** How change flows through the pipeline, and delivery measures, are owned here (lenses 3 and 9). Defect handling and evidence of safety are owned there.
 
 ## Principles
 

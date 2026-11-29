@@ -3,9 +3,13 @@
 // or with --inventory, count the visuals: pictures, charts, SmartArt diagrams, tables and words per slide
 // (pptx) or per top-level section (docx), so a deck's visual density is visible before anyone reads it.
 // --inventory also takes Markdown and HTML, counting images, Mermaid blocks, inline SVG, tables, callouts
-// and code blocks per H2 section.
-// Usage: bun Tools/extract.ts [--inventory] <file.pptx|file.docx|file.md|file.html> [...more files]
-// Requires `unzip` on PATH.
+// and code blocks per section. Sections follow the file's own headings: the shallowest heading level
+// that occurs more than once, so a file with one title and many second-level headings is cut on the
+// second level, and a file organized by first-level or third-level headings is cut on those.
+// A PDF or an image has no inventory: the tool says so and the reader counts from the rendered pages.
+// The same file ships in DeliveryReview, ResilienceReview and VisualizeReview; keep the three copies identical.
+// Usage: bun <this skill's folder>/Tools/extract.ts [--inventory] <file.pptx|file.docx|file.md|file.html> [...more files]
+// Requires `unzip` on PATH for .pptx and .docx.
 
 const decode = (s: string) =>
   s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
@@ -125,16 +129,37 @@ function printTextInventory(rows: TextRow[]) {
   if (textOnly.length) console.log(`Sections over 300 words with no figure or table (candidates for a visual): ${textOnly.join("; ")}`);
 }
 
+// The heading level to cut sections on: the shallowest level that occurs more than once, or, when no
+// level repeats, the shallowest level used. 0 when the file has no headings.
+function sectionLevel(levels: number[]): number {
+  const counts = new Map<number, number>();
+  for (const l of levels) counts.set(l, (counts.get(l) ?? 0) + 1);
+  const used = [...counts.keys()].sort((a, b) => a - b);
+  return used.find((l) => (counts.get(l) ?? 0) > 1) ?? used[0] ?? 0;
+}
+
+function markdownHeadingLevels(src: string): number[] {
+  const levels: number[] = [];
+  let inFence = false;
+  for (const line of src.split("\n")) {
+    if (/^\s*(```|~~~)/.test(line)) { inFence = !inFence; continue; }
+    const h = !inFence && line.match(/^(#{1,6})\s+\S/);
+    if (h) levels.push(h[1].length);
+  }
+  return levels;
+}
+
 function markdownInventory(src: string) {
   const rows: TextRow[] = [];
-  let cur: TextRow = { where: "(before first H2)", images: 0, mermaid: 0, svg: 0, tables: 0, callouts: 0, code: 0, words: 0 };
+  const level = sectionLevel(markdownHeadingLevels(src));
+  let cur: TextRow = { where: "(before first heading)", images: 0, mermaid: 0, svg: 0, tables: 0, callouts: 0, code: 0, words: 0 };
   let inFence = false, inTable = false;
   for (const line of src.split("\n")) {
     const fence = line.match(/^\s*(```|~~~)\s*(\w+)?/);
     if (fence) { if (!inFence) { inFence = true; if (/^mermaid$/i.test(fence[2] ?? "")) cur.mermaid += 1; else cur.code += 1; } else inFence = false; continue; }
     if (inFence) continue;
-    const h2 = line.match(/^##\s+(.+)/);
-    if (h2) { rows.push(cur); cur = { where: h2[1].replace(/[#*`]/g, "").trim().slice(0, 60), images: 0, mermaid: 0, svg: 0, tables: 0, callouts: 0, code: 0, words: 0 }; inTable = false; continue; }
+    const head = line.match(/^(#{1,6})\s+(.+)/);
+    if (head && head[1].length === level) { rows.push(cur); cur = { where: head[2].replace(/[#*`]/g, "").trim().slice(0, 60), images: 0, mermaid: 0, svg: 0, tables: 0, callouts: 0, code: 0, words: 0 }; inTable = false; continue; }
     const isTableLine = /^\s*\|/.test(line);
     if (isTableLine && !inTable) { cur.tables += 1; inTable = true; } else if (!isTableLine) inTable = false;
     cur.images += count(line, /!\[[^\]]*\]\(/g) + count(line, /<img\b/gi);
@@ -148,11 +173,15 @@ function markdownInventory(src: string) {
 
 function htmlInventory(src: string) {
   const rows: TextRow[] = [];
-  const parts = src.split(/(?=<h2\b)/i);
+  const level = sectionLevel([...src.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1])));
+  const parts = level ? src.split(new RegExp(`(?=<h${level}\\b)`, "i")) : [src];
   for (const part of parts) {
-    const title = part.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i)?.[1].replace(/<[^>]+>/g, "").trim().slice(0, 60) ?? "(before first h2)";
+    const title = (level ? part.match(new RegExp(`<h${level}\\b[^>]*>([\\s\\S]*?)</h${level}>`, "i"))?.[1].replace(/<[^>]+>/g, "").trim().slice(0, 60) : undefined) ?? "(before first heading)";
+    // An <img> counts once, inside a <figure> or not. A <figure> adds to the count only when it holds
+    // nothing that is counted on its own (no img, svg, Mermaid block, table or pre): a canvas or a video, say.
+    const bareFigures = (part.match(/<figure\b[\s\S]*?<\/figure>/gi) ?? []).filter((f) => !/<(img|svg|table|pre)\b|class="[^"]*\bmermaid\b/i.test(f)).length;
     const text = part.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ");
-    const row: TextRow = { where: title, images: count(part, /<img\b/gi) + count(part, /<figure\b/gi), mermaid: count(part, /class="[^"]*\bmermaid\b/gi), svg: count(part, /<svg\b/gi), tables: count(part, /<table\b/gi), callouts: count(part, /<(aside|blockquote)\b/gi) + count(part, /class="[^"]*\b(callout|admonition|note|caution|warning)\b/gi), code: count(part, /<pre\b/gi), words: text.split(/\s+/).filter((w) => /\w/.test(w)).length };
+    const row: TextRow = { where: title, images: count(part, /<img\b/gi) + bareFigures, mermaid: count(part, /class="[^"]*\bmermaid\b/gi), svg: count(part, /<svg\b/gi), tables: count(part, /<table\b/gi), callouts: count(part, /<(aside|blockquote)\b/gi) + count(part, /class="[^"]*\b(callout|admonition|note|caution|warning)\b/gi), code: count(part, /<pre\b/gi), words: text.split(/\s+/).filter((w) => /\w/.test(w)).length };
     if (row.words + row.images + row.svg + row.tables > 0) rows.push(row);
   }
   printTextInventory(rows);
@@ -162,7 +191,7 @@ const args = process.argv.slice(2);
 const inventory = args.includes("--inventory");
 const files = args.filter((a) => a !== "--inventory");
 if (!files.length) {
-  console.error("Usage: bun Tools/extract.ts [--inventory] <file.pptx|file.docx|file.md|file.html> [...]");
+  console.error("Usage: bun <this skill's folder>/Tools/extract.ts [--inventory] <file.pptx|file.docx|file.md|file.html> [...]");
   process.exit(1);
 }
 let failed = false;
@@ -173,6 +202,7 @@ for (const f of files) {
     else if (/\.docx$/i.test(f)) await docx(f, inventory);
     else if (inventory && /\.(md|markdown|txt)$/i.test(f)) markdownInventory(await Bun.file(f).text());
     else if (inventory && /\.(html?|xhtml)$/i.test(f)) htmlInventory(await Bun.file(f).text());
+    else if (inventory && /\.(pdf|png|jpe?g|gif|webp|svg)$/i.test(f)) console.log("No inventory for a PDF or an image. Read the pages with the Read tool and count the visuals by kind from what you see.");
     else throw new Error("unsupported type; read .md, .txt, .pdf and images with the Read tool (--inventory also takes .md and .html)");
   } catch (e) {
     console.error(`extract: ${f}: ${(e as Error).message}`);

@@ -121,7 +121,7 @@ A buy-in deck exists to get a decision. State the ask in plain words in every pa
 | 1 | The ask: who does what, by when, at what cost, and why now |
 | 2 | The problem, made concrete with one case and the base rate that case stands for |
 | 3 | The recommendation and what it changes |
-| 4 to 6 | The strongest reasons, one per slide, at most three |
+| 4 to 6 | The strongest reasons, one per slide, usually three |
 | 7 | The options considered on the same few criteria, including doing nothing and what that costs |
 | 8 | The strongest objection, answered |
 | 9 | The main weakness and risk: its size, its likelihood, the remedy, and what would reverse the recommendation |

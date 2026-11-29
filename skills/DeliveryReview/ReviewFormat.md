@@ -2,7 +2,7 @@
 
 Write the review to a Markdown file next to the package unless the user names another place. Name it after the main artifact (the design doc if there is one, otherwise the deck): `<main-artifact-stem>-delivery-review.md`. Then give the user the chat summary described in `Workflows/Review.md` step 11.
 
-**Length.** The review should be shorter than the package it reviews wherever it can be. Five well-argued holes are better than ten. Trim the review before you add to it.
+**Length.** The review should be shorter than the package it reviews wherever it can be. Trim the review before you add to it.
 
 ## Structure
 
@@ -44,7 +44,7 @@ Any finding the review deliberately softened because of a constraint (regulation
 
 ## Rules for each finding
 
-These rules apply to both workflows. The Quick workflow uses them with its own chat skeleton and no file; it ranks by these severity definitions without printing the labels. See `Workflows/Quick.md`.
+These rules apply to both workflows. The Quick workflow uses them with its own chat skeleton and no file; it ranks by these severity definitions without printing the labels, and in Quick the lens number alone satisfies the attribution rule. See `Workflows/Quick.md`.
 
 - **Severity.** High: will measurably slow delivery or degrade stability, blocks the proposal's own goal, or (for contradictions between artifacts) changes what is being approved. Medium: adds cost or risk that a cheap change would remove. Low: polish, or a risk only under conditions that may not hold.
 - **No orphan critiques.** A hole without a suggestion is not finished.

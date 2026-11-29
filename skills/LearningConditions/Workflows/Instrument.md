@@ -5,16 +5,21 @@ exists outside the person's own sense of how it is going.
 
 ## The honest framing, stated first
 
-The instruments here are coarse and slow, and a confident number would be dishonest. The source
-material this skill draws on is full of precise-sounding figures for exactly this, essentially all
-of them asserted without a source, including the reasonable-sounding ones. We are not going to
-replace invented precision with our own.
+The instruments here are coarse and slow, and a confident number would be dishonest. Do not give
+a figure for how much capacity has changed, and do not repeat one from elsewhere unless it comes
+with a source the user can check.
 
 What is available is a set of qualitative signals that are hard to fake and a few countable things
 that drift cannot leave untouched. That is enough to answer "better, same, or worse" over a
 quarter. It is not enough to answer "by how much," and this workflow will not pretend otherwise.
 
 ## Steps
+
+Before step 1, read the whole learning log, or ask the user to paste the entries for the period
+under review (see "Records" in SKILL.md). If there is no log, or it covers less than a quarter,
+this is a first run: say that no verdict is possible yet, set up the log, record today's answers
+to the step 2 signals as the starting point, and set the first review a quarter from now. Stop
+there. An empty log on a first run says nothing about drift.
 
 ### 1. Reject the activity metrics outright
 
@@ -36,7 +41,8 @@ and it shortens noticeably over months when things are working.
 **Unaided explanation depth.** Take something learned three months ago. Explain the mechanism
 cold. Rising capacity shows as more mechanism and less vocabulary, not as more confidence.
 
-**Confusion resolution.** Look back at confusions logged at the end of sessions over the period.
+**Confusion resolution.** Look back at the confusions in the log's "Practice log" section over
+the period (each session entry ends with one).
 Were they resolved, did they turn out to be the wrong question, or are they still sitting there
 untouched? A backlog of untouched confusions is the most honest bad news available.
 
@@ -44,12 +50,14 @@ untouched? A backlog of untouched confusions is the most honest bad news availab
 slowest signal and the most meaningful, because it is nearly impossible to produce by going
 through motions.
 
-**Better refusals.** Has triage got sharper? Saying no faster and with better reasons is real
-capacity growth and is invisible to every conventional metric.
+**Better refusals.** Has triage got sharper? Compare the reasons in the log's "Triage decisions"
+section early and late in the period. Saying no faster and with better reasons is real capacity
+growth and is invisible to every conventional metric.
 
 ### 3. Check the decision record
 
-Find one real decision made in the period that went differently because of something learned.
+Read the log's "Decisions changed" section. If it is empty, ask the user for one real decision
+made in the period that went differently because of something learned, and add it to the log.
 Name it specifically. If no decision changed across a whole quarter of study, that is the finding,
 and it usually means the triage was routing to conviction things that only ever needed reference.
 
@@ -73,12 +81,13 @@ the single change being made.
 
 - **Quarterly at the fastest.** These signals move slowly, and measuring monthly generates noise
   that reads as signal and provokes unnecessary changes. Resist the pull toward a dashboard.
-- **Do not build a scoring system.** The temptation to turn these into a number is strong and it
-  reproduces the exact error this whole project documented in the source material. Qualitative
-  and honest beats quantified and invented.
+- **Do not build a scoring system.** The temptation to turn these into a number is strong, and
+  the number would claim a precision the signals do not have. Qualitative and honest beats
+  quantified and invented.
 - **A "worse" verdict is usually a load problem rather than a method problem.** Check what else
   was happening in the quarter before changing the method. Methods rarely degrade; available
   attention does.
-- **If every signal is unmeasurable, that is itself the result.** It means nothing was being
-  produced cold, which means drift has probably been running for a while. Route to
-  `Workflows/DriftCheck.md` rather than forcing a verdict.
+- **If every signal is unmeasurable after a quarter or more of logged practice, that is itself
+  the result.** It means nothing was being produced cold, which means drift has probably been
+  running for a while. Route to `Workflows/DriftCheck.md` rather than forcing a verdict. This
+  does not apply to a first run, which the note before step 1 covers.
