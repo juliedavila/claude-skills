@@ -28,7 +28,7 @@ The declaration may be freely copied in any form, but only in its entirety throu
 | P3 | Deliver working software frequently, weeks rather than months, the shorter the better. | 8 |
 | P4 | Business people and developers work together daily. | 10, 4 |
 | P5 | Build around motivated people, give them the environment and support, and trust them. | 4, 7 |
-| P6 | Face-to-face conversation is the most efficient and effective way to convey information within a team. | 5, 3 |
+| P6 | Face-to-face conversation is the most efficient and effective way to convey information within a team. Written for co-located teams in 2001; see the async-first stance in `SKILL.md`. | 5, 3, 9 |
 | P7 | Working software is the primary measure of progress. | 7, 8 |
 | P8 | Sustainable pace: sponsors, developers and users should be able to keep it up indefinitely. | 6, 9 |
 | P9 | Continuous attention to technical excellence and good design enhances agility. | 8 |
@@ -65,7 +65,7 @@ By Ken Schwaber and Jeff Sutherland, at scrumguides.org. Gists here are paraphra
 |---|---|---|
 | The Sprint | Fixed length of one month or less; a new one starts right after the last. No changes that endanger the Sprint Goal; quality does not decrease; scope may be clarified and renegotiated with the PO as more is learned. Only the PO can cancel, and only if the Sprint Goal becomes obsolete. | 2, 3, 10 |
 | Sprint Planning | Up to 8 hours. Three topics: why this Sprint is valuable (the Sprint Goal), what can be done, and how. | 2, 3 |
-| Daily Scrum | 15 minutes, for the Developers, to inspect progress toward the Sprint Goal and adapt the plan. Structure is the Developers' choice. Not the only time they adjust their plan. | 3 |
+| Daily Scrum | 15 minutes, for the Developers, to inspect progress toward the Sprint Goal and adapt the plan; held at the same time and place each working day to reduce complexity. Structure is the Developers' choice. Not the only time they adjust their plan. An async Daily that still meets the purpose every working day is Adapted. | 3 |
 | Sprint Review | Up to 4 hours. The team and stakeholders inspect the outcome and decide what to adapt next. A working session; the Guide says it should not be limited to a presentation. | 3, 10 |
 | Sprint Retrospective | Up to 3 hours. Plans ways to increase quality and effectiveness; the most impactful improvements are addressed as soon as possible and may go into the next Sprint Backlog. | 3, 1 |
 | Refinement | Not an event: an ongoing activity that breaks down and adds detail (description, order, size) to Product Backlog items. | 3, 5 |

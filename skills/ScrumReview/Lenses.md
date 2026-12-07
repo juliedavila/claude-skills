@@ -10,7 +10,7 @@ The Quick workflow picks three lenses from this list and reads only those. The R
 
 1. **Empiricism and purpose.** Does each practice make the work more transparent, inspected or adapted, for the people doing it?
 2. **Goals and commitments.** Is the team committed to a goal and a quality bar, or to a list of tickets?
-3. **Events.** Does each event do its job within its timebox, for the people it belongs to?
+3. **Events.** Does each event do its job within its timebox, for the people it belongs to, and does it need to be live to do it?
 4. **Accountabilities and self-management.** Do the people doing the work decide how to do it, with one clear owner of what to do next?
 5. **Work items and the tracker.** Does the tracker make the work visible with the least ceremony, or has it become the work?
 6. **Estimation and forecasting.** Do estimates help the team plan, and do forecasts rest on data, or on guesses turned into commitments?
@@ -82,17 +82,21 @@ Lens 9 is the bureaucracy audit. It runs in every Review, because the practice l
 - **Retrospective.** Does it produce one or two changes that land next Sprint? Is it safe to raise the real problem, and is it held without managers who assess the attendees?
 - **Refinement.** Is it a continuous activity with the people who will do the work, or a long weekly meeting the whole team sits through?
 - Which recurring meetings map to no event? What do they add that an event does not?
+- **Async first.** For each event, which part needs people at the same time? Status and progress can be written in the tracker or a channel before the meeting; a demo can be recorded; a backlog item can be refined in comments. What is left live (deciding, disagreeing, re-planning together) should be short. Does the event have a written input before and a written output after, so people who miss it lose nothing?
 
 **Smells:** a Daily Scrum over fifteen minutes or with non-developers reporting; the three questions recited by rote; a "Sprint demo" for an audience that never changes the backlog; the Sprint Review treated as the release gate; retrospectives skipped when busy; a separate status meeting, scrum-of-scrums and stakeholder update each repeating the same information; refinement that pre-assigns work.
 
-**Strengths to name:** a Daily that walks the board and ends early; a review where a stakeholder changed priorities on the spot; a retrospective action with an owner and a check date.
+**Strengths to name:** a Daily that walks the board and ends early; a review where a stakeholder changed priorities on the spot; a retrospective action with an owner and a check date; an async Daily where blockers are raised in writing and swarmed the same hour; decisions written where the team works, so absent people can follow.
+
+**Async patterns to suggest:** the Daily as a written check-in against the Sprint Goal on the board or in a channel, with a live huddle only for blockers; Sprint Planning prepared in writing (a draft goal and candidate items commented on beforehand) with a short live session to agree the goal; Sprint Review with a recorded walkthrough or a staging link stakeholders try on their own time, then live time only for the decisions; refinement in ticket comments, with a call only for items the comments did not settle; a retrospective that collects input in writing first and keeps the live discussion for the one or two topics people chose.
 
 **Grounding:**
 - Scrum Guide: purposes and timeboxes of each event; the Daily Scrum is for Developers and its structure is theirs; the Sprint Review is a working session, not just a presentation; the Sprint Review is not a gate to releasing value; refinement is an activity, not an event.
 - Expansion Pack: stakeholders and supporters carry no accountabilities inside the team.
 - Manifesto P6 (conversation) and P12 (regular reflection and tuning).
+- GitLab's handbook on asynchronous work (handbook.gitlab.com): a bias toward async for autonomy, efficiency and inclusion across time zones; written communication complete enough to act on; a single findable source of truth; sync used deliberately, for urgent issues, live troubleshooting, creative brainstorming, relationship building and when async has stalled, with outcomes then written down.
 
-**Where this lens breaks:** Timeboxes are maxima, not targets, and a new team may genuinely need longer planning while it learns to slice work. A distributed team across many time zones may run an asynchronous Daily well. Judge by whether the purpose is met.
+**Where this lens breaks:** Async is not free: it trades meeting time for writing time and for slower round trips. A team with no habit of writing, or one in conflict, may get worse before it gets better if every event goes async at once; suggest one event at a time and a check after two Sprints. Timeboxes are maxima, not targets, and a new team may genuinely need longer planning while it learns to slice work. A distributed team across many time zones may run an asynchronous Daily well. Judge by whether the purpose is met.
 
 ---
 
@@ -239,8 +243,9 @@ This lens builds the practice ledger. Run the **purpose test** on every practice
 3. **Cost.** Hours per Sprint (from the event cost table), fields per item, wait time per approval, people involved.
 4. **Duplication.** Does another practice already serve the same purpose?
 5. **Owner.** Who could remove it: the team, the PO, a manager, a portfolio office, a regulator?
+6. **Sync or async.** For a meeting: does its purpose need people at the same time? It does for resolving disagreement or ambiguity, live troubleshooting, a stalled written thread, building trust, and early discovery. It does not for status, progress, announcements, demos people could watch later, or decisions that need input rather than debate. If it does not, name the written form that would replace it and where it would live. For a written practice (a report, a field), ask the reverse only when it is replacing a conversation the team needs.
 
-Mark it **Keep** (purpose served, cost proportionate), **Change** (purpose real, cheaper way exists), **Cut** (no consumer or duplicated), or **Ask** (depends on a fact the package does not give).
+Mark it **Keep** (purpose served, cost proportionate), **Change** (purpose real, cheaper way exists, including making it async), **Cut** (no consumer or duplicated), or **Ask** (depends on a fact the package does not give).
 
 **Ask also:**
 - What share of the Sprint goes to recurring meetings? How much maps to no Scrum event?
@@ -249,7 +254,7 @@ Mark it **Keep** (purpose served, cost proportionate), **Change** (purpose real,
 - Is there a scaled overlay (release trains, PI planning, program boards)? What does it add for a group of this size?
 - When an exception to the process is requested, how often is it granted?
 
-**Smells:** meeting load over about a fifth of the Sprint; a status meeting, a stand-up, a scrum-of-scrums and a stakeholder sync carrying the same news; a weekly report built by hand from Jira; a CAB reviewing standard changes; a Definition of Ready signed off by someone outside the team; a process nobody can explain the origin of; exceptions so common they are the real process.
+**Smells:** meeting load over about a fifth of the Sprint; live meetings whose content is a status read-out; decisions made in calls and never written down; people in distant time zones attending outside their working hours; a status meeting, a stand-up, a scrum-of-scrums and a stakeholder sync carrying the same news; a weekly report built by hand from Jira; a CAB reviewing standard changes; a Definition of Ready signed off by someone outside the team; a process nobody can explain the origin of; exceptions so common they are the real process.
 
 **Strengths to name:** a practice retired after the team found no consumer; reports generated from the tracker instead of written; risk-tiered approvals where routine work flows freely.
 
@@ -290,6 +295,8 @@ Mark it **Keep** (purpose served, cost proportionate), **Change** (purpose real,
 ---
 
 ## Where the sources disagree
+
+- **Live versus written.** Manifesto P6 favours face-to-face conversation, and the Scrum Guide holds the Daily Scrum at the same time and place each day. The review's default stance is async-first (see `SKILL.md`). Judge an async event by its purpose: if the Developers still inspect progress toward the Sprint Goal and adapt the plan every working day, an async Daily is Adapted, not Missing. Keep live time where conversation does what writing cannot, and say so in the ledger.
 
 The practitioner sources share the Manifesto but differ on Scrum itself. Show the disagreement when a finding depends on it.
 

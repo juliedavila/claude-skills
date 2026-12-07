@@ -9,7 +9,8 @@ Write the review to a Markdown file next to the package unless the user names an
 ```markdown
 # Scrum Review: <team, group or process name>
 
-**Reviewed:** <artifacts with dates> · **Canon:** Scrum Guide <edition>, Expansion Pack <version or "not used">, Agile Manifesto (2001) · **Says it runs:** <Scrum | Kanban | hybrid | scaled | unnamed>
+**Reviewed:** <artifacts with dates> · **Canon:** Scrum Guide <edition>, Expansion Pack <version or "not used">, Agile Manifesto (2001) · **Says it runs:** <Scrum | Kanban | hybrid | scaled | unnamed> · **Stance:** <async-first | neutral | live-first>
+**Jira data:** <connector queries with fetch date, or export file; whether status history was available>
 **Lenses applied:** <list> · **Skipped:** <list, one reason each> · **Could not see:** <e.g. status history, calendar, speaker notes>
 
 ## Overall read
@@ -19,7 +20,7 @@ Three to five sentences. What the process is trying to do, whether it helps the 
 The process map from Intake.md, compressed, with the steelman: the strongest fair case for the process as it stands. Invites the team to correct a misreading first.
 
 ## Event cost
-The event cost table from Intake.md, with the total share of Sprint time and the subtotal for meetings that map to no Scrum event.
+The event cost table from Intake.md, with the total share of Sprint time, the subtotal for meetings that map to no Scrum event, and the hours a Sprint the async alternatives would return.
 
 ## Alignment
 Two tables. Rows only for elements the package gives evidence on; list the rest in one line as "No evidence on: …".
@@ -52,9 +53,12 @@ Ranked by severity. Each hole:
 ## Practice ledger
 Every practice in the process map, one row each, grouped by events, tracker, estimation and metrics, approvals and reports.
 
-| Practice | Purpose it serves | Consumer | Cost per Sprint | Verdict | Owner | Note |
-|---|---|---|---|---|---|---|
-| "Ready for QA" status | none found; hand-off queue | QA function | median wait unknown (Q3) | Change | Team + QA lead | Fold testing into the item; see H2 |
+| Practice | Purpose it serves | Consumer | Cost per Sprint | Verdict | Owner | Async alternative | Note |
+|---|---|---|---|---|---|---|---|
+| "Ready for QA" status | none found; hand-off queue | QA function | median 49 days in status (profile) | Change | Team + QA lead | n/a | Fold testing into the item; see H2 |
+| Weekly stakeholder sync | progress for sponsors | Two directors | 6 person-hours | Change | PO | Written update on the Sprint Goal in the channel; Sprint Review stays live | Duplicates the Review; see H4 |
+
+The async column is filled for every meeting: the written form that would replace it, "shorter live part after written prep", or "stays live" with the reason.
 
 Verdicts: **Keep**, **Change**, **Cut**, **Ask**. End the ledger with one line totalling the hours a Sprint that the Cut and Change rows would return, where the cost is known.
 

@@ -23,8 +23,15 @@ so every change under `skills/` ships with a version bump. `scripts/check.ts` en
   mechanisms draw on Bryan Finster and Andrea Laforgia, and the lenses say where they disagree.
   `Canon.md` maps every Guide element and Manifesto principle to its lens. The review checks
   scrumguides.org for a newer edition before it starts.
-- `ScrumReview/Tools/jira_profile.ts` profiles a Jira CSV export: issue types, statuses, field use,
-  Sprint carry-over, age of open items, lead time, weekly throughput and estimate use. It prints
+- ScrumReview is **async-first** by default: every recurring meeting gets a sync-or-async test and
+  an async alternative in the ledger, and an async event that still meets its purpose counts as
+  Adapted. The stance can be set to neutral or live-first, and the review states its tension with
+  Manifesto principle 6.
+- ScrumReview reads Jira through a connector or MCP server when one is available, read only,
+  saving results to files and profiling them, and falls back to a CSV export.
+- `ScrumReview/Tools/jira_profile.ts` profiles Jira data from a CSV export or saved connector or
+  REST JSON: issue types, statuses, field use, Sprint carry-over, age of open items, lead time,
+  weekly throughput, estimate use, and time in each status when the changelog is present. It prints
   nothing per person and no ticket titles.
 - **Changes behaviour.** A request to review a team's Scrum process, Jira practice or ceremonies now
   loads ScrumReview where it could have loaded DeliveryReview. DeliveryReview keeps proposals that
