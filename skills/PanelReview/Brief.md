@@ -8,12 +8,13 @@ The brief is the whole context a seat has, so it carries the facts and nothing e
 |---|---|---|---|---|
 | DeliveryReview | Review workflow | Quick workflow | Its own `Intake.md` and `Tools/extract.ts` | `<stem>-delivery-review.md` |
 | ResilienceReview | Review workflow | Quick workflow | Its own `Intake.md` and `Tools/extract.ts` | `<stem>-resilience-review.md` |
+| ScrumReview | Review workflow | Quick workflow | Its own `Intake.md`, `Tools/jira_profile.ts` and `Tools/extract.ts` | `<stem>-scrum-review.md` |
 | VisualizeReview | Review workflow | Quick workflow | Its own `Intake.md` and `Tools/extract.ts` | `<stem>-visual-review.md` |
 | WritingPartner | Critique mode | Critique mode | Directly; it has no Intake file and no extractor | `<stem>-writing-review.md` |
 | SlidePartner | Critique mode | Critique mode | Directly; it has no Intake file and no extractor | `<stem>-slide-review.md` |
 | Dalio structure seat | The structure rubric below | The structure rubric below | Directly | `<stem>-structure-review.md` |
 
-`<stem>` is the main artifact's file name without its extension. The first three names are the ones those skills use when run alone. The files go next to the package, or in the directory the user names. If a file of that name is already there from an earlier run, add today's date before `-review` and leave the old file alone. The merged review is `<stem>-panel-review.md`.
+`<stem>` is the main artifact's file name without its extension. The first four names are the ones those skills use when run alone. The files go next to the package, or in the directory the user names. If a file of that name is already there from an earlier run, add today's date before `-review` and leave the old file alone. The merged review is `<stem>-panel-review.md`.
 
 WritingPartner and SlidePartner have no Quick workflow. On a Quick panel they run Critique mode in full, and the Quick merge takes only their top findings. A Dalio structure seat runs the same rubric in both workflows.
 

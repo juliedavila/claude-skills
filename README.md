@@ -19,6 +19,7 @@ Each skill is a folder with a `SKILL.md` that Claude loads when a request matche
 | Skill | Use it when |
 |---|---|
 | **DeliveryReview** | A proposal, RFC or plan changes a process, pipeline, platform or team, and you want a lean and agile review of it. |
+| **ScrumReview** | A team's working process (Jira projects and workflows, Sprints, events, roles, estimation, team metrics) should be audited against the current Scrum Guide and the Agile Manifesto. It reads Jira through a connector when one is available, leans toward async collaboration, and returns an alignment table, a ledger of every practice marked keep, change, cut or ask (with an async alternative for each meeting), and the anti-patterns ranked with the mechanism behind each. |
 | **ResilienceReview** | A new system, architecture or program should be reviewed for how it fails, how its defects get found and fixed, and how it recovers. |
 | **VisualizeReview** | A document, page or deck should be reviewed for whether its charts, diagrams, tables and layout carry the claims, and for what should have been a visual. |
 | **PanelReview** | A package should be reviewed from several angles at once. The review skills run in separate fresh contexts and their findings merge into one ranked review. |
@@ -47,14 +48,14 @@ Each skill is a folder with a `SKILL.md` that Claude loads when a request matche
 - **An incident, start to finish.** RootCauseAnalysis investigates and writes the engineering record. DalioDiagnosisPrinciples turns that into the version leadership reads, or into operating principles.
 - **A decision.** With no format chosen, start in WritingPartner. It calls DalioDecisionMemo when a standalone memo is the right form, and SlidePartner takes it when you want slides.
 - **A deck.** SlidePartner owns the argument, the order and the titles. VisualizeReview owns whether the charts, diagrams and layout carry the claims. WritingPartner edits the words.
-- **A review.** A new system or architecture goes to ResilienceReview. A change to process, pipeline, platform or teams goes to DeliveryReview. For several angles at once, PanelReview seats the reviewers that fit the package and merges what they find.
+- **A review.** A new system or architecture goes to ResilienceReview. A change to process, pipeline, platform or teams goes to DeliveryReview. How a team plans, tracks and inspects its work, in Jira and in its events, goes to ScrumReview. For several angles at once, PanelReview seats the reviewers that fit the package and merges what they find.
 - **Attacking an idea.** RedTeam uses the first two steps of FirstPrinciples to surface an idea's assumptions before it attacks, when that skill is installed.
 
 Every skill that writes for you follows one rule about facts: where a number, a name, a date or a probability is missing, it writes a visible question in its place and never fills it in.
 
 ## Install
 
-Three of the review skills, and SlidePartner through them, read `.pptx` and `.docx` files with a small [Bun](https://bun.sh) script. Install Bun if you will work with Office files. Everything else needs nothing.
+Several of the review skills, and SlidePartner through them, read `.pptx` and `.docx` files with a small [Bun](https://bun.sh) script, and ScrumReview profiles Jira data with another. Install Bun if you will work with Office files or Jira exports. Everything else needs nothing.
 
 **As a plugin (recommended).** In Claude Code:
 

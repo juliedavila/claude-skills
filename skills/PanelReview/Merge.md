@@ -24,7 +24,7 @@ Strengths fold the same way. A strength one seat names and another seat contradi
 
 ## 3. Apply precedence to conflicts
 
-When two seats disagree about the same place, the layer order decides: **substance (DeliveryReview, ResilienceReview) over structure (SlidePartner for a deck, the Dalio checklist for a document) over visuals (VisualizeReview) over prose (WritingPartner)**. The winning finding becomes the hole; the losing finding is kept, verbatim, under "Conflicts between reviewers" with one line on why it lost. Two rules refine the order:
+When two seats disagree about the same place, the layer order decides: **substance (DeliveryReview, ResilienceReview, ScrumReview) over structure (SlidePartner for a deck, the Dalio checklist for a document) over visuals (VisualizeReview) over prose (WritingPartner)**. The winning finding becomes the hole; the losing finding is kept, verbatim, under "Conflicts between reviewers" with one line on why it lost. Two rules refine the order:
 
 - A visual that replaces a passage beats a prose cut of that passage. The passage becomes the figure's caption, and the prose finding is noted as resolved by the figure.
 - A prose finding that the reader cannot resolve a term or a reference (WritingPartner's cold-reader pass) is never outranked; it is folded into the winning hole at that place, whatever its layer, as an added concern, because the other layers' fixes depend on the reader understanding the sentence.
@@ -49,7 +49,7 @@ Merge the seats' questions for the authors, folding duplicates and marking the o
 
 The merged review uses one hole shape: a name, a severity (High, Medium or Low), where, what the artifact says or shows, the concern, the lens or check, a suggestion and a confidence. Each seat fills that shape from its own format as follows. "None" means the seat's format has no such field.
 
-| Merged field | DeliveryReview, ResilienceReview, VisualizeReview (Review workflow) | The same three (Quick workflow) | WritingPartner (Critique) | SlidePartner (Critique) | Dalio structure seat |
+| Merged field | DeliveryReview, ResilienceReview, ScrumReview, VisualizeReview (Review workflow) | The same four (Quick workflow) | WritingPartner (Critique) | SlidePartner (Critique) | Dalio structure seat |
 |---|---|---|---|---|---|
 | Name | The short name in the hole's heading | None | None | None | The short name in the hole's heading |
 | Severity | High, Medium or Low in the heading | None; the "Fix" list is in rank order | "Label": Blocking, Should, Consider or Nit | None; the table is in rank order | High, Medium or Low in the heading |
@@ -59,7 +59,7 @@ The merged review uses one hole shape: a name, a severity (High, Medium or Low),
 | Lens or check | "Lens" | The lens named on the line | "Check" (a rubric ID) | "Checks" (rubric IDs) | "Checklist item" |
 | Suggestion | "Suggestion" | The line of suggestion | "Suggested fix" | "Smallest fix" | "Suggestion" |
 | Confidence | "Confidence", per hole | None | None per finding; one statement on the verdict | None per finding; one sentence on the verdict | "Confidence", per hole |
-| Extra field kept on the hole | "Escape point" (ResilienceReview), "Sketch" (VisualizeReview) | The same two, where present | None | None | None |
+| Extra field kept on the hole | "Escape point" (ResilienceReview), "Sketch" (VisualizeReview), "Owner" (ScrumReview) | The same three, where present | None | None | None |
 | Strengths | "What works" | "Keep" | "What works" | "What works" | "What works" |
 | Questions | "Questions for the authors" | "The question" | "Questions for you" | "Questions for you" | "Questions for the authors" |
 | Reading of the artifact | "The proposal as we read it" (VisualizeReview: "The artifact as we read it") | "Map" | "Reader and ask, as a cold reader understood them" | "The deck as a cold audience took it" | "The artifact as this seat read it" |
@@ -71,9 +71,9 @@ The merged review uses one hole shape: a name, a severity (High, Medium or Low),
 
 The merged review prints High, Medium and Low and no other severity word.
 
-- **DeliveryReview, ResilienceReview, VisualizeReview (Review workflow) and the Dalio structure seat:** High, Medium and Low pass through unchanged. The three skills define the words for different harms (slower delivery, a path to harm, a wrong claim taken away). The merge does not re-grade between them; a High from any of them is a High.
+- **DeliveryReview, ResilienceReview, ScrumReview, VisualizeReview (Review workflow) and the Dalio structure seat:** High, Medium and Low pass through unchanged. The four skills define the words for different harms (slower delivery, a path to harm, a process that hides reality or wastes the team's time, a wrong claim taken away). The merge does not re-grade between them; a High from any of them is a High.
 - **WritingPartner:** Blocking is High. Should is Medium. Consider and Nit are Low. WritingPartner batches its nits into one line and may sum up further findings in another. Those lines have no place or quote, so together they become one Low hole named "Minor wording (batched)", quoted whole, with Where given as "see the seat file".
-- **A seat that gives rank only** (SlidePartner, and DeliveryReview, ResilienceReview and VisualizeReview in their Quick workflow): the merge assigns the severity from the consequence the seat wrote in its concern or problem, and marks it "assigned by merge". High: the seat says the reader or audience would take away a wrong claim, decide wrongly, miss the ask or be unable to act. Medium: the seat says the reader gets there, at a cost a small change would remove. Low: the seat describes polish. When the seat's words do not settle it, take the lower level. The assigned levels follow the seat's rank order: a finding the seat ranked lower never gets a higher level than one it ranked above. The merge reads the consequence from the seat's words and never from its own view of the artifact.
+- **A seat that gives rank only** (SlidePartner, and DeliveryReview, ResilienceReview, ScrumReview and VisualizeReview in their Quick workflow): the merge assigns the severity from the consequence the seat wrote in its concern or problem, and marks it "assigned by merge". High: the seat says the reader or audience would take away a wrong claim, decide wrongly, miss the ask or be unable to act. Medium: the seat says the reader gets there, at a cost a small change would remove. Low: the seat describes polish. When the seat's words do not settle it, take the lower level. The assigned levels follow the seat's rank order: a finding the seat ranked lower never gets a higher level than one it ranked above. The merge reads the consequence from the seat's words and never from its own view of the artifact.
 
 The seat's original label stays visible. Each hole's Seats line gives it: "WritingPartner (T1, Blocking)", "SlidePartner (S2, Q7; rank 1, severity assigned by merge)".
 
