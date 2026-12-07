@@ -2,7 +2,7 @@
 
 Decide the package type from the artifacts and the user's context, then take the seats from the table. Add or drop seats when the user asks or the package makes it obvious (a deck with no figures still gets VisualizeReview, because missing visuals are its findings; a plain-text policy does not). Record the seats and the reasons in the merged review's header.
 
-The seats sit in four layers, and `Merge.md` uses the layers to settle conflicts. Substance: DeliveryReview and ResilienceReview. Structure: SlidePartner for a deck, a Dalio structure seat for a document. Visuals: VisualizeReview. Prose: WritingPartner.
+The seats sit in four layers, and `Merge.md` uses the layers to settle conflicts. Substance: DeliveryReview, ResilienceReview and ScrumReview. Structure: SlidePartner for a deck, a Dalio structure seat for a document. Visuals: VisualizeReview. Prose: WritingPartner.
 
 | Package type | Seats | What each brings |
 |---|---|---|
@@ -12,6 +12,7 @@ The seats sit in four layers, and `Merge.md` uses the layers to settle conflicts
 | Decision memo or decision-meeting pre-read, written as a document | Dalio structure seat (DalioDecisionMemo checklist) · WritingPartner (critique) · VisualizeReview, plus a substance seat when the decision is about software delivery or a system | Decider, options as bets, disagreement log, closure · prose · the one visual at the decision point |
 | Strategy, plan, recurring status or risk report | Dalio structure seat (DalioStrategyAnalysis checklist) · VisualizeReview · WritingPartner (critique) | Nutshell, machine, archetype, gauges and exhibits · exhibits as visuals · prose |
 | Postmortem or diagnosis write-up, operating principles | Dalio structure seat (DalioDiagnosisPrinciples checklist) · ResilienceReview · WritingPartner (critique) | Proximate causes as verbs, root causes as design adjectives · whether the learning changes the system (expect ResilienceReview's learning lens, lens 8, to carry most of it; the seat chooses its own lenses) · prose |
+| Team working process: working agreement, team charter, Jira configuration or export, ceremony calendar, agile operating model | ScrumReview · WritingPartner (critique), plus DeliveryReview when it also changes the path to production, and VisualizeReview when it is a deck | Alignment with the Scrum Guide and the Agile Manifesto, cost of each practice, anti-patterns · prose · flow and release where the process reaches them |
 | Slide deck: a talk, a pitch, a briefing or a pre-read in slide form | SlidePartner (critique) · VisualizeReview · WritingPartner (critique), plus the substance seats its content calls for (see below) | Whether the argument, its order and its rendering fit the audience and the medium · the visual at the ask and what should be a visual · the words on the slides and in the notes |
 
 ## When more than one row fits
@@ -19,9 +20,9 @@ The seats sit in four layers, and `Merge.md` uses the layers to settle conflicts
 Medium and content combine. Work through these in order.
 
 1. **A deck starts from the slide-deck row.** Anything delivered as slides takes SlidePartner, VisualizeReview and WritingPartner, whatever it is about.
-2. **Then add substance by content.** Find the row the deck's content matches and add that row's substance seats. A platform or process deck adds DeliveryReview and ResilienceReview. A deck about a system design adds ResilienceReview. A deck that proposes no change to how software is built or run adds none.
+2. **Then add substance by content.** Find the row the deck's content matches and add that row's substance seats. A platform or process deck adds DeliveryReview and ResilienceReview. A deck about a system design adds ResilienceReview. A deck about how a team plans, tracks and inspects its work adds ScrumReview. A deck that proposes no change to how software is built or run, or to how a team works, adds none.
 3. **One structure seat per panel.** A deck gets SlidePartner and no Dalio structure seat, even when it is a decision pre-read. A document gets the Dalio structure seat its row names and no SlidePartner.
-4. **When no substance seat fits.** The two substance seats cover software delivery and how systems fail and recover. A decision about funding, hiring, pricing or anything else outside those has no fitting substance seat. Seat none, tell the user before launch that the merit of the proposal will not be reviewed, and record "substance: not reviewed (no fitting seat)" in the merged header's Layers line. If the user wants the idea itself attacked, RedTeam can run from the parent after the merge, as described below.
+4. **When no substance seat fits.** The substance seats cover software delivery, how systems fail and recover, and how teams plan and inspect their work. A decision about funding, hiring, pricing or anything else outside those has no fitting substance seat. Seat none, tell the user before launch that the merit of the proposal will not be reviewed, and record "substance: not reviewed (no fitting seat)" in the merged header's Layers line. If the user wants the idea itself attacked, RedTeam can run from the parent after the merge, as described below.
 5. **Quick takes at most four seats.** When the rules above give five, drop from the bottom of the precedence order: the prose seat first, then visuals. Tell the user which seat was dropped.
 
 ## The Dalio structure seat

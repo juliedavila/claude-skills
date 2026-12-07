@@ -7,7 +7,7 @@
 // that occurs more than once, so a file with one title and many second-level headings is cut on the
 // second level, and a file organized by first-level or third-level headings is cut on those.
 // A PDF or an image has no inventory: the tool says so and the reader counts from the rendered pages.
-// The same file ships in DeliveryReview, ResilienceReview and VisualizeReview; keep the three copies identical.
+// The same file ships in DeliveryReview, PrinciplesReview, ResilienceReview, ScrumReview and VisualizeReview; keep the five copies identical.
 // Usage: bun <this skill's folder>/Tools/extract.ts [--inventory] <file.pptx|file.docx|file.md|file.html> [...more files]
 // Requires `unzip` on PATH for .pptx and .docx.
 

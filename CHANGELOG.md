@@ -11,6 +11,27 @@ Versions follow [Semantic Versioning](https://semver.org), with the rule it allo
 A plugin user receives a release only when the version in `.claude-plugin/plugin.json` changes,
 so every change under `skills/` ships with a version bump. `scripts/check.ts` enforces that.
 
+## 0.10.0 - 2026-12-07
+
+- New skill **ScrumReview**: an audit of how a team or group plans, tracks and inspects its work,
+  against the Agile Manifesto, the 2020 Scrum Guide and, as an optional companion, the Scrum Guide
+  Expansion Pack. Ten lenses cover empiricism and purpose, goals and commitments, events,
+  accountabilities, work items and the tracker, estimation and forecasting, measurement, done and
+  flow, the cost of process, and change and the customer. Every review includes an alignment table
+  against each Guide element and Manifesto principle, an event cost table, and a practice ledger that
+  marks every meeting, status, field, approval and report keep, change, cut or ask. The anti-pattern
+  mechanisms draw on Bryan Finster and Andrea Laforgia, and the lenses say where they disagree.
+  `Canon.md` maps every Guide element and Manifesto principle to its lens. The review checks
+  scrumguides.org for a newer edition before it starts.
+- `ScrumReview/Tools/jira_profile.ts` profiles a Jira CSV export: issue types, statuses, field use,
+  Sprint carry-over, age of open items, lead time, weekly throughput and estimate use. It prints
+  nothing per person and no ticket titles.
+- **Changes behaviour.** A request to review a team's Scrum process, Jira practice or ceremonies now
+  loads ScrumReview where it could have loaded DeliveryReview. DeliveryReview keeps proposals that
+  change pipelines, platforms and release. PanelReview seats ScrumReview in the substance layer for a
+  team's working process.
+- The `extract.ts` header now names all five skills that carry a copy.
+
 ## 0.9.0 - 2026-11-29
 
 - New skill **PrinciplesReview**: a critical review of a document against Ray Dalio's *Principles:
